@@ -1,0 +1,19 @@
+{
+ "madrid": [
+  {
+   "group": "clubs",
+   "name": "Bling Bling",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "rooftops",
+   "name": "Picalagartos",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Café Central",
+   "reason": "too generic to match safely"
+  }
+ ]
+}

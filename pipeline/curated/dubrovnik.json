@@ -1,0 +1,12 @@
+{
+  "city": "dubrovnik",
+  "reviewed": "2026-12",
+  "clubs": ["Culture Club Revelin", "Lazareti", "Fuego"],
+  "bars": ["Buža Bar", "D'vino Wine Bar", "Gaffe Pub", "Dubrovnik Beer Company", "Cave Bar More", "Libertina", "Hemingway Bar"],
+  "rooftops": [],
+  "beach": ["Banje Beach Club", "Coral Beach Club", "EastWest Beach Club", "Copacabana Beach"],
+  "food": ["Nautika", "Proto", "Lady Pi-Pi", "Pantarul", "Taj Mahal", "Gradska Kavana Arsenal"],
+  "brunch": [],
+  "coffee": ["Cogito Coffee"],
+  "live": ["Troubadour Hard Jazz Café"]
+}

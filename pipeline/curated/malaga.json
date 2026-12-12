@@ -1,0 +1,54 @@
+{
+  "city": "malaga",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Andén",
+    "Velvet Club"
+  ],
+  "bars": [
+    "Antigua Casa de Guardia",
+    "El Pimpi",
+    "La Tranca",
+    "Cervecería Arte & Sana",
+    "La Madriguera Craft Beer",
+    "Puerta Oscura"
+  ],
+  "rooftops": [
+    "Batik",
+    "Alcazaba Premium Hostel"
+  ],
+  "beach": [
+    "El Tintero",
+    "Baños del Carmen"
+  ],
+  "food": [
+    "Mercado Central de Atarazanas",
+    "Mercado de la Merced",
+    "Casa Aranda",
+    "El Mesón de Cervantes",
+    "El Tapeo de Cervantes",
+    "La Cosmopolita",
+    "Casa Lola",
+    "Taberna Uvedoble",
+    "El Cortijo de Pepe",
+    "Óleo",
+    "José Carlos García"
+  ],
+  "brunch": [
+    "Recyclo Bike Café",
+    "Brunchit",
+    "Café con Libros"
+  ],
+  "coffee": [
+    "Santa Coffee",
+    "Next Level Specialty Coffee"
+  ],
+  "live": [
+    "La Cochera Cabaret",
+    "Sala París 15",
+    "ZZ Pub",
+    "Clarence Jazz Club",
+    "Kelipe",
+    "Teatro Cervantes"
+  ]
+}

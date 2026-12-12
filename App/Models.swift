@@ -1,0 +1,428 @@
+import Foundation
+
+// MARK: - Static place data (built by pipeline/build.mjs from OpenStreetMap, © OpenStreetMap contributors)
+
+struct Place: Identifiable, Hashable, Decodable {
+    let id: String
+    let name: String
+    let category: PlaceCategory
+    let kind: String
+    let area: Int
+    let lat: Double
+    let lon: Double
+    let distance: Int
+    let price: Int
+    let spend: Double
+    let rank: Int
+    let percentile: Int
+    let hours: String?
+    let week: [[Int]]?
+    let flags: String
+    let group: String?
+    let tokens: String?
+    /// Accent- and case-folded name + kind + tokens, for search.
+    let searchKey: String
+    let foldedName: String
+
+    private enum K: String, CodingKey { case i, n, c, k, a, y, x, d, p, e, r, q, h, w, f, g, t }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: K.self)
+        id = try c.decode(String.self, forKey: .i)
+        name = try c.decode(String.self, forKey: .n)
+        category = PlaceCategory(rawValue: try c.decode(String.self, forKey: .c)) ?? .food
+        kind = try c.decode(String.self, forKey: .k)
+        area = try c.decodeIfPresent(Int.self, forKey: .a) ?? -1
+        lat = try c.decode(Double.self, forKey: .y)
+        lon = try c.decode(Double.self, forKey: .x)
+        distance = try c.decodeIfPresent(Int.self, forKey: .d) ?? 0
+        price = try c.decodeIfPresent(Int.self, forKey: .p) ?? 2
+        spend = try c.decodeIfPresent(Double.self, forKey: .e) ?? 0
+        rank = try c.decodeIfPresent(Int.self, forKey: .r) ?? 9999
+        percentile = try c.decodeIfPresent(Int.self, forKey: .q) ?? 50
+        hours = try c.decodeIfPresent(String.self, forKey: .h)
+        week = try c.decodeIfPresent([[Int]].self, forKey: .w)
+        flags = try c.decodeIfPresent(String.self, forKey: .f) ?? ""
+        group = try c.decodeIfPresent(String.self, forKey: .g)
+        tokens = try c.decodeIfPresent(String.self, forKey: .t)
+        foldedName = name.folded
+        searchKey = [name, kind, tokens ?? ""].joined(separator: " ").folded
+    }
+
+    static func == (a: Place, b: Place) -> Bool { a.id == b.id }
+    func hash(into h: inout Hasher) { h.combine(id) }
+
+    var wellKnown: Bool { flags.contains("W") }
+    var scene: Bool { flags.contains("S") }
+    var groupFriendly: Bool { flags.contains("G") }
+    var soloFriendly: Bool { flags.contains("O") }
+    var vegetarian: Bool { flags.contains("V") }
+    var vegOnly: Bool { flags.contains("X") }
+    var stepFree: Bool { flags.contains("A") }
+    var notStepFree: Bool { flags.contains("N") }
+    var lateNight: Bool { flags.contains("L") }
+    var outdoorSeating: Bool { flags.contains("T") }
+    var chain: Bool { flags.contains("C") }
+    var touristy: Bool { flags.contains("U") }
+    var free: Bool { price == 0 }
+    var isGoingOut: Bool { category == .bars || category == .clubs }
+    /// OpenStreetMap element path, e.g. "node/123".
+    var osmPath: String {
+        let type: String
+        switch id.first {
+        case "w": type = "way"
+        case "r": type = "relation"
+        default: type = "node"
+        }
+        return "\(type)/\(id.dropFirst())"
+    }
+}
+
+struct Area: Decodable, Hashable {
+    let n: String
+    let y: Double
+    let x: Double
+    let c: Int
+    var name: String { n }
+}
+
+struct CityData: Decodable {
+    let id: String
+    let name: String
+    let country: String
+    let region: String
+    let tz: String
+    let currency: String
+    let cost: Double
+    let center: [Double]
+    let circles: [[Double]]
+    let built: String
+    let fetched: String?
+    let bands: [String: [[Double]]]
+    let areas: [Area]
+    let nightlife: [Int]
+    let places: [Place]
+
+    var timeZone: TimeZone { TimeZone(identifier: tz) ?? .current }
+    var centerLat: Double { center.first ?? 0 }
+    var centerLon: Double { center.count > 1 ? center[1] : 0 }
+
+    func areaName(_ index: Int) -> String? {
+        areas.indices.contains(index) ? areas[index].n : nil
+    }
+
+    func band(_ cat: PlaceCategory, level: Int) -> (Double, Double)? {
+        guard let b = bands[cat.rawValue], b.indices.contains(level), b[level].count == 2, level > 0 else { return nil }
+        return (b[level][0], b[level][1])
+    }
+}
+
+struct CityEntry: Decodable, Identifiable, Hashable {
+    let id: String
+    let name: String
+    let country: String
+    let region: String
+    let tz: String
+    let currency: String
+    let cost: Double
+    let center: [Double]
+    let places: Int
+    let areas: Int
+    let wellKnown: Int
+}
+
+struct PendingCity: Decodable, Identifiable, Hashable {
+    let id: String
+    let name: String
+    let country: String
+    let region: String
+}
+
+struct CityIndex: Decodable {
+    let built: String
+    let fxPerEur: [String: Double]
+    let fxDate: String
+    let cities: [CityEntry]
+    let pending: [PendingCity]?
+}
+
+// MARK: - User data (lives only on this phone)
+
+enum SpendCategory: String, CaseIterable, Codable, Identifiable {
+    case groceries, eatingOut, coffee, goingOut, culture, transport, trips, home, shopping, cash, other
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .groceries: return "Groceries"
+        case .eatingOut: return "Eating out"
+        case .coffee: return "Coffee & snacks"
+        case .goingOut: return "Going out"
+        case .culture: return "Culture"
+        case .transport: return "Transport"
+        case .trips: return "Trips"
+        case .home: return "Home"
+        case .shopping: return "Shopping"
+        case .cash: return "Cash"
+        case .other: return "Other"
+        }
+    }
+    var icon: String {
+        switch self {
+        case .groceries: return "basket"
+        case .eatingOut: return "fork.knife"
+        case .coffee: return "cup.and.saucer"
+        case .goingOut: return "wineglass"
+        case .culture: return "building.columns"
+        case .transport: return "tram"
+        case .trips: return "suitcase"
+        case .home: return "house"
+        case .shopping: return "bag"
+        case .cash: return "banknote"
+        case .other: return "ellipsis"
+        }
+    }
+}
+
+struct Expense: Codable, Identifiable, Hashable {
+    var id = UUID()
+    var date: Date
+    var amount: Double
+    var category: SpendCategory
+    var note: String = ""
+    var placeId: String?
+    var placeName: String?
+    var fromJar = false
+    var sample = false
+}
+
+enum Rating: String, Codable, CaseIterable {
+    case loved, fine, meh
+    var title: String {
+        switch self {
+        case .loved: return "Loved"
+        case .fine: return "Fine"
+        case .meh: return "Meh"
+        }
+    }
+    var icon: String {
+        switch self {
+        case .loved: return "heart"
+        case .fine: return "hand.thumbsup"
+        case .meh: return "minus.circle"
+        }
+    }
+}
+
+struct Visit: Codable, Identifiable, Hashable {
+    var id = UUID()
+    var placeId: String
+    var cityId: String
+    var placeName: String
+    var category: PlaceCategory
+    var kind: String
+    var area: Int
+    var date: Date
+    var rating: Rating
+    var sample = false
+}
+
+struct SavedPlace: Codable, Identifiable, Hashable {
+    var id: String { placeId }
+    var placeId: String
+    var cityId: String
+    var name: String
+    var savedAt: Date
+    var reminded = false
+    var sample = false
+}
+
+enum PlanKind: String, Codable {
+    case place, wander, custom, event
+}
+
+struct PlanItem: Codable, Identifiable, Hashable {
+    var id = UUID()
+    var day: String           // yyyy-MM-dd in the city's time zone
+    var start: Int            // minutes after midnight
+    var end: Int
+    var kind: PlanKind
+    var title: String
+    var placeId: String?
+    var areaName: String?
+    var note: String = ""
+    var slowDay = false
+    var done = false
+    var sample = false
+}
+
+struct JournalEntry: Codable, Identifiable, Hashable {
+    var id = UUID()
+    var date: Date
+    var placeId: String?
+    var placeName: String?
+    var with: String = ""
+    var line: String
+    var photo: String?        // file name in the on-device photo folder
+    var art: Int?             // drawn placeholder art for sample memories
+    var firstId: String?
+    var favourite = false
+    var sample = false
+}
+
+struct JarDeposit: Codable, Identifiable, Hashable {
+    var id = UUID()
+    var date: Date
+    var amount: Double
+    var weekIndex: Int?
+    var note: String = ""
+    var sample = false
+}
+
+struct TreatJar: Codable, Hashable {
+    var deposits: [JarDeposit] = []
+    var goal: Double = 0
+    var goalLabel: String = "Something memorable"
+}
+
+struct ProgramEvent: Codable, Identifiable, Hashable {
+    var id = UUID()
+    var title: String
+    var day: String
+    var start: Int
+    var end: Int?
+    var location: String = ""
+    var cost: Double?
+}
+
+enum Mood: String, Codable, CaseIterable {
+    case great, fine, flat
+    var title: String {
+        switch self {
+        case .great: return "Really good"
+        case .fine: return "Fine"
+        case .flat: return "A bit flat"
+        }
+    }
+}
+
+struct CheckIn: Codable, Hashable {
+    var day: String
+    var mood: Mood
+    var note: String = ""
+}
+
+enum FixKind: String, Codable {
+    case closed, wrongInfo
+    var title: String { self == .closed ? "This place closed" : "Wrong info" }
+}
+
+struct FixNote: Codable, Identifiable, Hashable {
+    var id = UUID()
+    var placeId: String
+    var osmPath: String
+    var placeName: String
+    var cityId: String
+    var kind: FixKind
+    var note: String
+    var date: Date
+}
+
+struct Trip: Codable, Identifiable, Hashable {
+    var id = UUID()
+    var cityId: String
+    var cityName: String
+    var startDay: String
+    var endDay: String
+    var transport: Double
+}
+
+enum Appearance: String, Codable, CaseIterable {
+    case system, light, dark
+    var title: String { rawValue.capitalized }
+}
+
+struct Settings: Codable, Hashable {
+    var cityId: String?
+    var startDay: String = ""
+    var endDay: String = ""
+    var totalBudget: Double = 0
+    var homeCurrency: String = "USD"
+    var customRate: Double?          // home-currency units per one unit of local currency
+    var showHome = false
+    var homeArea: Int?
+    var groupMode = false
+    var reminders = false
+    var appearance: Appearance = .system
+    var onboarded = false
+}
+
+struct AppData: Codable {
+    var version = 1
+    var settings = Settings()
+    var profile: TasteProfile?
+    var expenses: [Expense] = []
+    var visits: [Visit] = []
+    var saved: [SavedPlace] = []
+    var skipped: [String: Date] = [:]
+    var plan: [PlanItem] = []
+    var journal: [JournalEntry] = []
+    var jar = TreatJar()
+    var firsts: [String: Date] = [:]
+    var sampleFirsts: [String] = []
+    var events: [ProgramEvent] = []
+    var checkins: [CheckIn] = []
+    var dismissed: [String: Date] = [:]
+    var fixes: [FixNote] = []
+    var trips: [Trip] = []
+    var cityRequests: [String] = []
+    var hasSample = false
+}
+
+// MARK: - Firsts
+
+struct First: Identifiable, Hashable {
+    let id: String
+    let title: String
+    let prompt: String
+}
+
+enum Firsts {
+    static let all: [First] = [
+        First(id: "market", title: "First market", prompt: "What did you bring home?"),
+        First(id: "dish", title: "First local dish", prompt: "What was it, and where?"),
+        First(id: "night", title: "First night out", prompt: "Who were you with, and how late did it go?"),
+        First(id: "daytrip", title: "First day trip", prompt: "Where did the train take you?"),
+        First(id: "regular", title: "First café that knows your order", prompt: "What do you order?"),
+        First(id: "sunset", title: "First sunset spot", prompt: "Where did you watch it from?"),
+        First(id: "wander", title: "First wander with no plan", prompt: "Where did you end up?"),
+        First(id: "museum", title: "First museum on a free day", prompt: "What stayed with you?"),
+        First(id: "live", title: "First live music", prompt: "Who played?"),
+        First(id: "words", title: "First conversation in the local language", prompt: "What did you manage to say?"),
+        First(id: "cooked", title: "First meal cooked from market food", prompt: "What did you make?"),
+        First(id: "solo", title: "First evening out on your own", prompt: "Where did you go?"),
+    ]
+}
+
+// MARK: - Text folding for accent-insensitive search ("istar" finds "Ištar")
+
+extension String {
+    var folded: String {
+        let base = folding(options: [.diacriticInsensitive, .caseInsensitive, .widthInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+        var out = ""
+        out.reserveCapacity(base.count)
+        for ch in base {
+            switch ch {
+            case "ß": out += "ss"
+            case "ø": out += "o"
+            case "æ": out += "ae"
+            case "œ": out += "oe"
+            case "ł": out += "l"
+            case "đ": out += "d"
+            case "þ": out += "th"
+            case "ı": out += "i"
+            default: out.append(ch)
+            }
+        }
+        return out
+    }
+}

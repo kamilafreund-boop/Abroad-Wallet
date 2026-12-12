@@ -1,0 +1,12 @@
+{
+  "city": "greek-islands",
+  "reviewed": "2026-12",
+  "clubs": ["Koo Club", "Enigma Club", "Scorpion Club", "Disco 69"],
+  "bars": ["Two Brothers Bar", "Tropical Bar", "PK Cocktail Bar", "Franco's Bar", "Kira Thira", "Casablanca Soul", "Sommaripa Consolato", "Slammer Bar", "Sweet Irish Dream", "Pathos Lounge", "Santo Wines"],
+  "rooftops": [],
+  "beach": ["Far Out Beach Club", "Punda Beach Club", "Seaside by Notos", "Theros Wave Bar"],
+  "food": ["Ammoudi Fish Tavern", "Metaxi Mas", "Lucky's Souvlakis", "Pitogyros", "Axiotissa"],
+  "brunch": [],
+  "coffee": [],
+  "live": []
+}

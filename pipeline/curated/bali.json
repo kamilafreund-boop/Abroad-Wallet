@@ -1,0 +1,12 @@
+{
+  "city": "bali",
+  "reviewed": "2026-12",
+  "clubs": ["La Favela", "Savaya", "Mirror", "Red Ruby", "Gimme Shelter", "CP Lounge"],
+  "bars": ["Old Man's", "Pretty Poison", "Black Sand Brewery", "La Laguna", "Single Fin", "Motel Mexicola", "Luigi's Hot Pizza", "Lacalita", "No Más", "Night Rooster"],
+  "rooftops": [],
+  "beach": ["Potato Head Beach Club", "Ku De Ta", "Finns Beach Club", "La Brisa", "Atlas Beach Club", "Tropicola", "Mrs Sippy", "Sundays Beach Club", "Ulu Cliffhouse", "El Kabron", "Mari Beach Club"],
+  "food": ["Naughty Nuri's", "Warung Babi Guling Ibu Oka", "Mama San", "Merah Putih", "Mozaic", "Hujan Locale", "Barbacoa", "Warung Made", "Warung Biah Biah", "Nasi Ayam Kedewatan Ibu Mangku", "Sayuri Healing Food"],
+  "brunch": ["Crate Café", "Milk & Madu", "Shady Shack", "Betelnut Café", "Sisterfields", "Kynd Community", "Clear Café", "Give Café", "Peloton Supershop"],
+  "coffee": ["Revolver Espresso", "Expat. Roasters", "Seniman Coffee Studio", "Suka Espresso", "Hungry Bird Coffee Roaster"],
+  "live": ["Laughing Buddha Bar"]
+}

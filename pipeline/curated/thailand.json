@@ -1,0 +1,12 @@
+{
+  "city": "thailand",
+  "reviewed": "2026-12",
+  "clubs": ["Onyx", "Route 66", "Levels Club & Lounge", "Sing Sing Theater", "Mustache Bar", "Studio Lam", "Zoe in Yellow", "Warm Up Café", "Illuzion", "Seduction"],
+  "bars": ["Tropic City", "Teens of Thailand", "Vesper", "Havana Social", "The Iron Fairies", "Rabbit Hole", "Backstage Cocktail Bar", "BKK Social Club", "Smalls", "Mellow Mountain", "Choppers Bar", "Last Fisherman Bar"],
+  "rooftops": ["Octave Rooftop Lounge & Bar", "Vertigo", "Tichuca Rooftop Bar", "Above Eleven", "Red Sky", "Sirocco", "Mahanakhon Bangkok SkyBar"],
+  "beach": ["Catch Beach Club", "Kudo Beach Club", "Drop-In Bar", "Cactus Bar", "Amsterdam Bar", "Lotus Bar", "Fizz Beach Lounge", "Maya Beach Club", "Fishbowl Beach Bar"],
+  "food": ["Jay Fai", "Thipsamai", "Or Tor Kor Market", "Chatuchak Weekend Market", "Jodd Fairs", "Wattana Panich", "Somtum Der", "Gaggan", "Le Du", "Khao Soi Khun Yai", "Khao Soi Mae Sai", "Warorot Market"],
+  "brunch": ["Rocket Coffeebar", "Featherstone", "Rustic & Blue"],
+  "coffee": ["Kaizen Coffee Co.", "Ink & Lion Café", "Gallery Drip Coffee", "Ristr8to", "Akha Ama Coffee", "Graph Café"],
+  "live": ["Saxophone Pub", "Brown Sugar", "Adhere the 13th Blues Bar", "Bamboo Bar", "Jazz Happens!", "North Gate Jazz Co-Op", "Boy Blues Bar"]
+}

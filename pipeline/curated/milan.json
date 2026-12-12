@@ -1,0 +1,12 @@
+{
+  "city": "milan",
+  "reviewed": "2026-12",
+  "clubs": ["Hollywood Rythmoteque", "Old Fashion Club", "Plastic", "Amnesia", "Tunnel Club", "Volt Club", "Magazzini Generali", "Apophis Club", "11 Clubroom", "Loolapaloosa", "Gattopardo Cafè", "Bobino Club"],
+  "bars": ["Bar Basso", "Nottingham Forest", "Mag Cafè", "Rita & Cocktails", "Backdoor 43", "Camparino in Galleria", "Moebius", "Lacerba", "Bar Luce", "Spirit de Milan", "Cantine Isola", "Botanical Club", "Dry Milano", "Frida", "Jamaica", "Morgante Cocktail & Soul", "N'ombra de Vin"],
+  "rooftops": ["Ceresio 7", "Terrazza Aperol", "Terrazza Gallia", "Terrazza 12", "Terrazza Triennale"],
+  "beach": [],
+  "food": ["Luini", "Spontini", "Trippa", "Ratanà", "Trattoria Masuelli San Marco", "Pescheria da Claudio", "Mercato Centrale", "Al Mercato", "Pasticceria Marchesi"],
+  "brunch": ["Pavé", "Pandenus", "Loste Café", "Taglio"],
+  "coffee": ["Orsonero Coffee", "Cafézal"],
+  "live": ["Blue Note", "Alcatraz", "Fabrique", "Circolo Magnolia", "Santeria Toscana 31", "Arci Bellezza", "Serraglio"]
+}

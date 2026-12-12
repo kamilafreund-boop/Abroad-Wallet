@@ -1,0 +1,78 @@
+{
+  "city": "barcelona",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Razzmatazz",
+    "Opium Barcelona",
+    "Pacha Barcelona",
+    "Sala Apolo",
+    "Otto Zutz",
+    "CDLC",
+    "Shôko",
+    "Sutton",
+    "Input",
+    "Bling Bling",
+    "Marula Café",
+    "City Hall",
+    "Moog"
+  ],
+  "bars": [
+    "Paradiso",
+    "Sips",
+    "Two Schmucks",
+    "Dr. Stravinsky",
+    "Bobby Gin",
+    "Boadas",
+    "Dry Martini",
+    "Bar Marsella",
+    "Bar Pastís",
+    "El Xampanyet",
+    "Can Paixano",
+    "Nevermind",
+    "Les Gens Que J'Aime",
+    "Ocaña",
+    "BierCaB",
+    "El Bosc de les Fades"
+  ],
+  "rooftops": [
+    "La Isabela",
+    "Mirablau",
+    "Terrat",
+    "Azimuth"
+  ],
+  "beach": [
+    "Bambú Beach Bar",
+    "Pez Vela",
+    "Chiringuito Escribà"
+  ],
+  "food": [
+    "La Boqueria",
+    "Mercat de Santa Caterina",
+    "Mercat de Sant Antoni",
+    "El Nacional",
+    "Cervecería Catalana",
+    "Bar Cañete",
+    "Quimet & Quimet",
+    "Cal Pep",
+    "La Cova Fumada"
+  ],
+  "brunch": [
+    "Brunch & Cake",
+    "Flax & Kale",
+    "Federal Café",
+    "Caravelle"
+  ],
+  "coffee": [
+    "Satan's Coffee Corner",
+    "Nomad Coffee",
+    "SlowMov",
+    "Onna Coffee"
+  ],
+  "live": [
+    "Jamboree",
+    "Harlem Jazz Club",
+    "Palau de la Música Catalana",
+    "Los Tarantos",
+    "Sala Bikini"
+  ]
+}

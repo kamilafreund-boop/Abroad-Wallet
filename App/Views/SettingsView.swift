@@ -1,0 +1,220 @@
+import SwiftUI
+import UniformTypeIdentifiers
+
+struct SettingsView: View {
+    @Environment(AppStore.self) private var store
+    @Environment(CityStore.self) private var cities
+    @Environment(\.dismiss) private var dismiss
+    @State private var showCity = false
+    @State private var pickedCity: String?
+    @State private var showQuiz = false
+    @State private var showBudget = false
+
+    var body: some View {
+        let ctx = Ctx(store, cities)
+        VStack(spacing: 0) {
+            SheetHeader(kicker: "Settings", title: "Your semester") { dismiss() }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    group("City") {
+                        row(ctx.city?.name ?? "Choose a city", detail: "Change city", icon: "building.2") { showCity = true }
+                        Hairline()
+                        if let city = ctx.city {
+                            Menu {
+                                Button("City centre") { store.data.settings.homeArea = nil }
+                                ForEach(city.areas.indices.sorted { city.areas[$0].n < city.areas[$1].n }, id: \.self) { i in
+                                    Button(city.areas[i].n) { store.data.settings.homeArea = i }
+                                }
+                            } label: {
+                                HStack {
+                                    Image(systemName: "house").frame(width: 24)
+                                    VStack(alignment: .leading, spacing: 1) {
+                                        Text("Home base: \(ctx.homeName)")
+                                        Text("Walking times are measured from here.").font(.caption).foregroundStyle(Theme.inkSoft)
+                                    }
+                                    Spacer()
+                                    Image(systemName: "chevron.up.chevron.down").font(.caption)
+                                }
+                                .font(.subheadline).foregroundStyle(Theme.ink).frame(minHeight: 52)
+                            }
+                        }
+                    }
+                    group("Budget") {
+                        row("Budget, dates and currency", detail: nil, icon: "banknote") { showBudget = true }
+                    }
+                    group("Taste") {
+                        Text(store.data.profile?.summary(currency: ctx.currency) ?? "No quiz yet").font(.subheadline).foregroundStyle(Theme.ink).padding(.vertical, 8)
+                        row(store.data.profile == nil ? "Take the taste quiz" : "Retake the quiz", detail: nil, icon: "slider.horizontal.below.square.filled.and.square") { showQuiz = true }
+                    }
+                    group("Look") {
+                        Picker("Appearance", selection: Binding(get: { store.data.settings.appearance }, set: { store.data.settings.appearance = $0 })) {
+                            ForEach(Appearance.allCases, id: \.self) { Text($0.title).tag($0) }
+                        }
+                        .pickerStyle(.segmented)
+                        .padding(.vertical, 8)
+                    }
+                    group("Reminders") {
+                        Toggle(isOn: Binding(get: { store.data.settings.reminders }, set: { on in
+                            store.data.settings.reminders = on
+                            Task { await Reminders.refresh(store: store, ctx: Ctx(store, cities), requestIfNeeded: on) }
+                        })) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Gentle reminders")
+                                Text("At most two at a time: weekends left on a Friday, and a place you saved weeks ago. Scheduled on this phone; nothing is sent anywhere.")
+                                    .font(.caption).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .tint(Theme.brassFill)
+                        .padding(.vertical, 8)
+                    }
+                    group("Data") { DataExportRows() }
+                    group("Privacy") {
+                        Text("Everything you enter lives only on this phone: no account, no analytics, no tracking. The app makes no network requests; every city's place data ships inside it, so it works offline. Links out, such as Google Maps, open only when you tap them.")
+                            .font(.footnote).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
+                            .padding(.vertical, 8)
+                    }
+                    group("Credits") {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Place data © OpenStreetMap contributors, available under the Open Database Licence (ODbL).")
+                            Link("openstreetmap.org/copyright", destination: URL(string: "https://www.openstreetmap.org/copyright")!).foregroundStyle(Theme.brass)
+                            Text("Prices are estimates from typical costs per kind of place, scaled per city, never listed prices. Currency conversions use approximate reference rates (\(cities.index?.fxDate ?? "")) unless you set your own.")
+                            Text("Data built \(ctx.city?.built ?? cities.index?.built ?? "").")
+                        }
+                        .font(.footnote).foregroundStyle(Theme.inkSoft).padding(.vertical, 8)
+                    }
+                }
+                .padding(.bottom, 40)
+            }
+        }
+        .paperBackground()
+        .sheet(isPresented: $showCity) {
+            CityPicker(selected: $pickedCity, confirmTitle: "Use this city") {
+                if let id = pickedCity, id != store.data.settings.cityId {
+                    store.data.settings.cityId = id
+                    store.data.settings.homeArea = nil
+                }
+                showCity = false
+            }
+            .paperBackground()
+        }
+        .sheet(isPresented: $showQuiz) { QuizView(isOnboarding: false) }
+        .sheet(isPresented: $showBudget) { BudgetSetupSheet() }
+        .onAppear { pickedCity = store.data.settings.cityId }
+    }
+
+    private func group<C: View>(_ title: String, @ViewBuilder _ content: () -> C) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Kicker(title).padding(.top, 22).padding(.bottom, 6)
+            content()
+            Hairline()
+        }
+        .padding(.horizontal, 20)
+    }
+
+    private func row(_ title: String, detail: String?, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Image(systemName: icon).frame(width: 24)
+                Text(title)
+                Spacer()
+                if let detail { Text(detail).font(.caption).foregroundStyle(Theme.inkSoft) }
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.inkFaint)
+            }
+            .font(.subheadline).foregroundStyle(Theme.ink).frame(minHeight: 48).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+// MARK: - Backup, restore and exports
+
+struct DataExportRows: View {
+    @Environment(AppStore.self) private var store
+    @Environment(CityStore.self) private var cities
+    @State private var shareURL: ShareFile?
+    @State private var importing = false
+    @State private var confirmRestore: Data?
+    @State private var confirmErase = false
+    @State private var confirmClear = false
+    @State private var error: String?
+
+    var body: some View {
+        let ctx = Ctx(store, cities)
+        VStack(spacing: 0) {
+            button("Export expenses (CSV)", icon: "tablecells") {
+                share(name: "semester-expenses.csv", data: Data(store.expensesCSV(currency: ctx.currency).utf8))
+            }
+            Hairline()
+            button("Back up everything (JSON)", icon: "externaldrive") {
+                do { share(name: "semester-wallet-backup-\(ctx.clock.todayKey).json", data: try store.backupData()) }
+                catch { self.error = "Couldn't create the backup." }
+            }
+            Hairline()
+            button("Restore from a backup", icon: "arrow.counterclockwise") { importing = true }
+            Hairline()
+            button("Export map fixes for OpenStreetMap (\(store.data.fixes.count))", icon: "map") {
+                share(name: "openstreetmap-fixes.txt", data: Data(store.fixesText().utf8))
+            }
+            if store.data.hasSample {
+                Hairline()
+                button("Start with my own (clear the sample)", icon: "sparkles") { confirmClear = true }
+            }
+            Hairline()
+            button("Erase everything", icon: "trash", tint: Theme.oxblood) { confirmErase = true }
+            Text("A backup includes your journal photos, so a lost phone doesn't mean a lost semester. Keep it somewhere safe; it's the only copy outside this phone.")
+                .font(.caption).foregroundStyle(Theme.inkSoft).padding(.vertical, 8)
+            if let error { Text(error).font(.caption).foregroundStyle(Theme.oxblood) }
+        }
+        .sheet(item: $shareURL) { ActivityView(items: [$0.url]).presentationDetents([.medium, .large]) }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
+            guard case .success(let url) = result else { return }
+            let ok = url.startAccessingSecurityScopedResource()
+            defer { if ok { url.stopAccessingSecurityScopedResource() } }
+            confirmRestore = try? Data(contentsOf: url)
+            if confirmRestore == nil { error = "Couldn't read that file." }
+        }
+        .confirmationDialog("Replace everything on this phone with the backup?", isPresented: Binding(get: { confirmRestore != nil }, set: { if !$0 { confirmRestore = nil } }), titleVisibility: .visible) {
+            Button("Restore backup", role: .destructive) {
+                if let d = confirmRestore {
+                    do { try store.restore(from: d) } catch { self.error = "That doesn't look like a Semester Wallet backup." }
+                }
+                confirmRestore = nil
+            }
+        } message: { Text("Your current data will be replaced by the backup.") }
+        .confirmationDialog("Clear the sample semester?", isPresented: $confirmClear, titleVisibility: .visible) {
+            Button("Start with my own") { store.clearSamples() }
+        } message: { Text("Removes the sample places, memories, spending and jar deposits. Your settings and quiz stay.") }
+        .confirmationDialog("Erase everything on this phone?", isPresented: $confirmErase, titleVisibility: .visible) {
+            Button("Erase everything", role: .destructive) { store.eraseEverything() }
+        } message: { Text("This deletes your budget, expenses, lists, journal and photos. It can't be undone unless you have a backup.") }
+    }
+
+    private func share(name: String, data: Data) {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        do {
+            try data.write(to: url, options: .atomic)
+            shareURL = ShareFile(url: url)
+        } catch { self.error = "Couldn't prepare the file." }
+    }
+
+    private func button(_ title: String, icon: String, tint: Color = Theme.ink, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack { Image(systemName: icon).frame(width: 24); Text(title); Spacer() }
+                .font(.subheadline).foregroundStyle(tint).frame(minHeight: 48).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+struct ShareFile: Identifiable {
+    let url: URL
+    var id: String { url.path }
+}
+
+struct ActivityView: UIViewControllerRepresentable {
+    let items: [Any]
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+    func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
+}

@@ -1,0 +1,12 @@
+{
+  "city": "malta",
+  "reviewed": "2026-12",
+  "clubs": ["Gianpula Village", "Havana Club", "Footloose", "Hugo's Lounge"],
+  "bars": ["Bridge Bar", "Trabuxu Wine Bar", "Gugar", "Yard 32", "Café Society", "Black Gold Saloon", "Fortizza", "Ryan's Irish Pub"],
+  "rooftops": ["Twenty Two", "Hugo's Terrace"],
+  "beach": ["Medasia Playa"],
+  "food": ["Is-Suq Tal-Belt", "Rubino", "Noni", "Under Grain", "Fontanella Tea Garden", "Crystal Palace", "Ta' Kris"],
+  "brunch": [],
+  "coffee": ["Caffe Cordina", "Lot Sixty One Coffee Roasters", "Coffee Circus Lab"],
+  "live": []
+}

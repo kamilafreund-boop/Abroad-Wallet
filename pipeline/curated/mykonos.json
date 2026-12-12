@@ -1,0 +1,12 @@
+{
+  "city": "mykonos",
+  "reviewed": "2026-12",
+  "clubs": ["Cavo Paradiso", "Paradise Club", "Lio", "Bonbonniere", "Skandinavian Bar"],
+  "bars": ["Caprice", "Galleraki", "Katerina's Bar", "Scarpa", "180° Sunset Bar", "Jackie O'", "Pierro's", "Queen of Mykonos", "Kastro's"],
+  "rooftops": [],
+  "beach": ["Nammos", "Scorpios", "SantAnna", "Alemagou", "Principote", "Kalua", "Tropicana", "Super Paradise Beach Club", "Solymar"],
+  "food": ["Kiki's Tavern", "Interni", "M-eating", "Niko's Taverna", "Fokos Taverna", "Kounelas", "Sea Satin Market", "Gioras Wood Bakery"],
+  "brunch": [],
+  "coffee": [],
+  "live": []
+}

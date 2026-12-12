@@ -1,0 +1,78 @@
+{
+  "city": "amsterdam",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Shelter",
+    "Chicago Social Club",
+    "Jimmy Woo",
+    "Escape",
+    "Sugar Factory",
+    "Radion",
+    "Garage Noord",
+    "Lofi",
+    "Warehouse Elementenstraat",
+    "Thuishaven",
+    "Disco Dolly",
+    "Marktkantine"
+  ],
+  "bars": [
+    "Café Hoppe",
+    "In de Wildeman",
+    "Café 't Smalle",
+    "Café Papeneiland",
+    "Brouwerij 't IJ",
+    "Proeflokaal Arendsnest",
+    "Wynand Fockink",
+    "Tales & Spirits",
+    "Flying Dutchmen Cocktails",
+    "Hiding in Plain Sight",
+    "Door 74",
+    "Café de Sluyswacht",
+    "Café Brecht",
+    "Waterkant",
+    "Hannekes Boom",
+    "Oedipus Brewing"
+  ],
+  "rooftops": [
+    "A'DAM Lookout",
+    "SkyLounge",
+    "W Lounge",
+    "Twenty Third Bar"
+  ],
+  "beach": [
+    "Pllek",
+    "Blijburg",
+    "Strand Zuid"
+  ],
+  "food": [
+    "Foodhallen",
+    "Albert Cuypmarkt",
+    "Winkel 43",
+    "Vleminckx",
+    "Moeders",
+    "The Pancake Bakery",
+    "De Kas",
+    "Rijsel"
+  ],
+  "brunch": [
+    "Bakers & Roasters",
+    "Coffee & Coconuts",
+    "Little Collins",
+    "De Laatste Kruimel"
+  ],
+  "coffee": [
+    "Lot Sixty One",
+    "Scandinavian Embassy",
+    "Back to Black",
+    "White Label Coffee"
+  ],
+  "live": [
+    "Paradiso",
+    "Melkweg",
+    "Bimhuis",
+    "Concertgebouw",
+    "Bitterzoet",
+    "Café Alto",
+    "Bourbon Street"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "city": "seville",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Antique Theatro",
+    "Bilindo",
+    "Lisboa Music Club",
+    "Uthopia",
+    "Sala Even",
+    "Long Play",
+    "Fun Club",
+    "Elefunk"
+  ],
+  "bars": [
+    "El Garlochi",
+    "Bodega Santa Cruz",
+    "La Fresquita",
+    "El Viajero Sedentario",
+    "Bulebar Café",
+    "Casa Vizcaíno",
+    "Maquila",
+    "Bar Americano",
+    "Bodega Dos de Mayo",
+    "Cervecería Internacional"
+  ],
+  "rooftops": [
+    "Terraza EME",
+    "Pura Vida Terraza"
+  ],
+  "beach": [],
+  "food": [
+    "El Rinconcillo",
+    "Eslava",
+    "Bodeguita Romero",
+    "Casa Morales",
+    "La Brunilda",
+    "Bar Alfalfa",
+    "Ovejas Negras",
+    "Mercado Lonja del Barranco",
+    "Mercado de Triana",
+    "Bar Las Teresas",
+    "Freiduría Puerta de la Carne",
+    "Confitería La Campana",
+    "Taberna Coloniales",
+    "Bar El Comercio"
+  ],
+  "brunch": [
+    "La Cacharrería"
+  ],
+  "coffee": [
+    "Café Hayek"
+  ],
+  "live": [
+    "La Carbonería",
+    "Casa de la Memoria",
+    "Casa de la Guitarra",
+    "Museo del Baile Flamenco",
+    "Tablao El Arenal",
+    "Sala Malandar",
+    "Café Naima"
+  ]
+}

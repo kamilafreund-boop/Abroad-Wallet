@@ -1,0 +1,76 @@
+{
+  "city": "lisbon",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Lux Frágil",
+    "Ministerium Club",
+    "MOME",
+    "K Urban Beach",
+    "Lust in Rio",
+    "Musicbox",
+    "Incógnito",
+    "Rive Rouge",
+    "Trumps",
+    "Jamaica"
+  ],
+  "bars": [
+    "Pensão Amor",
+    "Pavilhão Chinês",
+    "Cinco Lounge",
+    "Red Frog",
+    "A Ginjinha",
+    "Toca da Raposa",
+    "Foxtrot",
+    "Procópio",
+    "Bar Tabacaria",
+    "O Bom O Mau e O Vilão",
+    "Sol e Pesca",
+    "BA Wine Bar do Bairro Alto",
+    "Duque Brewpub",
+    "Dois Corvos",
+    "Musa"
+  ],
+  "rooftops": [
+    "Topo",
+    "Rio Maravilha",
+    "Lumi Rooftop",
+    "Lost In",
+    "Terraço BA"
+  ],
+  "beach": [],
+  "food": [
+    "Time Out Market Lisboa",
+    "Pastéis de Belém",
+    "Cervejaria Ramiro",
+    "Taberna da Rua das Flores",
+    "O Velho Eurico",
+    "Zé da Mouraria",
+    "A Cevicheria",
+    "Prado",
+    "Café de São Bento",
+    "Cervejaria Trindade",
+    "As Bifanas do Afonso"
+  ],
+  "brunch": [
+    "Dear Breakfast",
+    "Heim Café",
+    "Nicolau Lisboa",
+    "The Mill",
+    "Café Janis"
+  ],
+  "coffee": [
+    "Fábrica Coffee Roasters",
+    "Hello, Kristof",
+    "Wish Slow Coffee House"
+  ],
+  "live": [
+    "Hot Clube de Portugal",
+    "B.Leza",
+    "Titanic Sur Mer",
+    "Village Underground Lisboa",
+    "Tasca do Chico",
+    "Clube de Fado",
+    "Mesa de Frades",
+    "A Baiuca"
+  ]
+}

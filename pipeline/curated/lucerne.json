@@ -1,0 +1,12 @@
+{
+  "city": "lucerne",
+  "reviewed": "2026-12",
+  "clubs": ["Rok Klub"],
+  "bars": ["Rathaus Brauerei", "Roadhouse", "Seebad Luzern"],
+  "rooftops": ["The Penthouse"],
+  "beach": [],
+  "food": ["Wirtshaus Galliker", "Old Swiss House", "Zunfthaus zu Pfistern", "Wirtshaus Taube"],
+  "brunch": [],
+  "coffee": ["Confiserie Bachmann", "Café Heini"],
+  "live": ["KKL Luzern", "Schüür", "Jazzkantine", "Sedel", "Treibhaus"]
+}

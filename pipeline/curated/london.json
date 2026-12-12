@@ -1,0 +1,78 @@
+{
+  "city": "london",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Fabric",
+    "Ministry of Sound",
+    "XOYO",
+    "Egg London",
+    "Heaven",
+    "Koko",
+    "Corsica Studios",
+    "Phonox",
+    "Electric Brixton",
+    "Village Underground",
+    "Bussey Building",
+    "Electric Ballroom",
+    "Cirque le Soir",
+    "Dalston Superstore"
+  ],
+  "bars": [
+    "Tayēr + Elementary",
+    "Satan's Whiskers",
+    "Nightjar",
+    "Connaught Bar",
+    "Swift",
+    "Happiness Forgets",
+    "Coupette",
+    "Bar Termini",
+    "Experimental Cocktail Club",
+    "Gordon's Wine Bar",
+    "The French House",
+    "Ye Olde Cheshire Cheese",
+    "The Churchill Arms",
+    "The George Inn",
+    "Mother Kelly's",
+    "Queen of Hoxton"
+  ],
+  "rooftops": [
+    "Frank's Café",
+    "Sky Garden",
+    "Netil360",
+    "Seabird",
+    "Madison"
+  ],
+  "beach": [],
+  "food": [
+    "Borough Market",
+    "Dishoom",
+    "Padella",
+    "Beigel Bake",
+    "Barrafina",
+    "Camden Market",
+    "Brixton Village",
+    "Mercato Metropolitano",
+    "Sketch"
+  ],
+  "brunch": [
+    "Granger & Co",
+    "Pophams",
+    "E5 Bakehouse"
+  ],
+  "coffee": [
+    "Monmouth Coffee",
+    "Prufrock Coffee",
+    "Kaffeine",
+    "Ozone Coffee"
+  ],
+  "live": [
+    "Ronnie Scott's",
+    "The Jazz Cafe",
+    "O2 Academy Brixton",
+    "Roundhouse",
+    "Royal Albert Hall",
+    "Scala",
+    "The Windmill Brixton",
+    "Moth Club"
+  ]
+}

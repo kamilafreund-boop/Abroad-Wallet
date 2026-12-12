@@ -1,0 +1,12 @@
+{
+  "city": "byron-bay",
+  "reviewed": "2026-12",
+  "clubs": ["Woody's Surf Shack", "Cheeky Monkey's", "Lala Land"],
+  "bars": ["Railway Friendly Bar", "Balcony Bar", "St Elmo", "Treehouse on Belongil", "Byron Bay Brewery", "Stone & Wood"],
+  "rooftops": [],
+  "beach": ["Beach Hotel", "Beach Byron Bay", "Rae's on Wategos"],
+  "food": ["Three Blue Ducks", "Miss Margarita", "Fishheads", "Light Years", "Pass Café"],
+  "brunch": ["Top Shop", "Bayleaf Café", "Combi"],
+  "coffee": [],
+  "live": ["Great Northern Hotel"]
+}

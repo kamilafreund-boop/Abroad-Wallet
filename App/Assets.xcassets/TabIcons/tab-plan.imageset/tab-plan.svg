@@ -1,0 +1,10 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+  <g id="calendar" fill="none" stroke="#000000" stroke-width="64" stroke-linecap="round" stroke-linejoin="round">
+    <path id="page" d="M352 256 H238 C166 256 128 296 128 368 L129 784 C129 858 167 896 240 896 L784 895 C858 895 896 857 896 784 L895 368 C895 295 857 256 784 256 H672" />
+    <path id="top-edge" d="M352 256 Q512 254 672 256" />
+    <path id="left-ring" d="M352 128 Q350 224 352 320" />
+    <path id="right-ring" d="M672 128 Q674 224 672 320" />
+    <path id="header-divider" d="M130 448 Q512 445 894 448" />
+    <path id="day-mark" d="M426 661 Q512 659 598 661" />
+  </g>
+</svg>

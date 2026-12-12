@@ -1,0 +1,60 @@
+{
+ "madrid": {
+  "name": "Madrid",
+  "places": 2142,
+  "counts": {
+   "coffee": {
+    "available": 804,
+    "kept": 280
+   },
+   "food": {
+    "available": 3989,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 547,
+    "kept": 120
+   },
+   "bars": {
+    "available": 1489,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 142,
+    "kept": 142
+   },
+   "culture": {
+    "available": 279,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 275,
+    "kept": 160
+   },
+   "shops": {
+    "available": 347,
+    "kept": 160
+   }
+  },
+  "wellKnown": 53,
+  "curated": 56,
+  "prefix": [
+   "Azotea del Círculo → Azotea de Círculo de Bellas Artes",
+   "Sala de Despiece → Sala de Despiece 2"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Universidad",
+   "Chueca",
+   "Barrio de las Letras",
+   "Barrio de la Latina"
+  ],
+  "hours": {
+   "known": 1008,
+   "parsed": 816
+  },
+  "disused": 27,
+  "dupes": 128,
+  "kb": 447
+ }
+}

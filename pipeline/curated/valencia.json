@@ -1,0 +1,52 @@
+{
+  "city": "valencia",
+  "reviewed": "2026-12",
+  "clubs": [
+    "L'Umbracle",
+    "Mya",
+    "Dub Club"
+  ],
+  "bars": [
+    "Café de las Horas",
+    "Johnny Maracas",
+    "Ubik Café",
+    "Café Negrito",
+    "Tyris on Tap",
+    "Olhöps Craft Beer House",
+    "Café Sant Jaume",
+    "Kaf Café"
+  ],
+  "rooftops": [],
+  "beach": [
+    "Akuarela Playa",
+    "Marina Beach Club",
+    "La Fábrica de Hielo"
+  ],
+  "food": [
+    "Mercado Central",
+    "Central Bar",
+    "Casa Montaña",
+    "Bar Pilar",
+    "La Pepica",
+    "Casa Carmela",
+    "Horchatería Santa Catalina",
+    "Mercado de Colón",
+    "Mercat de Russafa",
+    "Canalla Bistro",
+    "El Trocito del Medio"
+  ],
+  "brunch": [
+    "La Más Bonita",
+    "Dulce de Leche"
+  ],
+  "coffee": [],
+  "live": [
+    "Jimmy Glass",
+    "Black Note",
+    "Radio City",
+    "16 Toneladas",
+    "Loco Club",
+    "Café del Duende",
+    "Palau de la Música"
+  ]
+}

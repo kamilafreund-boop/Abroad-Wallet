@@ -1,0 +1,66 @@
+{
+  "city": "tel-aviv",
+  "reviewed": "2026-12",
+  "clubs": [
+    "The Block",
+    "Kuli Alma",
+    "Alphabet",
+    "Gagarin",
+    "Radio EPGB",
+    "Breakfast Club",
+    "Pasáž",
+    "Shalvata",
+    "Lima Lima",
+    "Teder.fm"
+  ],
+  "bars": [
+    "Imperial Craft Cocktail Bar",
+    "Bellboy",
+    "Spicehaus",
+    "Concierge",
+    "Jasper Johns",
+    "Satchmo",
+    "Herzl 16",
+    "Sputnik",
+    "Prozdor",
+    "Beer Bazaar",
+    "Mike's Place",
+    "Paris Texas"
+  ],
+  "rooftops": [],
+  "beach": [
+    "Clara",
+    "Banana Beach",
+    "Manta Ray"
+  ],
+  "food": [
+    "Carmel Market",
+    "Sarona Market",
+    "Port Said",
+    "North Abraxas",
+    "HaKosem",
+    "Abu Hassan",
+    "Dr. Shakshuka",
+    "Abulafia",
+    "Taizu",
+    "Shila",
+    "The Container"
+  ],
+  "brunch": [
+    "Benedict",
+    "Café Xoho",
+    "Puaa",
+    "Nechama Vahetzi"
+  ],
+  "coffee": [
+    "Cafelix",
+    "Nahat Café"
+  ],
+  "live": [
+    "Barby",
+    "Zappa",
+    "Levontin 7",
+    "Beit Haamudim",
+    "Ozen Bar"
+  ]
+}

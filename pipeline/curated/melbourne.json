@@ -1,0 +1,12 @@
+{
+  "city": "melbourne",
+  "reviewed": "2026-12",
+  "clubs": ["Revolver Upstairs", "Brown Alley", "New Guernica", "Ferdydurke", "Hugs & Kisses", "Love Machine", "Night Cat", "Laundry Bar", "Lucky Coq", "Ms Collins"],
+  "bars": ["Black Pearl", "Above Board", "Caretaker's Cottage", "Bar Margaux", "Gin Palace", "Romeo Lane", "Byrdi", "Union Electric", "Section 8", "Lily Blacks", "Arbory Afloat", "Young & Jackson", "Garden State Hotel", "Mountain Goat Brewery", "Gerald's Bar"],
+  "rooftops": ["Siglo", "Naked for Satan", "Loop Roof", "Campari House", "The Emerson", "Bomba"],
+  "beach": ["Republica", "Captain Baxter", "Stokehouse"],
+  "food": ["Queen Victoria Market", "South Melbourne Market", "Lune Croissanterie", "Chin Chin", "Supernormal", "Tipo 00", "Pellegrini's Espresso Bar", "ShanDong MaMa", "Hakata Gensuke"],
+  "brunch": ["Higher Ground", "Top Paddock", "Hardware Société", "The Kettle Black"],
+  "coffee": ["Patricia Coffee Brewers", "Market Lane Coffee", "Seven Seeds", "Proud Mary", "St Ali", "Brother Baba Budan"],
+  "live": ["Corner Hotel", "The Tote", "Northcote Social Club", "Forum Melbourne", "Hotel Esplanade", "The Workers Club", "Bird's Basement", "Paris Cat Jazz Club"]
+}

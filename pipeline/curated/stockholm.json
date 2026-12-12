@@ -1,0 +1,12 @@
+{
+  "city": "stockholm",
+  "reviewed": "2026-12",
+  "clubs": ["Trädgården", "Under Bron", "Berns", "Sturecompagniet", "Spy Bar", "Café Opera", "Solidaritet", "Kägelbanan", "Fållan", "Patricia", "Marie Laveau"],
+  "bars": ["Tjoget", "Pharmarium", "Linje Tio", "Cadierbaren", "Riche", "Sturehof", "Hosoi", "Häktet", "Akkurat", "Omnipollos Hatt", "Kvarnen", "Morfar Ginko", "Mälarpaviljongen", "Café Tranan", "Oliver Twist"],
+  "rooftops": ["Himlen", "Tak", "Gondolen", "Mosebacke"],
+  "beach": [],
+  "food": ["Östermalms Saluhall", "Hötorgshallen", "Meatballs for the People", "Pelikan", "Urban Deli", "Nystekt Strömming", "Barobao", "Hermans", "Taverna Brillo", "Den Gyldene Freden", "Vete-Katten", "Rosendals Trädgård"],
+  "brunch": ["Greasy Spoon", "Café Saturnus", "Pom & Flora"],
+  "coffee": ["Drop Coffee", "Johan & Nyström", "Mellqvist Kaffebar", "Café Pascal", "Kaffeverket", "Snickarbacken 7"],
+  "live": ["Nalen", "Fasching", "Stampen", "Glenn Miller Café", "Södra Teatern"]
+}

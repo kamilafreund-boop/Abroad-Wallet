@@ -1,0 +1,74 @@
+{
+  "city": "edinburgh",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Cabaret Voltaire",
+    "Sneaky Pete's",
+    "La Belle Angèle",
+    "The Liquid Room",
+    "The Bongo Club",
+    "Hive",
+    "Why Not",
+    "Lulu",
+    "Opium"
+  ],
+  "bars": [
+    "Panda & Sons",
+    "Bramble",
+    "Hoot the Redeemer",
+    "Lucky Liquor Co.",
+    "Nauticus",
+    "Devil's Advocate",
+    "Paradise Palms",
+    "The Bow Bar",
+    "The Oxford Bar",
+    "The Sheep Heid Inn",
+    "Café Royal",
+    "Kay's Bar",
+    "Bennets Bar",
+    "The Abbotsford",
+    "Deacon Brodie's Tavern",
+    "Salt Horse",
+    "Tigerlily"
+  ],
+  "rooftops": [
+    "Cold Town House"
+  ],
+  "beach": [],
+  "food": [
+    "The Kitchin",
+    "The Ship on the Shore",
+    "Fishers",
+    "Ondine",
+    "Timberyard",
+    "Dishoom",
+    "Oink",
+    "Mums Great Comfort Food",
+    "Bonnie & Wild",
+    "Edinburgh Street Food",
+    "Mary's Milk Bar"
+  ],
+  "brunch": [
+    "Loudons",
+    "The Pantry",
+    "Urban Angel"
+  ],
+  "coffee": [
+    "Fortitude Coffee",
+    "Brew Lab",
+    "Machina Espresso",
+    "Lowdown Coffee",
+    "Artisan Roast",
+    "Williams & Johnson Coffee"
+  ],
+  "live": [
+    "Sandy Bell's",
+    "The Voodoo Rooms",
+    "Usher Hall",
+    "Stramash",
+    "Whistle Binkies",
+    "Leith Depot",
+    "Summerhall",
+    "Henry's Cellar Bar"
+  ]
+}

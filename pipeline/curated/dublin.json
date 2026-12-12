@@ -1,0 +1,73 @@
+{
+  "city": "dublin",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Copper Face Jacks",
+    "Dicey's Garden",
+    "Opium",
+    "Everleigh Garden",
+    "Krystle",
+    "Lost Lane",
+    "Hangar",
+    "Tramline",
+    "Pygmalion",
+    "Wigwam"
+  ],
+  "bars": [
+    "The Temple Bar",
+    "The Brazen Head",
+    "The Stag's Head",
+    "Kehoe's",
+    "The Long Hall",
+    "Mulligan's",
+    "Toner's",
+    "The Palace Bar",
+    "Grogan's",
+    "O'Donoghue's",
+    "The Bank on College Green",
+    "Café en Seine",
+    "Peruke & Periwig",
+    "Vintage Cocktail Club",
+    "Bar 1661",
+    "P. Mac's",
+    "Sin É",
+    "Against the Grain"
+  ],
+  "rooftops": [
+    "Sophie's"
+  ],
+  "beach": [],
+  "food": [
+    "Bewley's",
+    "Leo Burdock",
+    "Bunsen",
+    "Klaw",
+    "Fade Street Social",
+    "The Winding Stair",
+    "Gallagher's Boxty House",
+    "Chapter One"
+  ],
+  "brunch": [
+    "Brother Hubbard",
+    "Two Pups",
+    "The Fumbally",
+    "Herbstreet",
+    "Póg"
+  ],
+  "coffee": [
+    "3FE",
+    "Kaph",
+    "Two Boys Brew",
+    "Proper Order Coffee Co."
+  ],
+  "live": [
+    "Whelan's",
+    "The Cobblestone",
+    "Vicar Street",
+    "Olympia Theatre",
+    "The Button Factory",
+    "The Workman's Club",
+    "The Grand Social",
+    "The Sugar Club"
+  ]
+}

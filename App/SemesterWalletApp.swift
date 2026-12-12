@@ -1,0 +1,169 @@
+import SwiftUI
+
+@main
+struct SemesterWalletApp: App {
+    @State private var store = AppStore()
+    @State private var cities = CityStore()
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(store)
+                .environment(cities)
+                .preferredColorScheme(store.data.settings.appearance.scheme)
+                .tint(Theme.brass)
+                .onOpenURL { url in
+                    if let p = SharePayload.decode(url) { store.pendingShare = p }
+                }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .background, .inactive: store.flush()
+            case .active:
+                Task { await Reminders.refresh(store: store, ctx: Ctx(store, cities)) }
+            @unknown default: break
+            }
+        }
+    }
+}
+
+extension Appearance {
+    var scheme: ColorScheme? {
+        switch self {
+        case .system: return nil
+        case .light: return .light
+        case .dark: return .dark
+        }
+    }
+}
+
+// MARK: - Opening a place from anywhere
+
+struct OpenPlaceAction {
+    var action: (Place) -> Void = { _ in }
+    func callAsFunction(_ p: Place) { action(p) }
+}
+
+private struct OpenPlaceKey: EnvironmentKey {
+    static let defaultValue = OpenPlaceAction()
+}
+
+extension EnvironmentValues {
+    var openPlace: OpenPlaceAction {
+        get { self[OpenPlaceKey.self] }
+        set { self[OpenPlaceKey.self] = newValue }
+    }
+}
+
+// MARK: - Root: onboarding gate, top bar, tab content, tab bar
+
+struct RootView: View {
+    @Environment(AppStore.self) private var store
+    @Environment(CityStore.self) private var cities
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage("root.tab") private var tabRaw = AppTab.plan.rawValue
+    @State private var opened: PlaceRef?
+    @State private var showSettings = false
+    @State private var confirmClear = false
+
+    private var tab: Binding<AppTab> {
+        Binding(get: { AppTab(rawValue: tabRaw) ?? .plan }, set: { tabRaw = $0.rawValue })
+    }
+
+    var body: some View {
+        Group {
+            if !store.data.settings.onboarded || store.data.settings.cityId == nil {
+                OnboardingView()
+            } else {
+                main
+            }
+        }
+        .task(id: "\(store.data.settings.cityId ?? "")|\(store.loadSampleWhenReady)") { await loadCity() }
+    }
+
+    private var main: some View {
+        let ctx = Ctx(store, cities)
+        return VStack(spacing: 0) {
+            TopBar(ctx: ctx, onMoney: { tab.wrappedValue = .money }, onSettings: { showSettings = true })
+            if store.data.hasSample {
+                SampleBanner { confirmClear = true }
+            }
+            ZStack(alignment: .top) {
+                Group {
+                    if cities.city == nil {
+                        loadingState
+                    } else {
+                        switch tab.wrappedValue {
+                        case .plan: PlanView()
+                        case .discover: DiscoverView()
+                        case .lists: ListsView()
+                        case .money: MoneyView()
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                if let m = store.moment {
+                    MomentBanner(moment: m)
+                        .padding(.top, 8)
+                        .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                        .onTapGesture { store.moment = nil }
+                        .task(id: m.id) {
+                            try? await Task.sleep(nanoseconds: 3_500_000_000)
+                            if store.moment?.id == m.id {
+                                withAnimation(reduceMotion ? nil : .calm) { store.moment = nil }
+                            }
+                        }
+                        .zIndex(1)
+                }
+            }
+            .animation(reduceMotion ? nil : .calm, value: store.moment)
+            TabBar(tab: tab)
+        }
+        .paperBackground()
+        .environment(\.openPlace, OpenPlaceAction { opened = PlaceRef(place: $0) })
+        .sheet(item: $opened) { ref in
+            PlaceDetailView(place: ref.place)
+                .environment(\.openPlace, OpenPlaceAction { opened = PlaceRef(place: $0) })
+                .presentationDragIndicator(.visible)
+        }
+        .sheet(isPresented: $showSettings) { SettingsView() }
+        .sheet(item: Binding(get: { store.pendingShare }, set: { store.pendingShare = $0 })) { p in
+            ImportedShareView(payload: p)
+        }
+        .confirmationDialog("Clear the sample semester?", isPresented: $confirmClear, titleVisibility: .visible) {
+            Button("Start with my own") { store.clearSamples() }
+        } message: {
+            Text("Removes the sample places, memories, spending and jar deposits. Your budget, dates and quiz stay.")
+        }
+    }
+
+    private var loadingState: some View {
+        VStack(spacing: 12) {
+            if let e = cities.error {
+                Text(e).font(.serif(.body)).foregroundStyle(Theme.ink)
+                Text("Try choosing the city again in Settings.").font(.footnote).foregroundStyle(Theme.inkSoft)
+            } else {
+                ProgressView()
+                Text("Opening the city map…").font(.footnote).foregroundStyle(Theme.inkSoft)
+            }
+        }
+        .padding(40)
+    }
+
+    private func loadCity() async {
+        guard let id = store.data.settings.cityId else { return }
+        await cities.load(id)
+        guard let city = cities.city, city.id == id else { return }
+        var byName: [String: Int] = [:]
+        for (i, a) in city.areas.enumerated() { byName[a.n] = i }
+        store.areaIndexByName = byName
+        if store.loadSampleWhenReady {
+            store.loadSampleWhenReady = false
+            let clock = CityClock(tz: city.timeZone)
+            SampleData.load(into: store, city: city, clock: clock, perEur: cities.index?.fxPerEur ?? [:])
+        }
+        let keep = Set(store.data.journal.compactMap(\.photo))
+        Task.detached(priority: .background) { PhotoStore.prune(keeping: keep) }
+    }
+}

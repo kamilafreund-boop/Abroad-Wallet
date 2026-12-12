@@ -1,0 +1,12 @@
+{
+  "city": "venice",
+  "reviewed": "2026-12",
+  "clubs": [],
+  "bars": ["Cantina Do Mori", "Al Timon", "Il Mercante", "Bacaro Risorto", "Cantina Do Spade", "All'Arco", "Al Mercà", "Osteria Al Squero", "Cantine del Vino già Schiavi", "Harry's Bar", "Bar Longhi", "Il Paradiso Perduto", "Vino Vero", "Margaret Duchamp", "Ai Do Draghi", "Osteria alla Bifora", "Café Noir"],
+  "rooftops": ["Skyline Rooftop Bar", "Terrazza Danieli"],
+  "beach": [],
+  "food": ["Antiche Carampane", "Osteria Bancogiro", "Trattoria Al Gatto Nero", "Trattoria da Romano", "Dal Moro's", "Osteria alle Testiere", "Trattoria alla Madonna", "Osteria La Zucca", "Pasticceria Tonolo", "Rosticceria Gislon", "Gelatoteca Suso", "Gelateria Nico"],
+  "brunch": [],
+  "coffee": ["Caffè Florian", "Torrefazione Cannaregio", "Caffè del Doge", "Gran Caffè Quadri"],
+  "live": ["Venice Jazz Club", "Teatro La Fenice", "Torino@Notte"]
+}

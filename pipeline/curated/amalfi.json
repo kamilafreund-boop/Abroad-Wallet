@@ -1,0 +1,12 @@
+{
+  "city": "amalfi",
+  "reviewed": "2026-12",
+  "clubs": ["Music on the Rocks", "Africana Famous Club"],
+  "bars": ["Franco's Bar", "Fauno Bar", "Bollicine", "Fuoro 51", "Chaplin's Pub"],
+  "rooftops": [],
+  "beach": ["Da Adolfo", "Arienzo Beach Club", "La Gavitella", "Leonelli's Beach", "Peter's Beach", "Marameo Beach"],
+  "food": ["Chez Black", "La Sponda", "Da Gemma", "Lo Smeraldino", "Sal De Riso", "La Tagliata", "Donna Rosa", "O' Parrucchiano La Favorita", "Da Emilia"],
+  "brunch": [],
+  "coffee": ["Pasticceria Pansa"],
+  "live": []
+}

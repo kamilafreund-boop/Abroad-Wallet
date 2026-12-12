@@ -1,0 +1,12 @@
+{
+  "city": "sicily",
+  "reviewed": "2026-12",
+  "clubs": ["Mercati Generali", "Banacher", "I Candelai", "Septimo"],
+  "bars": ["Mikalsa", "Botteghe Colletti", "Taverna Azzurra", "Bocum", "Champagneria del Massimo", "Nievski", "Razmataz", "Morgana Bar", "Mocambo", "Café Wunderbar", "Re di Bastoni", "Biblios Café"],
+  "rooftops": [],
+  "beach": [],
+  "food": ["Antica Focacceria San Francesco", "Nni Franco u Vastiddaru", "Ke Palle", "Bar Touring", "Mercato di Ballarò", "Mercato del Capo", "Osteria Ballarò", "Ferro di Cavallo", "Buatta Cucina Popolana", "Pasticceria Cappello", "Savia", "Scirocco Sicilian Fish Lab", "Bam Bar", "Caseificio Borderi", "Ostaria del Duomo", "Lo Scoglio Ubriaco"],
+  "brunch": [],
+  "coffee": [],
+  "live": ["Teatro Massimo", "Teatro Massimo Bellini", "Zō Centro Culture Contemporanee"]
+}

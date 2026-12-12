@@ -1,0 +1,71 @@
+{
+  "city": "porto",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Plano B",
+    "Gare Porto",
+    "Indústria",
+    "Eskada",
+    "Pérola Negra",
+    "Passos Manuel",
+    "Armazém do Chá"
+  ],
+  "bars": [
+    "Café Candelabro",
+    "Aduela",
+    "The Royal Cocktail Club",
+    "Capela Incomum",
+    "Galeria de Paris",
+    "Café Au Lait",
+    "Tendinha dos Clérigos",
+    "Casa do Livro",
+    "Letraria",
+    "Catraio",
+    "Fábrica da Picaria",
+    "Wine Quay Bar",
+    "Prova",
+    "Vinologia",
+    "Bonaparte"
+  ],
+  "rooftops": [
+    "Miradouro Ignez"
+  ],
+  "beach": [
+    "Shis",
+    "Praia da Luz"
+  ],
+  "food": [
+    "Café Santiago",
+    "Cervejaria Brasão",
+    "Casa Guedes",
+    "Conga",
+    "Gazela",
+    "Mercado do Bolhão",
+    "Majestic Café",
+    "Bufete Fase",
+    "Taberna dos Mercadores",
+    "Tapabento",
+    "Leitaria da Quinta do Paço",
+    "O Gaveto",
+    "Salta o Muro"
+  ],
+  "brunch": [
+    "Zenith",
+    "Early",
+    "Época"
+  ],
+  "coffee": [
+    "Combi Coffee Roasters",
+    "7G Roaster",
+    "Mesa 325"
+  ],
+  "live": [
+    "Casa da Música",
+    "Hot Five",
+    "Maus Hábitos",
+    "Hard Club",
+    "Coliseu do Porto",
+    "Casa da Mariquinhas",
+    "Mal Cozinhado"
+  ]
+}

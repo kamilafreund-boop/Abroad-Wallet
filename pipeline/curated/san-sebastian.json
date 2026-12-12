@@ -1,0 +1,49 @@
+{
+  "city": "san-sebastian",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Bataplan",
+    "Gu",
+    "Le Bukowski"
+  ],
+  "bars": [
+    "Museo del Whisky",
+    "Bar Akerbeltz",
+    "Mala Gissona Beer House"
+  ],
+  "rooftops": [],
+  "beach": [
+    "La Perla",
+    "Café de la Concha"
+  ],
+  "food": [
+    "La Cuchara de San Telmo",
+    "Bar Néstor",
+    "Gandarias",
+    "Borda Berri",
+    "Bar Txepetxa",
+    "Ganbara",
+    "Atari Gastroleku",
+    "La Viña",
+    "Bar Zeruko",
+    "Casa Urola",
+    "A Fuego Negro",
+    "Bar Sport",
+    "Goiz Argi",
+    "Bar Bergara",
+    "Arzak",
+    "Akelarre",
+    "Mercado de la Bretxa"
+  ],
+  "brunch": [],
+  "coffee": [
+    "Sakona Coffee Roasters",
+    "Old Town Coffee"
+  ],
+  "live": [
+    "Dabadaba",
+    "Altxerri",
+    "Etxekalte",
+    "Kursaal"
+  ]
+}

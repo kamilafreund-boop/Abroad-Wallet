@@ -1,0 +1,12 @@
+{
+  "city": "bologna",
+  "reviewed": "2026-12",
+  "clubs": ["Kindergarten", "Numa Club", "Matis", "Cassero", "TPO", "Sottotetto Sound Club", "Arterìa"],
+  "bars": ["Osteria del Sole", "Le Stanze", "Camera a Sud", "Bar Senza Nome", "Nu Lounge Bar", "Ruggine", "Altotasso", "Marsalino", "Enoteca Storica Faccioli", "The Celtic Druid", "Birreria Popolare", "Le Serre dei Giardini", "Chalet dei Giardini Margherita"],
+  "rooftops": [],
+  "beach": [],
+  "food": ["Trattoria Da Me", "Osteria dell'Orsa", "Tamburini", "Mercato di Mezzo", "Mercato delle Erbe", "Trattoria Anna Maria", "Sfoglia Rina", "All'Osteria Bottega", "Trattoria di Via Serra", "Cremeria Cavour", "Sorbetteria Castiglione"],
+  "brunch": ["Forno Brisa"],
+  "coffee": ["Caffè Terzi", "Caffè Zanarini"],
+  "live": ["Cantina Bentivoglio", "Bravo Caffè", "Locomotiv Club", "Covo Club", "Estragon", "Freakout Club", "Camera Jazz & Music Club"]
+}

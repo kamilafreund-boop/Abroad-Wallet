@@ -1,0 +1,28 @@
+{
+  "city": "tenerife",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Papagayo Beach Club",
+    "Monkey Beach Club",
+    "Tramps"
+  ],
+  "bars": [],
+  "rooftops": [],
+  "beach": [
+    "Lago Martiánez"
+  ],
+  "food": [
+    "Mercado de Nuestra Señora de África",
+    "La Hierbita",
+    "Bodegón Tocuyo",
+    "Régulo",
+    "El Rincón de Juan Carlos"
+  ],
+  "brunch": [],
+  "coffee": [],
+  "live": [
+    "Auditorio de Tenerife",
+    "Teatro Leal",
+    "Teatro Guimerá"
+  ]
+}

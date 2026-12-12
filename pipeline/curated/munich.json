@@ -1,0 +1,12 @@
+{
+  "city": "munich",
+  "reviewed": "2026-12",
+  "clubs": ["P1", "Blitz Club", "Harry Klein", "Bahnwärter Thiel", "Rote Sonne", "Neuraum", "Milchbar", "089 Bar", "Pimpernel", "Call me Drella", "Crux", "Paradiso Tanzbar", "Mixed Munich Arts"],
+  "bars": ["Hofbräuhaus", "Augustiner-Keller", "Chinesischer Turm", "Königlicher Hirschgarten", "Augustiner Bräustuben", "Schneider Bräuhaus", "Löwenbräukeller", "Paulaner am Nockherberg", "Seehaus", "Schumann's", "Goldene Bar", "Bar Gabányi", "Zephyr Bar", "Les Fleurs du Mal", "Holy Home", "Jaded Monkey"],
+  "rooftops": ["Vorhoelzer Forum", "Lonely Broccoli"],
+  "beach": [],
+  "food": ["Viktualienmarkt", "Café Frischhut", "Dallmayr", "Brenner", "Tantris", "Haxnbauer", "Wirtshaus in der Au", "Nürnberger Bratwurst Glöckl am Dom"],
+  "brunch": ["Café Luitpold", "Café Reitschule", "Cotidiano", "Café Puck"],
+  "coffee": ["Man versus Machine", "Vits der Kaffee", "Standl 20", "Lost Weekend"],
+  "live": ["Muffatwerk", "Backstage", "Jazzclub Unterfahrt", "Milla", "Strom", "Feierwerk", "Tonhalle"]
+}

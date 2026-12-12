@@ -1,0 +1,12 @@
+{
+  "city": "athens",
+  "reviewed": "2026-12",
+  "clubs": ["Lohan Nightclub", "Six d.o.g.s", "Bios", "Romantso", "Death Disco"],
+  "bars": ["The Clumsies", "Baba Au Rum", "Noel", "Drunk Sinatra", "Brettos", "Gin Joint", "Heteroclito", "Oinoscent", "Booze Cooperativa", "Cantina Social", "Hoxton", "Barley Cargo"],
+  "rooftops": ["A for Athens", "360 Cocktail Bar", "Couleur Locale", "Galaxy Bar", "GB Roof Garden"],
+  "beach": ["Akanthus", "Bolivar Beach Bar", "Balux", "Astir Beach", "Yabanaki"],
+  "food": ["Lukumades", "Μπαϊρακτάρης", "Βαρβάκειος Αγορά", "Τα Καραμανλίδικα του Φάνη", "Seychelles", "Feyrouz", "Μαύρο Πρόβατο", "Cookoovaya", "Nolan"],
+  "brunch": ["Black Duck Garden", "Little Kook"],
+  "coffee": ["Taf Coffee", "Mind the Cup", "The Underdog", "Kokkion", "Tailor Made", "Little Tree Books & Coffee"],
+  "live": ["Half Note Jazz Club", "Gagarin 205", "Fuzz Club", "Kyttaro Live", "Gazarte"]
+}

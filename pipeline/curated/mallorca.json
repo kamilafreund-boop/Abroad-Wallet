@@ -1,0 +1,49 @@
+{
+  "city": "mallorca",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Tito's",
+    "BCM Planet Dance",
+    "Megapark",
+    "Abraxas",
+    "Garito Café"
+  ],
+  "bars": [
+    "Abaco",
+    "Brassclub",
+    "Bierkönig",
+    "Café La Lonja",
+    "Sa Fonda"
+  ],
+  "rooftops": [
+    "Hostal Cuba"
+  ],
+  "beach": [
+    "Nikki Beach Mallorca",
+    "Purobeach Palma",
+    "Nassau Beach Club",
+    "Anima Beach"
+  ],
+  "food": [
+    "Mercat de l'Olivar",
+    "Mercat de Santa Catalina",
+    "Mercado Gastronómico San Juan",
+    "Ca'n Joan de s'Aigo",
+    "Bar Bosch",
+    "Celler Sa Premsa",
+    "Ca n'Eduardo",
+    "Ca's Patró March",
+    "Sa Fàbrica de Gelats",
+    "Bens d'Avall"
+  ],
+  "brunch": [
+    "Mama Carmen's",
+    "Rosevelvet Bakery"
+  ],
+  "coffee": [],
+  "live": [
+    "Jazz Voyeur Club",
+    "Es Gremi",
+    "Trui Teatre"
+  ]
+}

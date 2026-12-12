@@ -1,0 +1,29 @@
+{
+  "city": "toledo",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Círculo de Arte",
+    "Pícaro"
+  ],
+  "bars": [
+    "El Enebro",
+    "Taberna El Botero",
+    "La Abadía"
+  ],
+  "rooftops": [
+    "Parador de Toledo"
+  ],
+  "beach": [],
+  "food": [
+    "Mercado de San Agustín",
+    "Bar Ludeña",
+    "Cervecería El Trébol",
+    "Alfileritos 24",
+    "Adolfo",
+    "Iván Cerdeño",
+    "La Orza"
+  ],
+  "brunch": [],
+  "coffee": [],
+  "live": []
+}

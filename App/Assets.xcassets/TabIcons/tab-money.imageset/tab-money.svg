@@ -1,0 +1,7 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+  <g id="wallet" fill="none" stroke="#000000" stroke-width="64" stroke-linecap="round" stroke-linejoin="round">
+    <path id="body" d="M252 250 C383 248 644 249 771 251 C816 252 850 285 851 330 L852 694 C852 746 819 779 769 780 C631 783 390 781 253 780 C204 779 171 746 171 697 L172 334 C172 285 203 251 252 250 Z" />
+    <path id="flap" d="M173 408 C174 445 195 470 232 491 L424 593 C478 621 540 622 595 594 L790 491 C829 470 851 444 851 408" />
+    <circle id="clasp" cx="512" cy="487" r="43" />
+  </g>
+</svg>

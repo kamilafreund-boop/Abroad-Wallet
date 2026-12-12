@@ -1,0 +1,38 @@
+{
+  "city": "marbella",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Olivia Valère",
+    "Pangea",
+    "Tibu Banús",
+    "Funky Buddha"
+  ],
+  "bars": [
+    "Sinatra Bar"
+  ],
+  "rooftops": [
+    "Breathe"
+  ],
+  "beach": [
+    "Nikki Beach Marbella",
+    "Ocean Club",
+    "Purobeach Marbella",
+    "La Sala by the Sea",
+    "Trocadero Arena",
+    "Bounty Beach",
+    "Amàre Beach",
+    "Nao Pool Club"
+  ],
+  "food": [
+    "La Sala Puerto Banús",
+    "Skina",
+    "Bar El Estrecho",
+    "Casanis Bistrot",
+    "Messina"
+  ],
+  "brunch": [],
+  "coffee": [],
+  "live": [
+    "Starlite"
+  ]
+}

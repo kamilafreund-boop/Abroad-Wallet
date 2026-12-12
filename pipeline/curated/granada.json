@@ -1,0 +1,45 @@
+{
+  "city": "granada",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Granada 10",
+    "Camborio",
+    "Industrial Copera",
+    "Planta Baja",
+    "Boogaclub"
+  ],
+  "bars": [
+    "Bodegas Castañeda",
+    "Taberna La Tana",
+    "La Antigualla",
+    "El Bar de Fede"
+  ],
+  "rooftops": [
+    "El Huerto de Juan Ranas",
+    "Carmen Mirador de Aixa"
+  ],
+  "beach": [],
+  "food": [
+    "Los Diamantes",
+    "Bar Poë",
+    "Café Fútbol",
+    "Café Bib-Rambla",
+    "Bar Ávila",
+    "Ruta del Azafrán",
+    "El Trillo",
+    "Mercado San Agustín",
+    "Puesto 43",
+    "Hicuri Art Restaurant"
+  ],
+  "brunch": [],
+  "coffee": [],
+  "live": [
+    "Peña La Platería",
+    "Le Chien Andalou",
+    "Jardines de Zoraya",
+    "Bohemia Jazz Café",
+    "Cuevas Los Tarantos",
+    "Venta El Gallo",
+    "Eshavira"
+  ]
+}

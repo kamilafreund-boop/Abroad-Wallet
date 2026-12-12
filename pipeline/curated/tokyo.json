@@ -1,0 +1,12 @@
+{
+  "city": "tokyo",
+  "reviewed": "2026-12",
+  "clubs": ["WOMB", "Sound Museum Vision", "Atom Tokyo", "Harlem", "Circus Tokyo", "Vent", "Zero Tokyo", "Warp Shinjuku", "V2 Tokyo", "Oath", "Spread", "Gas Panic"],
+  "bars": ["Bar BenFiddich", "The SG Club", "Gen Yamamoto", "Bar High Five", "Star Bar Ginza", "Bar Trench", "Zoetrope", "Albatross", "Bar Martha", "JBS", "Kamiya Bar", "Goodbeer Faucets", "Ant 'n Bee", "Two Dogs Taproom"],
+  "rooftops": ["New York Bar", "Two Rooms", "Shibuya Sky"],
+  "beach": [],
+  "food": ["Tsukiji Outer Market", "Ebisu Yokocho", "Tokyo Ramen Street", "Fuunji", "Afuri", "Sushi Dai", "Gonpachi", "Tonkatsu Maisen", "Harajuku Gyoza Rou", "Daikokuya"],
+  "brunch": ["Ivy Place", "Bricolage Bread & Co."],
+  "coffee": ["Koffee Mameya", "Glitch Coffee & Roasters", "Onibus Coffee", "Fuglen Tokyo", "About Life Coffee Brewers", "Little Nap Coffee Stand", "Bear Pond Espresso", "Café de l'Ambre", "Chatei Hatou"],
+  "live": ["Blue Note Tokyo", "Shinjuku Pit Inn", "Liquidroom", "Shinjuku Loft", "Shimokitazawa Shelter", "WWW", "Shibuya Club Quattro", "Billboard Live Tokyo", "Koenji High"]
+}

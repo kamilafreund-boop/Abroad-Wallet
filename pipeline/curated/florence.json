@@ -1,0 +1,12 @@
+{
+  "city": "florence",
+  "reviewed": "2026-12",
+  "clubs": ["Space Electronic", "Tenax", "YAB", "Bamboo Lounge Club", "Blob Club", "Twice", "Full Up", "Red Garter"],
+  "bars": ["Lion's Fountain", "The Fiddler's Elbow", "Mad Souls & Spirits", "Rasputin", "Locale Firenze", "Manifattura", "Le Volpi e l'Uva", "Il Santino", "Moyo", "Flò Lounge Bar", "Cabiria", "Caffè Sant'Ambrogio", "Fiaschetteria Nuvoli", "Mostodolce", "Kikuya"],
+  "rooftops": ["SE·STO on Arno", "B-Roof", "Angel Roof", "Divina Terrazza"],
+  "beach": [],
+  "food": ["All'Antico Vinaio", "Trattoria Mario", "Mercato Centrale", "Trattoria Sostanza", "Gusta Pizza", "Osteria Santo Spirito", "Il Santo Bevitore", "Trattoria Zà Zà", "Da Nerbone", "Trattoria 4 Leoni", "Gelateria dei Neri", "Vivoli"],
+  "brunch": ["La Ménagère", "Le Vespe Café", "Melaleuca"],
+  "coffee": ["Ditta Artigianale", "Coffee Mantra", "Caffè Gilli", "Rivoire"],
+  "live": ["Viper Theatre", "BeBop Music Club", "Combo Social Club"]
+}

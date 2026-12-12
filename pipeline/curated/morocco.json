@@ -1,0 +1,47 @@
+{
+  "city": "morocco",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Pacha Marrakech",
+    "Theatro Marrakech",
+    "So Lounge"
+  ],
+  "bars": [
+    "Le Baromètre",
+    "Kechmara",
+    "Bô & Zin"
+  ],
+  "rooftops": [
+    "Nomad",
+    "Café des Épices",
+    "Terrasse des Épices",
+    "Le Salama",
+    "Kabana",
+    "L'Mida",
+    "El Fenn",
+    "Taros"
+  ],
+  "beach": [
+    "Ocean Vagabond",
+    "Le Chalet de la Plage",
+    "Paradis Plage"
+  ],
+  "food": [
+    "Al Fassia",
+    "Le Comptoir Darna",
+    "Grand Café de la Poste",
+    "Café Arabe",
+    "Dar Yacout",
+    "Le Foundouk",
+    "Plus61",
+    "Atay Café",
+    "Café Clock",
+    "The Ruined Garden",
+    "Nur",
+    "La Table by Madada",
+    "Casa Hassan"
+  ],
+  "brunch": [],
+  "coffee": [],
+  "live": []
+}

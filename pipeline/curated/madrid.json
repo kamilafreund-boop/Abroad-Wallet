@@ -1,0 +1,75 @@
+{
+  "city": "madrid",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Teatro Kapital",
+    "Ištar",
+    "Medias Puri",
+    "Shôko",
+    "Opium Madrid",
+    "Teatro Barceló",
+    "Joy Eslava",
+    "Goya Social Club",
+    "Gabana",
+    "Bling Bling",
+    "Fortuny",
+    "Lula Club",
+    "Siroco"
+  ],
+  "bars": [
+    "Los Amantes",
+    "Salmon Guru",
+    "1862 Dry Bar",
+    "Museo Chicote",
+    "Del Diego",
+    "Angelita",
+    "Macera",
+    "Viva Madrid",
+    "Toni2",
+    "La Vía Láctea",
+    "Tupperware",
+    "El Tigre",
+    "La Venencia",
+    "Fábrica Maravillas",
+    "Taberna Ángel Sierra",
+    "Cervecería Alemana"
+  ],
+  "rooftops": [
+    "Azotea del Círculo",
+    "Picalagartos",
+    "The Hat|The Hat Rooftop Bar",
+    "Gau&Café",
+    "Ginkgo Sky Bar"
+  ],
+  "beach": [],
+  "food": [
+    "Mercado de San Miguel",
+    "Sobrino de Botín|Botín",
+    "Casa Lucio",
+    "Chocolatería San Ginés",
+    "El Brillante",
+    "Casa Labra",
+    "Sala de Despiece",
+    "Juana la Loca",
+    "Mercado de San Ildefonso",
+    "StreetXO"
+  ],
+  "brunch": [
+    "Federal Café",
+    "Ojalá",
+    "Pum Pum Café"
+  ],
+  "coffee": [
+    "Toma Café",
+    "Hola Coffee",
+    "Misión Café",
+    "Hanso Café"
+  ],
+  "live": [
+    "Café Central",
+    "Bogui Jazz",
+    "Corral de la Morería",
+    "Cardamomo",
+    "La Riviera"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "city": "rome",
+  "reviewed": "2026-12",
+  "clubs": ["Goa Club", "Shari Vari Playhouse", "Piper Club", "Akab", "Lanificio 159", "Spazio Novecento", "Jackie O'", "Club Derrière", "Art Cafè", "Qube", "Planet Roma", "Circolo degli Illuminati", "Rashomon"],
+  "bars": ["The Jerry Thomas Project", "Drink Kong", "Freni e Frizioni", "Bar San Calisto", "Ma Che Siete Venuti a Fà", "Scholars Lounge", "Drunken Ship", "Sloppy Sam's", "Open Baladin", "Bir & Fud", "Il Goccetto", "Ai Tre Scalini", "Blackmarket Hall", "Co.So.", "Spirito", "Il Marchese", "Bar del Fico"],
+  "rooftops": ["Terrazza Borromini", "Terrazza Les Etoiles", "Up Sunset Bar", "Minerva Roof Garden"],
+  "beach": ["Singita Miracle Beach", "Gilda on the Beach"],
+  "food": ["Da Enzo al 29", "Salumeria Roscioli", "Antico Forno Roscioli", "Pizzarium", "Trapizzino", "Supplì Roma", "Armando al Pantheon", "Felice a Testaccio", "Mercato di Testaccio", "Seu Pizza Illuminati"],
+  "brunch": ["Marigold", "Coromandel", "Bakery House"],
+  "coffee": ["Sant'Eustachio Il Caffè", "Faro - Luminari del Caffè", "Pergamino Caffè", "Sciascia Caffè 1919"],
+  "live": ["Alexanderplatz Jazz Club", "Big Mama", "Gregory's Jazz Club", "Charity Café", "Casa del Jazz"]
+}

@@ -1,0 +1,12 @@
+{
+  "city": "verona",
+  "reviewed": "2026-12",
+  "clubs": ["Alter Ego", "Berfi's Club"],
+  "bars": ["Caffè Filippini", "Antica Bottega del Vino", "Osteria del Bugiardo", "Osteria Sottoriva", "Cappa Cafè", "Caffè Dante Bistrot", "Le Vecete", "Osteria Morandin"],
+  "rooftops": ["Terrazza Bar al Ponte"],
+  "beach": [],
+  "food": ["Trattoria Al Pompiere", "Osteria Al Duca", "Locanda 4 Cuochi", "Trattoria al Bersagliere", "Du de Cope", "Casa Perbellini"],
+  "brunch": [],
+  "coffee": ["Caffè Borsari"],
+  "live": ["Arena di Verona", "Interzona"]
+}

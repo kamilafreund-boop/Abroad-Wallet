@@ -1,0 +1,470 @@
+{
+ "built": "2026-12-12",
+ "fxPerEur": {
+  "EUR": 1,
+  "GBP": 0.86,
+  "USD": 1.16,
+  "CAD": 1.62,
+  "AUD": 1.77,
+  "NZD": 2,
+  "CHF": 0.94,
+  "JPY": 175,
+  "CNY": 8.3,
+  "KRW": 1650,
+  "SGD": 1.5,
+  "HKD": 9,
+  "INR": 101,
+  "MXN": 21.5,
+  "BRL": 6.3,
+  "SEK": 11,
+  "NOK": 11.7,
+  "DKK": 7.46,
+  "ISK": 144,
+  "CZK": 24.4,
+  "HUF": 390,
+  "PLN": 4.25,
+  "MAD": 10.7,
+  "ILS": 3.9,
+  "ZAR": 20.3,
+  "THB": 37.5,
+  "IDR": 19000,
+  "ALL": 97
+ },
+ "fxDate": "2026-11",
+ "credit": "© OpenStreetMap contributors",
+ "cities": [
+  {
+   "id": "madrid",
+   "name": "Madrid",
+   "country": "Spain",
+   "region": "Europe",
+   "tz": "Europe/Madrid",
+   "currency": "EUR",
+   "cost": 1,
+   "center": [
+    40.42,
+    -3.703
+   ],
+   "places": 2142,
+   "areas": 36,
+   "wellKnown": 53,
+   "kb": 447
+  }
+ ],
+ "pending": [
+  {
+   "id": "london",
+   "name": "London",
+   "country": "United Kingdom",
+   "region": "Europe"
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "country": "France",
+   "region": "Europe"
+  },
+  {
+   "id": "barcelona",
+   "name": "Barcelona",
+   "country": "Spain",
+   "region": "Europe"
+  },
+  {
+   "id": "seville",
+   "name": "Seville",
+   "country": "Spain",
+   "region": "Europe"
+  },
+  {
+   "id": "valencia",
+   "name": "Valencia",
+   "country": "Spain",
+   "region": "Europe"
+  },
+  {
+   "id": "granada",
+   "name": "Granada",
+   "country": "Spain",
+   "region": "Europe"
+  },
+  {
+   "id": "malaga",
+   "name": "Málaga",
+   "country": "Spain",
+   "region": "Europe"
+  },
+  {
+   "id": "marbella",
+   "name": "Marbella",
+   "country": "Spain",
+   "region": "Europe"
+  },
+  {
+   "id": "san-sebastian",
+   "name": "San Sebastián",
+   "country": "Spain",
+   "region": "Europe"
+  },
+  {
+   "id": "toledo",
+   "name": "Toledo",
+   "country": "Spain",
+   "region": "Europe"
+  },
+  {
+   "id": "ibiza",
+   "name": "Ibiza",
+   "country": "Spain",
+   "region": "Europe"
+  },
+  {
+   "id": "mallorca",
+   "name": "Mallorca",
+   "country": "Spain",
+   "region": "Europe"
+  },
+  {
+   "id": "tenerife",
+   "name": "Tenerife",
+   "country": "Spain",
+   "region": "Europe"
+  },
+  {
+   "id": "costa-brava",
+   "name": "Costa Brava",
+   "country": "Spain",
+   "region": "Europe"
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "country": "Italy",
+   "region": "Europe"
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "country": "Italy",
+   "region": "Europe"
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "country": "Italy",
+   "region": "Europe"
+  },
+  {
+   "id": "bologna",
+   "name": "Bologna",
+   "country": "Italy",
+   "region": "Europe"
+  },
+  {
+   "id": "venice",
+   "name": "Venice",
+   "country": "Italy",
+   "region": "Europe"
+  },
+  {
+   "id": "verona",
+   "name": "Verona",
+   "country": "Italy",
+   "region": "Europe"
+  },
+  {
+   "id": "parma",
+   "name": "Parma",
+   "country": "Italy",
+   "region": "Europe"
+  },
+  {
+   "id": "amalfi",
+   "name": "Amalfi Coast",
+   "country": "Italy",
+   "region": "Europe"
+  },
+  {
+   "id": "cinque-terre",
+   "name": "Cinque Terre",
+   "country": "Italy",
+   "region": "Europe"
+  },
+  {
+   "id": "dolomites",
+   "name": "Dolomites",
+   "country": "Italy",
+   "region": "Europe"
+  },
+  {
+   "id": "tuscany",
+   "name": "Tuscany",
+   "country": "Italy",
+   "region": "Europe"
+  },
+  {
+   "id": "sicily",
+   "name": "Sicily",
+   "country": "Italy",
+   "region": "Europe"
+  },
+  {
+   "id": "sardinia",
+   "name": "Sardinia",
+   "country": "Italy",
+   "region": "Europe"
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "country": "Germany",
+   "region": "Europe"
+  },
+  {
+   "id": "munich",
+   "name": "Munich",
+   "country": "Germany",
+   "region": "Europe"
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "country": "Netherlands",
+   "region": "Europe"
+  },
+  {
+   "id": "brussels",
+   "name": "Brussels",
+   "country": "Belgium",
+   "region": "Europe"
+  },
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "country": "Ireland",
+   "region": "Europe"
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "country": "United Kingdom",
+   "region": "Europe"
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "country": "Portugal",
+   "region": "Europe"
+  },
+  {
+   "id": "porto",
+   "name": "Porto",
+   "country": "Portugal",
+   "region": "Europe"
+  },
+  {
+   "id": "prague",
+   "name": "Prague",
+   "country": "Czechia",
+   "region": "Europe"
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "country": "Austria",
+   "region": "Europe"
+  },
+  {
+   "id": "budapest",
+   "name": "Budapest",
+   "country": "Hungary",
+   "region": "Europe"
+  },
+  {
+   "id": "krakow",
+   "name": "Kraków",
+   "country": "Poland",
+   "region": "Europe"
+  },
+  {
+   "id": "warsaw",
+   "name": "Warsaw",
+   "country": "Poland",
+   "region": "Europe"
+  },
+  {
+   "id": "copenhagen",
+   "name": "Copenhagen",
+   "country": "Denmark",
+   "region": "Europe"
+  },
+  {
+   "id": "stockholm",
+   "name": "Stockholm",
+   "country": "Sweden",
+   "region": "Europe"
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "country": "Greece",
+   "region": "Europe"
+  },
+  {
+   "id": "greek-islands",
+   "name": "Greek Islands",
+   "country": "Greece",
+   "region": "Europe"
+  },
+  {
+   "id": "mykonos",
+   "name": "Mykonos",
+   "country": "Greece",
+   "region": "Europe"
+  },
+  {
+   "id": "dubrovnik",
+   "name": "Dubrovnik",
+   "country": "Croatia",
+   "region": "Europe"
+  },
+  {
+   "id": "hvar",
+   "name": "Hvar",
+   "country": "Croatia",
+   "region": "Europe"
+  },
+  {
+   "id": "malta",
+   "name": "Malta",
+   "country": "Malta",
+   "region": "Europe"
+  },
+  {
+   "id": "iceland",
+   "name": "Iceland",
+   "country": "Iceland",
+   "region": "Europe"
+  },
+  {
+   "id": "tromso",
+   "name": "Tromsø",
+   "country": "Norway",
+   "region": "Europe"
+  },
+  {
+   "id": "interlaken",
+   "name": "Interlaken",
+   "country": "Switzerland",
+   "region": "Europe"
+  },
+  {
+   "id": "zermatt",
+   "name": "Zermatt",
+   "country": "Switzerland",
+   "region": "Europe"
+  },
+  {
+   "id": "chamonix",
+   "name": "Chamonix",
+   "country": "France",
+   "region": "Europe"
+  },
+  {
+   "id": "lucerne",
+   "name": "Lucerne",
+   "country": "Switzerland",
+   "region": "Europe"
+  },
+  {
+   "id": "south-of-france",
+   "name": "South of France",
+   "country": "France",
+   "region": "Europe"
+  },
+  {
+   "id": "albania",
+   "name": "Albania",
+   "country": "Albania",
+   "region": "Europe"
+  },
+  {
+   "id": "morocco",
+   "name": "Morocco",
+   "country": "Morocco",
+   "region": "Beyond Europe"
+  },
+  {
+   "id": "tel-aviv",
+   "name": "Tel Aviv",
+   "country": "Israel",
+   "region": "Beyond Europe"
+  },
+  {
+   "id": "cape-town",
+   "name": "Cape Town",
+   "country": "South Africa",
+   "region": "Beyond Europe"
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "country": "Japan",
+   "region": "Beyond Europe"
+  },
+  {
+   "id": "kyoto",
+   "name": "Kyoto",
+   "country": "Japan",
+   "region": "Beyond Europe"
+  },
+  {
+   "id": "thailand",
+   "name": "Thailand",
+   "country": "Thailand",
+   "region": "Beyond Europe"
+  },
+  {
+   "id": "bali",
+   "name": "Bali",
+   "country": "Indonesia",
+   "region": "Beyond Europe"
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "country": "Australia",
+   "region": "Beyond Europe"
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "country": "Australia",
+   "region": "Beyond Europe"
+  },
+  {
+   "id": "perth",
+   "name": "Perth",
+   "country": "Australia",
+   "region": "Beyond Europe"
+  },
+  {
+   "id": "byron-bay",
+   "name": "Byron Bay",
+   "country": "Australia",
+   "region": "Beyond Europe"
+  },
+  {
+   "id": "cairns",
+   "name": "Cairns",
+   "country": "Australia",
+   "region": "Beyond Europe"
+  },
+  {
+   "id": "queenstown",
+   "name": "Queenstown",
+   "country": "New Zealand",
+   "region": "Beyond Europe"
+  }
+ ]
+}

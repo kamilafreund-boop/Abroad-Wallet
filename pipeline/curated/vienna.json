@@ -1,0 +1,12 @@
+{
+  "city": "vienna",
+  "reviewed": "2026-12",
+  "clubs": ["Grelle Forelle", "Flex", "Pratersauna", "Das Werk", "Fluc", "Celeste", "U4", "Praterdome", "Club Auslage", "Sass Music Club", "Kramladen", "Babenberger Passage", "Tanzcafé Jenseits"],
+  "bars": ["Loos American Bar", "Krypt", "Kleinod", "Roberto American Bar", "Tür 7", "Barfly's Club", "Halbestadt Bar", "Kruger's American Bar", "Dino's Apothecary Bar", "Schweizerhaus", "Strandbar Herrmann", "Tel Aviv Beach", "Motto am Fluss", "Zwölf-Apostelkeller", "1516 Brewing Company", "Siebensternbräu", "Krah Krah"],
+  "rooftops": ["Das Loft", "Dachboden", "Atmosphere Rooftop Bar", "Lamée Rooftop"],
+  "beach": [],
+  "food": ["Naschmarkt", "Figlmüller", "Plachutta", "Zum Schwarzen Kameel", "Bitzinger", "Neni am Naschmarkt", "Café Central", "Café Sacher", "Demel", "Café Hawelka"],
+  "brunch": ["Ulrich", "Vollpension", "Joseph Brot"],
+  "coffee": ["Jonas Reindl", "Coffee Pirates", "Kaffeefabrik", "Balthasar"],
+  "live": ["Porgy & Bess", "Jazzland", "Arena Wien", "WUK", "B72", "Rhiz", "Wiener Staatsoper"]
+}

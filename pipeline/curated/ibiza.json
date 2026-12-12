@@ -1,0 +1,50 @@
+{
+  "city": "ibiza",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Hï Ibiza",
+    "Ushuaïa Ibiza",
+    "Pacha",
+    "Amnesia",
+    "DC10",
+    "UNVRS",
+    "Es Paradís",
+    "Lío Ibiza",
+    "Club Chinois",
+    "Cova Santa"
+  ],
+  "bars": [
+    "Café del Mar",
+    "Café Mambo",
+    "Kumharas"
+  ],
+  "rooftops": [],
+  "beach": [
+    "Beachouse Ibiza",
+    "Nassau Beach Club",
+    "Blue Marlin Ibiza",
+    "O Beach Ibiza",
+    "Bora Bora",
+    "Experimental Beach",
+    "Cala Bassa Beach Club",
+    "Beso Beach",
+    "Sunset Ashram",
+    "Amante Ibiza"
+  ],
+  "food": [
+    "Sa Capella",
+    "Can Pilot",
+    "Comidas San Juan",
+    "Can Terra",
+    "Bambuddha"
+  ],
+  "brunch": [
+    "Croissant Show",
+    "Passion Café"
+  ],
+  "coffee": [],
+  "live": [
+    "Teatro Pereyra",
+    "Ibiza Rocks"
+  ]
+}

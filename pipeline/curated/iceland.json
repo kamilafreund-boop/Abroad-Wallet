@@ -1,0 +1,12 @@
+{
+  "city": "iceland",
+  "reviewed": "2026-12",
+  "clubs": ["Austur", "b5", "Prikið", "Kiki Queer Bar", "Pablo Discobar", "Bankastræti Club"],
+  "bars": ["Kaffibarinn", "Lebowski Bar", "Kaldi Bar", "Skúli Craft Bar", "Session Craft Bar", "Slippbarinn", "Jungle Cocktail Bar", "Röntgen", "Ölstofa Kormáks og Skjaldar", "Loftið"],
+  "rooftops": ["Petersen svítan"],
+  "beach": [],
+  "food": ["Bæjarins Beztu Pylsur", "Hlemmur Mathöll", "Grandi Mathöll", "Hamborgarabúllan Tómasar", "Sægreifinn", "Messinn", "Fiskmarkaðurinn", "Grillmarkaðurinn", "Apótek", "Sæta Svínið", "Brauð & Co", "Sandholt"],
+  "brunch": ["Bergsson Mathús", "Grái Kötturinn", "Snaps", "Café Paris"],
+  "coffee": ["Reykjavík Roasters", "Mokka", "Stofan Café", "Kaffihús Vesturbæjar", "Café Babalú"],
+  "live": ["Harpa", "Gaukurinn", "Dillon", "Mengi", "Kex Hostel"]
+}

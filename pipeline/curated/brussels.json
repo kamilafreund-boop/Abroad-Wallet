@@ -1,0 +1,63 @@
+{
+  "city": "brussels",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Fuse",
+    "Mirano",
+    "C12",
+    "Madame Moustache",
+    "Jeux d'Hiver"
+  ],
+  "bars": [
+    "Delirium Café",
+    "À la Mort Subite",
+    "Moeder Lambic Fontainas",
+    "Le Cirio",
+    "Goupil le Fol",
+    "Poechenellekelder",
+    "Au Bon Vieux Temps",
+    "À l'Imaige de Nostre-Dame",
+    "Toone",
+    "Monk",
+    "Café Central",
+    "Celtica",
+    "Café Belga",
+    "Bar du Matin",
+    "Le Roi des Belges",
+    "Café Walvis",
+    "Brasserie Cantillon"
+  ],
+  "rooftops": [],
+  "beach": [],
+  "food": [
+    "Fritland",
+    "Maison Antoine",
+    "Noordzee",
+    "Maison Dandoy",
+    "Fin de Siècle",
+    "Nüetnigenough",
+    "Belga Queen",
+    "Arcadi",
+    "Comme Chez Soi",
+    "Mokafé"
+  ],
+  "brunch": [
+    "Peck 47"
+  ],
+  "coffee": [
+    "MOK",
+    "OR Espresso Bar",
+    "Café Capitale",
+    "Aksum Coffee House"
+  ],
+  "live": [
+    "Ancienne Belgique",
+    "Botanique",
+    "Forest National",
+    "Flagey",
+    "L'Archiduc",
+    "Bonnefooi",
+    "Sounds Jazz Club",
+    "Magasin 4"
+  ]
+}

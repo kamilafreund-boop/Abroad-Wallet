@@ -1,0 +1,12 @@
+{
+  "city": "parma",
+  "reviewed": "2026-12",
+  "clubs": [],
+  "bars": ["Tabarro", "Antica Osteria Fontana"],
+  "rooftops": [],
+  "beach": [],
+  "food": ["Trattoria del Tribunale", "Trattoria Gallo d'Oro", "Ristorante Cocchi", "Parizzi", "Trattoria dei Corrieri", "Pepèn", "Salumeria Garibaldi", "Antica Cereria", "Trattoria Ai Due Platani", "Pasticceria Torino", "Osteria del Gesso"],
+  "brunch": [],
+  "coffee": [],
+  "live": ["Teatro Regio di Parma", "Campus Industry Music"]
+}

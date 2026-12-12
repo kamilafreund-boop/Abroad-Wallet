@@ -1,0 +1,70 @@
+{
+  "city": "cape-town",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Club 31",
+    "Fiction",
+    "The Waiting Room",
+    "Harringtons"
+  ],
+  "bars": [
+    "The Gin Bar",
+    "The Athletic Club & Social",
+    "House of Machines",
+    "Outrage of Modesty",
+    "Asoka",
+    "Publik",
+    "Openwine",
+    "Beerhouse",
+    "Devil's Peak Brewing",
+    "Woodstock Brewery",
+    "The Village Idiot",
+    "Yours Truly"
+  ],
+  "rooftops": [
+    "Tjing Tjing",
+    "The Willaston Bar",
+    "Grand Daddy"
+  ],
+  "beach": [
+    "Café Caprice",
+    "Shimmy Beach Club",
+    "La Med",
+    "Grand Africa Café & Beach",
+    "The Bungalow"
+  ],
+  "food": [
+    "Kloof Street House",
+    "The Pot Luck Club",
+    "Neighbourgoods Market",
+    "V&A Food Market",
+    "Mojo Market",
+    "Mama Africa",
+    "Gold Restaurant",
+    "Bo-Kaap Kombuis",
+    "Chef's Warehouse",
+    "Codfather",
+    "Giovanni's Deli World"
+  ],
+  "brunch": [
+    "Clarke's",
+    "Loading Bay",
+    "Jason Bakery",
+    "Kleinsky's Delicatessen",
+    "Hemelhuijs"
+  ],
+  "coffee": [
+    "Truth Coffee",
+    "Origin Coffee Roasting",
+    "Deluxe Coffeeworks",
+    "Rosetta Roastery",
+    "Bean There Coffee",
+    "Haas Coffee"
+  ],
+  "live": [
+    "The Crypt Jazz Restaurant",
+    "Marco's African Place",
+    "The Piano Bar",
+    "Alexander Bar"
+  ]
+}

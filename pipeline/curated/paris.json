@@ -1,0 +1,79 @@
+{
+  "city": "paris",
+  "reviewed": "2026-12",
+  "clubs": [
+    "Rex Club",
+    "La Machine du Moulin Rouge",
+    "Badaboum",
+    "Djoon",
+    "Faust",
+    "Mix Club",
+    "La Java",
+    "L'Arc Paris",
+    "Raspoutine",
+    "Bus Palladium",
+    "Silencio",
+    "Nuits Fauves",
+    "La Station - Gare des Mines"
+  ],
+  "bars": [
+    "Little Red Door",
+    "Candelaria",
+    "Le Syndicat",
+    "Harry's New York Bar",
+    "Bar Hemingway",
+    "Danico",
+    "CopperBay",
+    "Le Mary Celeste",
+    "Le Comptoir Général",
+    "Rosa Bonheur",
+    "Aux Folies",
+    "Café Charbon",
+    "Le Baron Rouge",
+    "Le Piano Vache",
+    "Dirty Dick",
+    "Paname Brewing Company"
+  ],
+  "rooftops": [
+    "Le Perchoir",
+    "Créatures",
+    "Bonnie",
+    "Terrass'' Hôtel",
+    "Le Georges"
+  ],
+  "beach": [],
+  "food": [
+    "Bouillon Chartier",
+    "Bouillon Pigalle",
+    "L'As du Fallafel",
+    "Pink Mamma",
+    "Le Relais de l'Entrecôte",
+    "Marché des Enfants Rouges",
+    "Café de Flore",
+    "Les Deux Magots",
+    "Septime",
+    "Breizh Café"
+  ],
+  "brunch": [
+    "Holybelly",
+    "Season",
+    "Café Mericourt",
+    "Ob-La-Di"
+  ],
+  "coffee": [
+    "Ten Belles",
+    "KB CaféShop",
+    "Coutume",
+    "Boot Café"
+  ],
+  "live": [
+    "Le Caveau de la Huchette",
+    "New Morning",
+    "Duc des Lombards",
+    "Sunset-Sunside",
+    "La Bellevilloise",
+    "Bataclan",
+    "La Cigale",
+    "Point Éphémère"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "city": "perth",
+  "reviewed": "2026-12",
+  "clubs": ["Geisha Bar", "Pleasure Club", "Connections", "Hip-E Club"],
+  "bars": ["Sneaky Tony's", "Alabama Song", "Lalla Rookh", "Wolf Lane", "Helvetica", "The Flour Factory", "Varnish on King", "Hula Bula Bar", "Northbridge Brewing Company", "Ezra Pound", "Leederville Hotel", "Lucky Shag", "Little Creatures", "Sail & Anchor", "Norfolk Hotel", "Strange Company"],
+  "rooftops": ["Mechanics Institute", "Bob's Bar"],
+  "beach": ["Cottesloe Beach Hotel", "Indiana", "Ocean Beach Hotel", "Bathers Beach House", "Bib & Tucker", "Clancy's Fish Pub"],
+  "food": ["Fremantle Markets", "Lucky Chan's Laundry + Noodle Bar", "Chicho Gelato", "Le Vietnam", "Petition Kitchen", "Hummus Club", "Il Lido", "Amberjacks", "Kakulas Bros", "Bread in Common"],
+  "brunch": ["Gordon Street Garage", "Sayers", "Moore & Moore Café"],
+  "coffee": ["Telegram Coffee", "Five Senses Coffee", "La Veen Coffee", "Pixel Coffee Brewers"],
+  "live": ["The Bird", "Rosemount Hotel", "Badlands Bar", "Freo.Social", "Mojo's", "Rechabite", "Ellington Jazz Club", "Lyric's Underground"]
+}

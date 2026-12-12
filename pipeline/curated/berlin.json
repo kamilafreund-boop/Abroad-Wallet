@@ -1,0 +1,12 @@
+{
+  "city": "berlin",
+  "reviewed": "2026-12",
+  "clubs": ["Berghain", "Tresor", "Sisyphos", "KitKatClub", "Kater Blau", "://about blank", "Ritter Butzke", "Matrix", "Cassiopeia", "Club der Visionäre", "Hoppetosse", "Else", "RSO.Berlin", "Revier Südost"],
+  "bars": ["Prater Garten", "Café am Neuen See", "Buck and Breck", "Becketts Kopf", "Fragrances", "Herr Lindemann", "Velvet Bar", "Truffle Pig", "Würgeengel", "Victoria Bar", "Schwarze Traube", "Kumpelnest 3000", "Möbel-Olfe", "Mein Haus am See", "Hopfenreich", "BRLO Brwhouse", "Das Gift"],
+  "rooftops": ["Klunkerkranich", "Monkey Bar", "Deck5", "Solar"],
+  "beach": [],
+  "food": ["Markthalle Neun", "Mustafa's Gemüse Kebap", "Curry 36", "Konnopke's Imbiß", "Burgermeister", "Monsieur Vuong", "Grill Royal", "Clärchens Ballhaus"],
+  "brunch": ["House of Small Wonder", "Benedict", "Silo Coffee", "Roamers"],
+  "coffee": ["The Barn", "Bonanza Coffee Roasters", "Five Elephant", "Westberlin", "Father Carpenter", "Distrikt Coffee"],
+  "live": ["Lido", "SO36", "Astra Kulturhaus", "Huxleys Neue Welt", "A-Trane", "B-Flat"]
+}

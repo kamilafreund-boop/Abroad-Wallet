@@ -1,0 +1,12 @@
+# Xcode
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# Place-data pipeline: raw Overpass downloads are large and can be fetched again
+# (`node pipeline/fetch.mjs`); the built city files in PlaceData/ are what the app ships.
+pipeline/cache/
+pipeline/reports/fetch.log
+node_modules/

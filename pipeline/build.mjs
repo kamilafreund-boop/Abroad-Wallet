@@ -1,0 +1,748 @@
+#!/usr/bin/env node
+// Step 2 of the place-data pipeline: turn cached raw OpenStreetMap data into the static
+// per-city JSON the app ships with, plus an index and a coverage report.
+//
+//   node pipeline/build.mjs            build every cached city
+//   node pipeline/build.mjs madrid     build one city
+//   node pipeline/build.mjs --partial  also build cities whose download is still in progress,
+//                                      from the pieces fetched so far (marked partial in the index)
+//
+// What it does, per city:
+//   1. classify named places into the app's categories and kinds
+//   2. drop disused venues and duplicates (the same venue as a point and a building)
+//   3. score popularity from how well documented a place is, minus a penalty for chains
+//   4. match the hand-curated "well known" names (pipeline/curated/<id>.json)
+//   5. keep the best places per category by popularity (never by distance), with
+//      generous nightlife quotas, and always keep curated matches
+//   6. derive 20–40 neighbourhoods from OSM place nodes and the busiest nightlife areas
+//   7. estimate price level and spend per head, scaled by the city's cost multiplier
+//   8. parse OSM opening_hours into weekly intervals where the syntax is simple enough
+//
+// Output: PlaceData/<id>.json, PlaceData/index.json, pipeline/reports/coverage.md,
+//         pipeline/reports/unmatched.json
+// Data © OpenStreetMap contributors, ODbL.
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { CITIES, FX_PER_EUR, FX_DATE } from './cities.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(HERE, '..');
+const CACHE = path.join(HERE, 'cache');
+const CURATED = path.join(HERE, 'curated');
+const OUT = path.join(ROOT, 'PlaceData');
+const REPORTS = path.join(HERE, 'reports');
+
+const CATS = ['coffee', 'food', 'sweet', 'bars', 'clubs', 'culture', 'outdoors', 'shops'];
+const QUOTA = {
+  big: { coffee: 280, food: 650, sweet: 120, bars: 450, clubs: 220, culture: 180, outdoors: 160, shops: 160 },
+  mid: { coffee: 160, food: 380, sweet: 80, bars: 280, clubs: 130, culture: 110, outdoors: 110, shops: 100 },
+  small: { coffee: 90, food: 220, sweet: 50, bars: 170, clubs: 70, culture: 60, outdoors: 80, shops: 60 },
+};
+// Estimated spend per head in euros at Madrid prices, by category and price level 0–4.
+const SPEND = {
+  coffee: [0, 3, 6, 10, 16],
+  sweet: [0, 4, 7, 12, 18],
+  food: [0, 12, 22, 40, 85],
+  bars: [0, 8, 14, 24, 45],
+  clubs: [0, 10, 16, 25, 45],
+  culture: [0, 6, 12, 25, 45],
+  outdoors: [0, 5, 12, 20, 40],
+  shops: [0, 10, 20, 35, 60],
+};
+
+// ── helpers ────────────────────────────────────────────────────────────────
+
+const R = 6371000;
+function dist(aLat, aLon, bLat, bLon) {
+  const toRad = Math.PI / 180;
+  const dLat = (bLat - aLat) * toRad, dLon = (bLon - aLon) * toRad;
+  const s = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * toRad) * Math.cos(bLat * toRad) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(s));
+}
+
+function stripAccents(s) {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/ß/g, 'ss').replace(/ø/g, 'o').replace(/Ø/g, 'O').replace(/æ/g, 'ae').replace(/Æ/g, 'AE')
+    .replace(/ł/g, 'l').replace(/Ł/g, 'L').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/ı/g, 'i')
+    .replace(/œ/g, 'oe').replace(/þ/g, 'th').replace(/ð/g, 'd');
+}
+
+const FILLER = new Set(('bar bars club sala the discoteca disco discotheque nightclub restaurant restaurante ristorante ' +
+  'cafe caffe cafeteria pub lounge cocktail cocktails taberna tavern trattoria osteria pizzeria brasserie bistro bistrot ' +
+  'el la los las le les il lo gli i l de del di da du des der die das d and y e et at of on a an n').split(' '));
+
+export function normalize(name) {
+  if (!name) return '';
+  const base = stripAccents(String(name)).toLowerCase().replace(/&/g, ' and ').replace(/['’`´]/g, '').replace(/[^a-z0-9]+/g, ' ');
+  return base.split(' ').filter((w) => w && !FILLER.has(w)).join(' ');
+}
+
+const GENERIC = new Set(('central plaza mercado market terraza terrazza terrace rooftop roof jazz sky beach playa plage spiaggia ' +
+  'garden jardin giardino museo museum park parque parco kiosko kiosk social house home corner station studio loft sunset ' +
+  'paradise sol luna mar sea ocean blue azul vino wine beer cerveza birra bier coffee espresso tapas pizza sushi ramen ' +
+  'gelato gelateria bakery panaderia boulangerie club bar cafe pub restaurant 1 2 3 360 sur norte nord sud centro centre center ' +
+  'city town old new grand royal palace palacio port porto harbour harbor marina bay').split(' '));
+
+function late(intervals) {
+  return !!intervals && intervals.some(([, , e]) => e >= 25 * 60);
+}
+
+function isDisused(t) {
+  if (Object.keys(t).some((k) => /^(disused|abandoned|was|removed|demolished|razed|destroyed):/.test(k))) return true;
+  if (/^(closed|off)$/i.test((t.opening_hours || '').trim())) return true;
+  if (/\((closed|cerrado|chiuso|fermé|geschlossen)\)/i.test(t.name || '')) return true;
+  if (/permanently closed/i.test(t.name || '')) return true;
+  if (t.end_date && /^\d{4}/.test(t.end_date) && t.end_date.slice(0, 4) < '2026') return true;
+  if (t.access === 'private' && (t.leisure === 'park' || t.leisure === 'garden')) return true;
+  return false;
+}
+
+// ── opening hours ──────────────────────────────────────────────────────────
+
+const DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+const TIME = String.raw`\d{1,2}:\d{2}`;
+const SPAN = String.raw`${TIME}\s*-\s*${TIME}\+?|${TIME}\+`;
+const SUBRULE = new RegExp(String.raw`^(?:([A-Za-z][A-Za-z,\- ]*?)\s+)?((?:${SPAN})(?:\s*,\s*(?:${SPAN}))*|off|closed)\s*(?:"[^"]*")?$`);
+
+function toMin(s) { const [h, m] = s.split(':').map(Number); return h * 60 + m; }
+
+function parseDays(spec) {
+  const out = new Set();
+  let onlyHolidays = true;
+  for (const tok of spec.replace(/\s+/g, '').split(',')) {
+    if (!tok) continue;
+    if (tok === 'PH' || tok === 'SH') continue;
+    onlyHolidays = false;
+    const m = tok.match(/^(Mo|Tu|We|Th|Fr|Sa|Su)(?:-(Mo|Tu|We|Th|Fr|Sa|Su))?$/);
+    if (!m) return null;
+    const a = DAYS.indexOf(m[1]), b = m[2] ? DAYS.indexOf(m[2]) : a;
+    for (let d = a; ; d = (d + 1) % 7) { out.add(d); if (d === b) break; }
+  }
+  return onlyHolidays ? 'holiday' : out;
+}
+
+export function parseHours(raw) {
+  if (!raw) return null;
+  const s = raw.trim();
+  if (s === '24/7' || s === 'Mo-Su 00:00-24:00') return DAYS.map((_, d) => [d, 0, 1440]);
+  if (/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|week|easter|sunrise|sunset|dawn|dusk|\[|\|\||open|unknown/i.test(s.replace(/"[^"]*"/g, ''))) return null;
+  const week = Array.from({ length: 7 }, () => null);
+  for (const rule of s.split(/\s*;\s*/).filter(Boolean)) {
+    const subs = rule.split(/,\s*(?=(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)\b)/);
+    subs.forEach((sub, idx) => {
+      if (week === null) return;
+      const m = sub.trim().match(SUBRULE);
+      if (!m) throw new Error('unparsed');
+      let days = m[1] ? parseDays(m[1]) : new Set([0, 1, 2, 3, 4, 5, 6]);
+      if (days === null) throw new Error('unparsed');
+      if (days === 'holiday') return;
+      const times = m[2];
+      const intervals = [];
+      if (!/^(off|closed)$/.test(times)) {
+        for (const span of times.split(/\s*,\s*/)) {
+          if (span.endsWith('+') && !span.includes('-')) { const a = toMin(span.slice(0, -1)); intervals.push([a, a + 300]); continue; }
+          const [a, bRaw] = span.replace('+', '').split(/\s*-\s*/);
+          const start = toMin(a);
+          let end = toMin(bRaw);
+          if (end <= start) end += 1440;
+          if (start >= 1440 || end > 2880) throw new Error('unparsed');
+          intervals.push([start, end]);
+        }
+      }
+      for (const d of days) {
+        if (idx === 0 || week[d] === null) week[d] = [...intervals];
+        else week[d].push(...intervals);
+      }
+    });
+  }
+  if (week.every((w) => w === null)) return null;
+  const out = [];
+  week.forEach((w, d) => (w || []).forEach(([a, b]) => out.push([d, a, b])));
+  return out;
+}
+
+function safeParseHours(raw) { try { return parseHours(raw); } catch { return null; } }
+
+// ── classification ─────────────────────────────────────────────────────────
+
+const CUISINE = {
+  tapas: 'tapas', spanish: 'Spanish', italian: 'Italian', pizza: 'pizza', japanese: 'Japanese', sushi: 'sushi',
+  ramen: 'ramen', chinese: 'Chinese', thai: 'Thai', indian: 'Indian', mexican: 'Mexican', vietnamese: 'Vietnamese',
+  korean: 'Korean', burger: 'burgers', vegan: 'vegan', vegetarian: 'vegetarian', seafood: 'seafood', fish: 'seafood',
+  mediterranean: 'Mediterranean', french: 'French', greek: 'Greek', lebanese: 'Lebanese', middle_eastern: 'Middle Eastern',
+  turkish: 'Turkish', kebab: 'kebab', peruvian: 'Peruvian', american: 'American', regional: 'local', portuguese: 'Portuguese',
+  german: 'German', steak_house: 'steakhouse', brunch: 'brunch', breakfast: 'breakfast', sandwich: 'sandwiches',
+  bagel: 'bagels', falafel: 'falafel', noodle: 'noodles', dumpling: 'dumplings', izakaya: 'izakaya', tempura: 'Japanese',
+  udon: 'udon', soba: 'soba', yakitori: 'yakitori', georgian: 'Georgian', polish: 'Polish', czech: 'Czech',
+  hungarian: 'Hungarian', austrian: 'Austrian', moroccan: 'Moroccan', israeli: 'Israeli', african: 'African',
+  ethiopian: 'Ethiopian', argentinian: 'Argentinian', asian: 'Asian', fusion: 'fusion', international: 'international',
+  basque: 'Basque', catalan: 'Catalan', andalusian: 'Andalusian', galician: 'Galician', tuscan: 'Tuscan',
+  sicilian: 'Sicilian', neapolitan: 'pizza', piadina: 'piadina', crepe: 'crêpes', chicken: 'chicken', bbq: 'barbecue',
+  barbecue: 'barbecue', australian: 'Australian', british: 'British', irish: 'Irish', scottish: 'Scottish',
+  fish_and_chips: 'fish & chips', pasta: 'pasta', dim_sum: 'dim sum', hot_pot: 'hot pot', taiwanese: 'Taiwanese',
+  indonesian: 'Indonesian', balinese: 'Balinese', malaysian: 'Malaysian', icelandic: 'Icelandic', danish: 'Danish',
+  swedish: 'Swedish', nordic: 'Nordic', scandinavian: 'Nordic', poke: 'poke', salad: 'salads', healthy: 'healthy',
+  bakery: 'bakery', cafe: 'café', fine_dining: 'fine dining', gourmet: 'fine dining', wine_bar: 'wine bar',
+  croatian: 'Croatian', albanian: 'Albanian', maltese: 'Maltese', venetian: 'Venetian', bolognese: 'Bolognese',
+  emilian: 'Emilian', roman: 'Roman', ligurian: 'Ligurian', sardinian: 'Sardinian', provencal: 'Provençal', savoyard: 'Savoyard',
+  swiss: 'Swiss', tyrolean: 'Tyrolean', bavarian: 'Bavarian', belgian: 'Belgian', dutch: 'Dutch', indonesian_dutch: 'Indonesian',
+  south_african: 'South African', brazilian: 'Brazilian', caribbean: 'Caribbean', cuban: 'Cuban', colombian: 'Colombian',
+  venezuelan: 'Venezuelan', arepa: 'arepas', empanada: 'empanadas', churros: 'churros', donut: 'doughnuts',
+};
+
+function cuisines(t) {
+  return (t.cuisine || '').toLowerCase().split(/[;,]/).map((x) => x.trim()).filter(Boolean);
+}
+
+function classify(t) {
+  const a = t.amenity, s = t.shop, tour = t.tourism, l = t.leisure;
+  const name = (t.name || '').toLowerCase();
+  const genre = ((t['music:genre'] || '') + ' ' + (t.genre || '') + ' ' + (t.music || '')).toLowerCase();
+  const cu = cuisines(t);
+  if (a === 'nightclub') {
+    if (/techno|house|electro/.test(genre + ' ' + name)) return { cat: 'clubs', kind: 'techno club' };
+    if (/jazz/.test(genre + ' ' + name)) return { cat: 'clubs', kind: 'jazz' };
+    return { cat: 'clubs', kind: 'club' };
+  }
+  if (a === 'music_venue' || a === 'concert_hall' || (a === 'theatre' && t['theatre:type'] === 'concert_hall')) {
+    return { cat: 'clubs', kind: /jazz/.test(genre + ' ' + name) ? 'jazz' : 'live music' };
+  }
+  if (a === 'bar' || a === 'pub' || a === 'biergarten') {
+    if (t.rooftop === 'yes' || /rooftop|azotea|sky ?bar|\broof\b|terrazza panoramica/.test(name)) return { cat: 'bars', kind: 'rooftop' };
+    if (/jazz/.test(genre + ' ' + name)) return { cat: 'clubs', kind: 'jazz' };
+    if (a === 'biergarten' || t.beer_garden === 'yes' || /biergarten|beer garden/.test(name)) return { cat: 'bars', kind: 'beer garden' };
+    if (t.cocktails === 'yes' || t['drink:cocktail'] === 'yes' || /cocktail|c[oó]ctel|speakeasy|mixolog/.test(name)) return { cat: 'bars', kind: 'cocktail bar' };
+    if (/^(served|yes)$/.test(t['drink:wine'] || '') || /\bvino|\bvinos|wine|vinoteca|enoteca|bodega|\bcave\b|weinbar|vinho|vinbar|\bvin\b|winebar/.test(name)) return { cat: 'bars', kind: 'wine bar' };
+    if (t.craft_beer === 'yes' || t.microbrewery === 'yes' || /craft|cervecer|birrific|brew|taproom|tap room|beer|bierh|ale ?house|pivovar|piwiarnia/.test(name)) return { cat: 'bars', kind: 'craft beer' };
+    if (t.live_music === 'yes') return { cat: 'bars', kind: 'live music bar' };
+    if (a === 'pub') return { cat: 'bars', kind: 'pub' };
+    if (/karaoke/.test(name)) return { cat: 'bars', kind: 'karaoke' };
+    return { cat: 'bars', kind: 'bar' };
+  }
+  if (a === 'ice_cream') return { cat: 'sweet', kind: 'ice cream' };
+  if (a === 'cafe') {
+    if (cu.some((c) => /ice_cream|frozen_yogurt|gelato/.test(c))) return { cat: 'sweet', kind: 'ice cream' };
+    if (cu.some((c) => /cake|dessert|pastry|donut|crepe|churro|waffle|chocolate/.test(c)) || /churrer|pasteler|pâtisserie|patisserie|pasticceria|cukrár|cukier|konditor|chocolat/.test(name)) return { cat: 'sweet', kind: 'pastry & dessert' };
+    if (cu.includes('brunch') || cu.includes('breakfast') || /brunch/.test(name)) return { cat: 'coffee', kind: 'brunch café' };
+    if (cu.includes('bubble_tea') || /bubble tea/.test(name)) return { cat: 'sweet', kind: 'bubble tea' };
+    if (cu.includes('tea') || /\btea\b|teahouse|salón de té|kissa/.test(name)) return { cat: 'coffee', kind: 'tea room' };
+    return { cat: 'coffee', kind: cu.includes('coffee_shop') || /roaster|specialty|tostador/.test(name) ? 'specialty coffee' : 'café' };
+  }
+  if (a === 'restaurant' || a === 'fast_food' || a === 'food_court') {
+    if (a === 'food_court') return { cat: 'food', kind: 'food hall' };
+    if (cu.some((c) => /ice_cream|gelato/.test(c))) return { cat: 'sweet', kind: 'ice cream' };
+    if (cu.includes('brunch') || /brunch/.test(name)) return { cat: 'food', kind: 'brunch' };
+    for (const c of cu) if (CUISINE[c]) return { cat: 'food', kind: CUISINE[c] };
+    if (/ramen/.test(name)) return { cat: 'food', kind: 'ramen' };
+    if (/sushi/.test(name)) return { cat: 'food', kind: 'sushi' };
+    if (/pizz/.test(name)) return { cat: 'food', kind: 'pizza' };
+    if (/taquer|tacos/.test(name)) return { cat: 'food', kind: 'Mexican' };
+    if (/izakaya/.test(name)) return { cat: 'food', kind: 'izakaya' };
+    if (/tapas|taberna|tasca|mesón|meson/.test(name)) return { cat: 'food', kind: 'tapas' };
+    return { cat: 'food', kind: a === 'fast_food' ? 'quick bite' : 'restaurant' };
+  }
+  if (a === 'marketplace') return { cat: 'shops', kind: 'market' };
+  if (a === 'theatre') return { cat: 'culture', kind: 'theatre' };
+  if (a === 'arts_centre') return { cat: 'culture', kind: 'arts centre' };
+  if (a === 'cinema') return { cat: 'culture', kind: 'cinema' };
+  if (tour === 'museum') return { cat: 'culture', kind: 'museum' };
+  if (tour === 'gallery') return { cat: 'culture', kind: 'gallery' };
+  if (tour === 'viewpoint') return { cat: 'outdoors', kind: 'viewpoint' };
+  if (l === 'beach_resort') return { cat: 'bars', kind: 'beach club' };
+  if (l === 'park') return { cat: 'outdoors', kind: 'park' };
+  if (l === 'garden') return { cat: 'outdoors', kind: 'garden' };
+  if (l === 'nature_reserve') return { cat: 'outdoors', kind: 'nature reserve' };
+  if (t.natural === 'beach') return { cat: 'outdoors', kind: 'beach' };
+  if (s === 'books') return { cat: 'shops', kind: 'bookshop' };
+  if (s === 'second_hand' || s === 'clothes') return { cat: 'shops', kind: 'vintage' };
+  if (s === 'antiques') return { cat: 'shops', kind: 'antiques' };
+  if (s === 'music') return { cat: 'shops', kind: 'records' };
+  if (s === 'wine') return { cat: 'shops', kind: 'wine shop' };
+  if (s === 'chocolate') return { cat: 'sweet', kind: 'chocolate' };
+  if (s === 'pastry' || s === 'confectionery') return { cat: 'sweet', kind: 'pastry & dessert' };
+  if (s === 'bakery') return { cat: 'sweet', kind: 'bakery' };
+  return null;
+}
+
+function priceLevel(cat, kind, t, curatedGroup) {
+  const tagged = t['price_range'] || t['price:range'] || t['price_level'];
+  if (tagged) {
+    const n = (tagged.match(/[€$£¥]/g) || []).length;
+    if (n >= 1 && n <= 4) return n;
+  }
+  let p;
+  switch (cat) {
+    case 'coffee': p = kind === 'brunch café' ? 2 : 1; break;
+    case 'sweet': p = kind === 'chocolate' ? 2 : 1; break;
+    case 'food':
+      if (t.amenity === 'fast_food' || ['kebab', 'pizza', 'sandwiches', 'quick bite', 'falafel', 'bagels', 'piadina', 'empanadas', 'arepas', 'chicken', 'fish & chips', 'noodles', 'dumplings', 'food hall'].includes(kind)) p = 1;
+      else if (['fine dining'].includes(kind) || t.stars || /michelin/i.test(t.description || '')) p = 4;
+      else if (['sushi', 'steakhouse', 'seafood', 'French', 'fusion', 'Basque'].includes(kind)) p = 3;
+      else p = 2;
+      break;
+    case 'bars':
+      p = { 'cocktail bar': 3, rooftop: 3, 'beach club': 4, 'wine bar': 2, pub: 2, 'craft beer': 2, 'beer garden': 2, karaoke: 2 }[kind] ?? 2;
+      break;
+    case 'clubs': p = kind === 'club' || kind === 'techno club' ? 3 : 2; break;
+    case 'culture':
+      if (t.fee === 'no') p = 0;
+      else if (kind === 'gallery') p = t.fee === 'yes' ? 1 : 0;
+      else p = { theatre: 3, cinema: 2, museum: 2, 'arts centre': 1 }[kind] ?? 2;
+      break;
+    case 'outdoors': p = t.fee === 'yes' ? 1 : 0; break;
+    case 'shops': p = { market: 1, bookshop: 2, vintage: 2, records: 2, antiques: 3, 'wine shop': 2 }[kind] ?? 2; break;
+    default: p = 2;
+  }
+  // fame alone doesn't make a pub dearer: only famous restaurants and rooftops get a step up
+  if (curatedGroup === 'food' && cat === 'food' && p < 4) p += 1;
+  if (curatedGroup === 'rooftops' && p < 3) p = 3;
+  if (curatedGroup === 'beach') p = 4;
+  return p;
+}
+
+function popularity(t, cat, intervals) {
+  let p = 0;
+  if (t.wikidata) p += 3;
+  if (t.wikipedia) p += 3;
+  if (t.website || t['contact:website'] || t.url) p += 1.5;
+  let social = 0;
+  for (const k of ['contact:instagram', 'instagram', 'contact:facebook', 'facebook', 'contact:tiktok', 'contact:twitter']) if (t[k]) social++;
+  p += Math.min(2, social);
+  if (t.opening_hours) p += 1;
+  if ((cat === 'bars' || cat === 'clubs') && late(intervals)) p += 1;
+  if (t['name:en']) p += 0.5;
+  if (t.phone || t['contact:phone']) p += 0.3;
+  if (t.check_date || t['survey:date']) p += 0.3;
+  if (t.cuisine) p += 0.2;
+  if (t.wheelchair) p += 0.2;
+  if (t.outdoor_seating) p += 0.2;
+  p += Math.min(3, Object.keys(t).length / 6);
+  if (t.brand || t['brand:wikidata'] || t['brand:wikipedia']) p -= 4;
+  return p;
+}
+
+function flags(t, cat, kind, intervals) {
+  let f = '';
+  const cu = cuisines(t);
+  const veg = [t['diet:vegetarian'], t['diet:vegan']];
+  const group = cat === 'clubs' || ['pub', 'beer garden', 'beach club', 'food hall', 'market', 'tapas', 'pizza', 'izakaya', 'Korean', 'barbecue', 'burgers'].includes(kind) ||
+    Number(t.capacity) >= 30 || /^(yes|recommended|required)$/.test(t.reservation || '');
+  const solo = ['coffee', 'sweet', 'culture', 'outdoors', 'shops'].includes(cat) || ['ramen', 'sushi', 'wine bar', 'jazz', 'noodles', 'udon', 'soba', 'café', 'specialty coffee'].includes(kind);
+  if (group) f += 'G';
+  if (solo) f += 'O';
+  if (veg.some((v) => v === 'only') || cu.includes('vegan') || cu.includes('vegetarian')) f += 'VX';
+  else if (veg.some((v) => v === 'yes')) f += 'V';
+  if (t.wheelchair === 'yes') f += 'A';
+  if (t.wheelchair === 'no') f += 'N';
+  if (late(intervals)) f += 'L';
+  if (t.outdoor_seating === 'yes' || t.beer_garden === 'yes') f += 'T';
+  if (t.brand || t['brand:wikidata']) f += 'C';
+  const translations = Object.keys(t).filter((k) => /^name:[a-z]{2}$/.test(k)).length;
+  if ((cat === 'food' || cat === 'bars') && translations >= 3) f += 'U';
+  if (t.fee === 'no') f += 'F';
+  return f;
+}
+
+function searchTokens(t, kind) {
+  const bits = new Set();
+  for (const c of cuisines(t)) bits.add(c.replace(/_/g, ' '));
+  const genre = (t['music:genre'] || t.genre || '').toLowerCase();
+  for (const g of genre.split(/[;,]/)) if (g.trim()) bits.add(g.trim());
+  if (t.live_music === 'yes') bits.add('live music');
+  if (t.cocktails === 'yes') bits.add('cocktails');
+  if (t.outdoor_seating === 'yes') bits.add('terrace');
+  if (t.second_hand === 'yes' || t.second_hand === 'only' || t.shop === 'second_hand') bits.add('vintage');
+  if (t['name:en'] && t['name:en'] !== t.name) bits.add(t['name:en']);
+  if (t.alt_name) bits.add(t.alt_name);
+  bits.delete(kind.toLowerCase());
+  return [...bits].join(' ').slice(0, 120);
+}
+
+function nice(v) {
+  if (v <= 0) return 0;
+  if (v < 20) return Math.max(1, Math.round(v));
+  const mag = 10 ** (Math.floor(Math.log10(v)) - 1);
+  return Math.round(v / mag) * mag;
+}
+
+// ── curated matching ───────────────────────────────────────────────────────
+
+const GROUP_CATS = {
+  clubs: ['clubs', 'bars'],
+  bars: ['bars', 'clubs', 'food'],
+  rooftops: ['bars', 'food', 'clubs', 'coffee'],
+  beach: ['bars', 'food', 'clubs', 'outdoors'],
+  food: ['food', 'shops', 'sweet', 'bars', 'coffee'],
+  brunch: ['food', 'coffee', 'sweet'],
+  coffee: ['coffee', 'sweet', 'food'],
+  live: ['clubs', 'bars', 'culture'],
+};
+const GROUP_PLACE = {
+  clubs: (p) => ({ cat: 'clubs', kind: p.kind === 'techno club' || p.kind === 'jazz' ? p.kind : 'club' }),
+  bars: (p) => ({ cat: p.cat === 'clubs' ? 'clubs' : 'bars', kind: p.cat === 'bars' || p.cat === 'clubs' ? p.kind : 'bar' }),
+  rooftops: () => ({ cat: 'bars', kind: 'rooftop' }),
+  beach: () => ({ cat: 'bars', kind: 'beach club' }),
+  food: (p) => ({ cat: p.cat === 'shops' || p.cat === 'sweet' ? p.cat : 'food', kind: p.cat === 'food' ? p.kind : p.kind }),
+  brunch: () => ({ cat: 'food', kind: 'brunch' }),
+  coffee: (p) => ({ cat: 'coffee', kind: p.kind === 'brunch café' ? p.kind : 'specialty coffee' }),
+  live: (p) => ({ cat: 'clubs', kind: p.kind === 'jazz' ? 'jazz' : 'live music' }),
+};
+
+function matchCurated(city, candidates, curated, cityNames) {
+  const results = [];
+  if (!curated) return results;
+  const byName = new Map(), byCompact = new Map();
+  const add = (key, p) => {
+    if (!key) return;
+    if (!byName.has(key)) byName.set(key, []);
+    byName.get(key).push(p);
+    // "Toni 2" and "Toni2" are the same bar: also index without spaces
+    const c = key.replace(/ /g, '');
+    if (!byCompact.has(c)) byCompact.set(c, []);
+    if (!byCompact.get(c).includes(p)) byCompact.get(c).push(p);
+  };
+  for (const p of candidates) {
+    add(p.norm, p);
+    for (const k of ['name:en', 'alt_name', 'short_name', 'official_name', 'old_name']) {
+      const v = p.tags[k];
+      if (v) for (const part of v.split(';')) { const n = normalize(part); if (n && n !== p.norm) add(n, p); }
+    }
+  }
+  const taken = new Set();
+  const centreZone = (p) => city.circles.some(([la, lo, r]) => dist(la, lo, p.lat, p.lon) <= Math.min(3000, r * 0.8));
+  const rank = (group) => (a, b) => {
+    const ca = GROUP_CATS[group].includes(a.cat) ? 1 : 0, cb = GROUP_CATS[group].includes(b.cat) ? 1 : 0;
+    if (ca !== cb) return cb - ca;
+    if (Math.abs(a.pop - b.pop) > 0.5) return b.pop - a.pop;
+    return a.d - b.d;
+  };
+  for (const group of Object.keys(GROUP_CATS)) {
+    for (const raw of curated[group] || []) {
+      // "Sobrino de Botín|Botín": the first name is the one we know it by, the rest are how it may be mapped
+      const alts = String(raw).split('|').map((x) => x.trim()).filter(Boolean);
+      const name = alts[0];
+      const entry = { group, name, how: null, id: null, osmName: null };
+      results.push(entry);
+      const keys = alts.map(normalize).filter((n) => n && n.length >= 3 && !GENERIC.has(n) && !cityNames.has(n));
+      if (!keys.length) { entry.how = 'too-generic'; continue; }
+      let pool = [], how = 'exact';
+      for (const n of keys) {
+        pool = (byName.get(n) || byCompact.get(n.replace(/ /g, '')) || []).filter((p) => !taken.has(p.id));
+        if (pool.length) break;
+      }
+      if (!pool.length) {
+        how = 'prefix';
+        for (const n of keys) {
+          if (n.length < 5) continue;
+          pool = candidates.filter((p) => !taken.has(p.id) && p.norm.length >= 4 && GROUP_CATS[group].includes(p.cat) && centreZone(p) &&
+            (p.norm.startsWith(n + ' ') || n.startsWith(p.norm + ' ')) && !GENERIC.has(p.norm));
+          // A prefix match must be unambiguous: if several distinct names match, skip.
+          const names = new Set(pool.map((p) => p.norm));
+          if (names.size > 1) pool = [];
+          if (pool.length) break;
+        }
+      }
+      if (!pool.length) continue;
+      pool.sort(rank(group));
+      const best = pool[0];
+      // an exact name match in an unrelated category (a museum sharing a bar's name) is not trusted
+      // (clubs and gig venues often live in old theatres, which OSM tags as theatres: allow those)
+      const theatreVenue = (group === 'clubs' || group === 'live') && ['theatre', 'arts centre'].includes(best.kind);
+      if (!GROUP_CATS[group].includes(best.cat) && ['culture', 'outdoors', 'shops'].includes(best.cat) && !theatreVenue) continue;
+      taken.add(best.id);
+      entry.how = how;
+      entry.id = best.id;
+      entry.osmName = best.name;
+      best.curated = group;
+      const re = GROUP_PLACE[group](best);
+      best.cat = re.cat;
+      best.kind = re.kind;
+    }
+  }
+  return results;
+}
+
+// ── neighbourhoods ─────────────────────────────────────────────────────────
+
+function deriveAreas(city, placeNodes, places) {
+  const levels = new Set(city.areaLevels);
+  let cands = placeNodes.filter((n) => levels.has(n.tags.place));
+  // de-duplicate identical names (keep the higher-level one)
+  const levelRank = { town: 0, village: 1, suburb: 2, quarter: 3, neighbourhood: 4 };
+  const seen = new Map();
+  for (const c of cands) {
+    const k = normalize(c.tags.name) || c.tags.name;
+    const prev = seen.get(k);
+    if (!prev || levelRank[c.tags.place] < levelRank[prev.tags.place]) seen.set(k, c);
+  }
+  cands = [...seen.values()];
+  if (!cands.length) return { areas: [], assign: () => -1 };
+  const assignTo = (list) => places.map((p) => {
+    let best = -1, bd = Infinity;
+    list.forEach((c, i) => { const d = dist(p.lat, p.lon, c.lat, c.lon); if (d < bd) { bd = d; best = i; } });
+    return bd <= 3500 ? best : -1;
+  });
+  let current = cands;
+  for (let iter = 0; iter < 3; iter++) {
+    const asg = assignTo(current);
+    const score = current.map(() => 0);
+    asg.forEach((a, i) => { if (a >= 0) score[a] += places[i].curated ? 3 : 1; });
+    current.forEach((c, i) => { if (c.tags.wikidata) score[i] *= 1.2; });
+    let order = current.map((c, i) => ({ c, s: score[i] })).filter((x) => x.s >= 4).sort((a, b) => b.s - a.s);
+    if (order.length < 20) order = current.map((c, i) => ({ c, s: score[i] })).filter((x) => x.s >= 2).sort((a, b) => b.s - a.s);
+    // keep well-separated areas
+    const kept = [];
+    for (const o of order) {
+      if (kept.length >= 36) break;
+      if (kept.some((k) => dist(k.c.lat, k.c.lon, o.c.lat, o.c.lon) < 300)) continue;
+      kept.push(o);
+    }
+    current = kept.map((k) => k.c);
+  }
+  const asg = assignTo(current);
+  const counts = current.map(() => 0);
+  asg.forEach((a) => { if (a >= 0) counts[a]++; });
+  const areas = current.map((c, i) => ({ n: c.tags.name, y: +c.lat.toFixed(5), x: +c.lon.toFixed(5), c: counts[i] }));
+  return { areas, asg };
+}
+
+// ── main build ─────────────────────────────────────────────────────────────
+
+async function loadRaw(id) {
+  try { return JSON.parse(await fs.readFile(path.join(CACHE, `${id}.json`), 'utf8')); } catch {}
+  // still downloading: merge the pieces that have arrived
+  const dir = path.join(CACHE, 'parts', id);
+  const files = (await fs.readdir(dir)).filter((f) => f.endsWith('.json'));
+  const seen = new Set();
+  const elements = [];
+  for (const f of files) {
+    for (const el of JSON.parse(await fs.readFile(path.join(dir, f), 'utf8')).elements) {
+      if (seen.has(el.type + el.id)) continue;
+      seen.add(el.type + el.id);
+      elements.push(el);
+    }
+  }
+  return { elements, partial: files.length, _fetched: { at: new Date().toISOString(), partial: true } };
+}
+
+async function buildCity(city, cityNames) {
+  const raw = await loadRaw(city.id);
+  let curated = null;
+  try { curated = JSON.parse(await fs.readFile(path.join(CURATED, `${city.id}.json`), 'utf8')); } catch {}
+  const [cLat, cLon] = city.circles[0];
+  const placeNodes = [];
+  const candidates = [];
+  let disused = 0, outside = 0;
+  for (const el of raw.elements) {
+    const t = el.tags || {};
+    const lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
+    if (lat == null || lon == null || !t.name) continue;
+    const d = Math.min(...city.circles.map(([la, lo]) => dist(la, lo, lat, lon)));
+    const inside = city.circles.some(([la, lo, r]) => dist(la, lo, lat, lon) <= r * 1.05);
+    if (t.place && !t.amenity && !t.shop && !t.tourism && !t.leisure) { placeNodes.push({ tags: t, lat, lon }); continue; }
+    if (!inside) { outside++; continue; }
+    if (isDisused(t)) { disused++; continue; }
+    const cls = classify(t);
+    if (!cls) continue;
+    const intervals = safeParseHours(t.opening_hours);
+    candidates.push({
+      id: el.type[0] + el.id, osm: `${el.type}/${el.id}`, name: t.name.trim(), norm: normalize(t.name), tags: t, lat, lon,
+      d: Math.round(d), cat: cls.cat, kind: cls.kind, intervals, pop: popularity(t, cls.cat, intervals),
+    });
+  }
+  // de-duplicate: same normalised name within 80 m (a venue mapped as point and building)
+  candidates.sort((a, b) => Object.keys(b.tags).length - Object.keys(a.tags).length);
+  const kept = [];
+  const grid = new Map();
+  let dupes = 0;
+  for (const p of candidates) {
+    const key = p.norm || p.name.toLowerCase();
+    const bucket = grid.get(key) || [];
+    const twin = bucket.find((q) => dist(q.lat, q.lon, p.lat, p.lon) < 80);
+    if (twin) {
+      dupes++;
+      if (!twin.tags.opening_hours && p.tags.opening_hours) { twin.tags.opening_hours = p.tags.opening_hours; twin.intervals = p.intervals; }
+      continue;
+    }
+    bucket.push(p);
+    grid.set(key, bucket);
+    kept.push(p);
+  }
+  const matches = matchCurated(city, kept, curated, cityNames);
+
+  // quotas: by popularity within category, curated always kept
+  const quota = QUOTA[city.size];
+  const selected = [];
+  const counts = {};
+  for (const cat of CATS) {
+    const inCat = kept.filter((p) => p.cat === cat);
+    inCat.sort((a, b) => (b.curated ? 1000 : 0) + b.pop - ((a.curated ? 1000 : 0) + a.pop) || a.d - b.d);
+    const chosen = inCat.filter((p, i) => p.curated || i < quota[cat]);
+    // the bottom of very long tails (undocumented, unnamed-kind places) is trimmed further
+    counts[cat] = { available: inCat.length, kept: chosen.length };
+    selected.push(...chosen);
+  }
+
+  // popularity percentile within category and overall rank
+  for (const cat of CATS) {
+    const list = selected.filter((p) => p.cat === cat).sort((a, b) => a.pop - b.pop);
+    list.forEach((p, i) => { p.q = list.length > 1 ? Math.round((i / (list.length - 1)) * 100) : 50; });
+  }
+  selected.sort((a, b) => (b.curated ? 1000 : 0) + b.pop - ((a.curated ? 1000 : 0) + a.pop));
+  selected.forEach((p, i) => { p.r = i + 1; });
+
+  const { areas, asg } = deriveAreas(city, placeNodes, selected);
+  selected.forEach((p, i) => { p.area = asg ? asg[i] : -1; });
+
+  // nightlife areas: where bars and clubs (weighted by fame and late hours) cluster
+  const night = areas.map(() => 0);
+  for (const p of selected) {
+    if (p.area < 0 || (p.cat !== 'bars' && p.cat !== 'clubs')) continue;
+    let w = p.cat === 'clubs' ? 1.5 : 1;
+    if (p.curated) w *= 3;
+    if (late(p.intervals)) w *= 1.3;
+    night[p.area] += w;
+  }
+  const nightOrder = night.map((s, i) => ({ s, i })).sort((a, b) => b.s - a.s);
+  const top = nightOrder[0]?.s || 0;
+  const nightlife = nightOrder.filter((x, idx) => idx < 5 && x.s > 0 && (idx < 3 || x.s >= top * 0.35)).map((x) => x.i);
+
+  // prices
+  const fx = FX_PER_EUR[city.currency];
+  const bands = {};
+  for (const cat of CATS) {
+    const s = SPEND[cat];
+    bands[cat] = s.map((v, L) => {
+      if (L === 0) return [0, 0];
+      const lo = L === 1 ? v * 0.6 : (s[L - 1] + v) / 2;
+      const hi = L === 4 ? v * 1.6 : (v + s[L + 1]) / 2;
+      return [nice(lo * city.cost * fx), nice(hi * city.cost * fx)];
+    });
+  }
+  const places = selected.map((p) => {
+    const level = priceLevel(p.cat, p.kind, p.tags, p.curated);
+    const rec = {
+      i: p.id, n: p.name, c: p.cat, k: p.kind, a: p.area,
+      y: +p.lat.toFixed(5), x: +p.lon.toFixed(5), d: p.d, p: level,
+      e: nice(SPEND[p.cat][level] * city.cost * fx), r: p.r, q: p.q,
+    };
+    if (p.tags.opening_hours) rec.h = p.tags.opening_hours.slice(0, 160);
+    if (p.intervals) rec.w = p.intervals;
+    let f = flags(p.tags, p.cat, p.kind, p.intervals);
+    if (p.curated) f = 'WS' + f.replace('C', '');
+    if (f) rec.f = f;
+    if (p.curated) rec.g = p.curated;
+    const tok = searchTokens(p.tags, p.kind);
+    if (tok) rec.t = tok;
+    return rec;
+  });
+
+  const hoursKnown = selected.filter((p) => p.tags.opening_hours).length;
+  const hoursParsed = selected.filter((p) => p.intervals).length;
+  const out = {
+    id: city.id, name: city.name, country: city.country, region: city.region, tz: city.tz, currency: city.currency,
+    cost: city.cost, center: [cLat, cLon], circles: city.circles, built: new Date().toISOString().slice(0, 10),
+    fetched: raw._fetched?.at?.slice(0, 10) ?? null, credit: '© OpenStreetMap contributors', license: 'ODbL',
+    bands, areas, nightlife, places,
+  };
+  await fs.writeFile(path.join(OUT, `${city.id}.json`), JSON.stringify(out));
+  const size = Buffer.byteLength(JSON.stringify(out));
+  return {
+    city, out, size, counts, matches, disused, dupes, outside, partial: !!raw.partial,
+    hours: { known: hoursKnown, parsed: hoursParsed },
+  };
+}
+
+async function main() {
+  const ids = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+  await fs.mkdir(OUT, { recursive: true });
+  await fs.mkdir(REPORTS, { recursive: true });
+  const cityNames = new Set(CITIES.flatMap((c) => [normalize(c.name), normalize(c.id.replace(/-/g, ' '))]));
+  const cached = new Set((await fs.readdir(CACHE)).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)));
+  if (process.argv.includes('--partial')) {
+    try {
+      for (const d of await fs.readdir(path.join(CACHE, 'parts'))) {
+        if ((await fs.readdir(path.join(CACHE, 'parts', d))).some((f) => f.endsWith('.json'))) cached.add(d);
+      }
+    } catch {}
+  }
+  const list = CITIES.filter((c) => cached.has(c.id) && (!ids.length || ids.includes(c.id)));
+  const results = [];
+  for (const city of list) {
+    try {
+      const r = await buildCity(city, cityNames);
+      results.push(r);
+      const m = r.matches.filter((x) => x.id).length;
+      console.log(`${r.partial ? '…' : '✓'} ${city.id.padEnd(16)} ${String(r.out.places.length).padStart(5)} places  bars ${String(r.counts.bars.kept).padStart(4)}  clubs ${String(r.counts.clubs.kept).padStart(4)}  well known ${m}/${r.matches.length}  areas ${r.out.areas.length}  ${(r.size / 1024).toFixed(0)} KB`);
+    } catch (err) {
+      console.log(`✗ ${city.id}: ${err.stack}`);
+    }
+  }
+
+  // index: merge with any previously built cities not rebuilt this run
+  let index = { cities: [] };
+  try { index = JSON.parse(await fs.readFile(path.join(OUT, 'index.json'), 'utf8')); } catch {}
+  const byId = new Map(index.cities.map((c) => [c.id, c]));
+  for (const r of results) {
+    byId.set(r.city.id, {
+      id: r.city.id, name: r.city.name, country: r.city.country, region: r.city.region, tz: r.city.tz,
+      currency: r.city.currency, cost: r.city.cost, center: r.out.center, places: r.out.places.length,
+      areas: r.out.areas.length, wellKnown: r.matches.filter((x) => x.id).length, kb: Math.round(r.size / 1024),
+      ...(r.partial ? { partial: true } : {}),
+    });
+  }
+  const order = CITIES.map((c) => c.id);
+  const cities = [...byId.values()].filter((c) => order.includes(c.id)).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  const pending = CITIES.filter((c) => !byId.has(c.id)).map((c) => ({ id: c.id, name: c.name, country: c.country, region: c.region }));
+  await fs.writeFile(path.join(OUT, 'index.json'), JSON.stringify({
+    built: new Date().toISOString().slice(0, 10), fxPerEur: FX_PER_EUR, fxDate: FX_DATE,
+    credit: '© OpenStreetMap contributors', cities, pending,
+  }, null, 1));
+
+  // reports (merge per-city sections with earlier runs)
+  let unmatched = {};
+  try { unmatched = JSON.parse(await fs.readFile(path.join(REPORTS, 'unmatched.json'), 'utf8')); } catch {}
+  let sections = {};
+  try { sections = JSON.parse(await fs.readFile(path.join(REPORTS, 'coverage.json'), 'utf8')); } catch {}
+  for (const r of results) {
+    unmatched[r.city.id] = r.matches.filter((x) => !x.id).map((x) => ({ group: x.group, name: x.name, reason: x.how === 'too-generic' ? 'too generic to match safely' : 'not found in OSM' }));
+    const m = r.matches.filter((x) => x.id);
+    sections[r.city.id] = {
+      name: r.city.name, places: r.out.places.length, counts: r.counts, wellKnown: m.length, curated: r.matches.length,
+      prefix: m.filter((x) => x.how === 'prefix').map((x) => `${x.name} → ${x.osmName}`),
+      areas: r.out.areas.length, nightlife: r.out.nightlife.map((i) => r.out.areas[i].n),
+      hours: r.hours, disused: r.disused, dupes: r.dupes, kb: Math.round(r.size / 1024),
+    };
+  }
+  await fs.writeFile(path.join(REPORTS, 'unmatched.json'), JSON.stringify(unmatched, null, 1));
+  await fs.writeFile(path.join(REPORTS, 'coverage.json'), JSON.stringify(sections, null, 1));
+  const lines = [
+    '# Place data coverage report', '',
+    `Built ${new Date().toISOString().slice(0, 10)}. Data © OpenStreetMap contributors (ODbL).`, '',
+    '| City | Places | Bars | Clubs & music | Well known matched | Areas | Where people go out | Hours parsed |',
+    '|---|---:|---:|---:|---:|---:|---|---:|',
+  ];
+  for (const id of order) {
+    const s = sections[id];
+    if (!s) continue;
+    lines.push(`| ${s.name} | ${s.places} | ${s.counts.bars.kept} | ${s.counts.clubs.kept} | ${s.wellKnown}/${s.curated} | ${s.areas} | ${s.nightlife.join(', ')} | ${s.hours.known ? Math.round((s.hours.parsed / s.hours.known) * 100) : 0}% |`);
+  }
+  if (pending.length) lines.push('', `Not yet fetched: ${pending.map((p) => p.name).join(', ')}.`);
+  lines.push('', '## Curated names not found', '', 'Check these by hand, or add them to OpenStreetMap.', '');
+  for (const id of order) {
+    const u = unmatched[id];
+    if (!u || !u.length) continue;
+    lines.push(`**${sections[id]?.name || id}**: ${u.map((x) => `${x.name} (${x.group}${x.reason.startsWith('too') ? ', too generic' : ''})`).join(', ')}`, '');
+  }
+  lines.push('## Prefix matches (review)', '');
+  for (const id of order) {
+    const s = sections[id];
+    if (s?.prefix?.length) lines.push(`**${s.name}**: ${s.prefix.join('; ')}`, '');
+  }
+  await fs.writeFile(path.join(REPORTS, 'coverage.md'), lines.join('\n'));
+  console.log(`\nWrote ${results.length} cities, index.json and reports/coverage.md`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) main();
