@@ -1,8 +1,8 @@
 {
   "city": "copenhagen",
   "reviewed": "2026-12",
-  "clubs": ["Culture Box", "Jolene", "KB18", "Rust", "Chateau Motel", "Stengade", "Søpavillonen", "Mesteren & Lærlingen", "Studenterhuset"],
-  "bars": ["Ruby", "Lidkoeb", "Duck & Cover", "1105", "Balderdash", "Curfew", "Mikkeller Bar", "Warpigs", "Fermentoren", "Brus", "Ølbaren", "Kind of Blue", "Bobi Bar", "Andy's Bar", "Toga Vinstue", "Ved Stranden 10", "Den Vandrette", "Café Intime"],
+  "clubs": ["Culture Box", "Jolene", "KB18", "Rust", "Chateau Motel", "Stengade|Spillestedet Stengade", "Søpavillonen|GL24 Søpavillonen", "Mesteren & Lærlingen", "Studenterhuset"],
+  "bars": ["Ruby", "Lidkoeb", "Duck & Cover", "1105", "Balderdash", "Curfew", "Mikkeller Bar|Mikkeller Bar Viktoriagade", "Warpigs", "Fermentoren", "Brus", "Ølbaren", "Kind of Blue", "Bobi Bar", "Andy's Bar", "Toga Vinstue", "Ved Stranden 10", "Den Vandrette", "Café Intime"],
   "rooftops": ["CopenHill"],
   "beach": ["La Banchina", "Halvandet"],
   "food": ["Torvehallerne", "Reffen", "Hija de Sanchez", "Gasoline Grill", "Bæst", "Manfreds", "Kødbyens Fiskebar", "Paté Paté", "Grød", "Schønnemann"],

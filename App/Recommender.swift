@@ -259,7 +259,9 @@ struct Recommender {
             parts.append((2.5, "it's in \(n), which you like"))
         }
         if mode == .everyday, budget.isSet, p.spend > 0, p.spend <= max(budget.daily, 0) {
-            parts.append((2, "\(MoneyFormat.tier(p.price, code: city.currency)) fits your \(money(budget.daily)) a day"))
+            // "€€ fits your €40 a day"; without a one-character sign, the estimate itself reads better
+            let price = MoneyFormat.sign(city.currency) != nil ? MoneyFormat.tier(p.price, code: city.currency) : "about \(money(p.spend)) a head"
+            parts.append((2, "\(price) fits your \(money(budget.daily)) a day"))
         }
         if p.free { parts.append((2.1, "it's free")) }
         if p.wellKnown {

@@ -1,7 +1,7 @@
 {
  "madrid": {
   "name": "Madrid",
-  "places": 2142,
+  "places": 2143,
   "counts": {
    "coffee": {
     "available": 804,
@@ -16,12 +16,12 @@
     "kept": 120
    },
    "bars": {
-    "available": 1489,
+    "available": 1488,
     "kept": 450
    },
    "clubs": {
-    "available": 142,
-    "kept": 142
+    "available": 143,
+    "kept": 143
    },
    "culture": {
     "available": 279,
@@ -36,7 +36,7 @@
     "kept": 160
    }
   },
-  "wellKnown": 53,
+  "wellKnown": 54,
   "curated": 56,
   "prefix": [
    "Azotea del Círculo → Azotea de Círculo de Bellas Artes",
@@ -56,5 +56,1075 @@
   "disused": 27,
   "dupes": 128,
   "kb": 447
+ },
+ "london": {
+  "name": "London",
+  "places": 2132,
+  "counts": {
+   "coffee": {
+    "available": 2936,
+    "kept": 280
+   },
+   "food": {
+    "available": 6976,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 763,
+    "kept": 120
+   },
+   "bars": {
+    "available": 2304,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 132,
+    "kept": 132
+   },
+   "culture": {
+    "available": 670,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 867,
+    "kept": 160
+   },
+   "shops": {
+    "available": 592,
+    "kept": 160
+   }
+  },
+  "wellKnown": 53,
+  "curated": 59,
+  "prefix": [],
+  "areas": 36,
+  "nightlife": [
+   "Shoreditch",
+   "Chalk Farm",
+   "Soho",
+   "Farringdon",
+   "Bethnal Green"
+  ],
+  "hours": {
+   "known": 1471,
+   "parsed": 1244
+  },
+  "disused": 276,
+  "dupes": 185,
+  "kb": 503
+ },
+ "barcelona": {
+  "name": "Barcelona",
+  "places": 2075,
+  "counts": {
+   "coffee": {
+    "available": 1326,
+    "kept": 280
+   },
+   "food": {
+    "available": 4236,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 897,
+    "kept": 120
+   },
+   "bars": {
+    "available": 1288,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 75,
+    "kept": 75
+   },
+   "culture": {
+    "available": 264,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 477,
+    "kept": 160
+   },
+   "shops": {
+    "available": 345,
+    "kept": 160
+   }
+  },
+  "wellKnown": 50,
+  "curated": 58,
+  "prefix": [
+   "Opium Barcelona → Opium",
+   "Boadas → Boadas Coktails",
+   "Pez Vela → Pez Vela Chiringuito"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "l'Antiga Esquerra de l'Eixample",
+   "la Vila de Gràcia",
+   "el Palau",
+   "la Ribera",
+   "Santa Anna"
+  ],
+  "hours": {
+   "known": 1371,
+   "parsed": 1107
+  },
+  "disused": 13,
+  "dupes": 175,
+  "kb": 482
+ },
+ "seville": {
+  "name": "Seville",
+  "places": 1198,
+  "counts": {
+   "coffee": {
+    "available": 214,
+    "kept": 160
+   },
+   "food": {
+    "available": 823,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 179,
+    "kept": 80
+   },
+   "bars": {
+    "available": 649,
+    "kept": 280
+   },
+   "clubs": {
+    "available": 24,
+    "kept": 24
+   },
+   "culture": {
+    "available": 87,
+    "kept": 87
+   },
+   "outdoors": {
+    "available": 136,
+    "kept": 110
+   },
+   "shops": {
+    "available": 77,
+    "kept": 77
+   }
+  },
+  "wellKnown": 34,
+  "curated": 43,
+  "prefix": [
+   "Antique Theatro → Discoteca Antique"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Triana",
+   "Nucleo Residencial Argentina",
+   "Feria",
+   "El Arenal",
+   "Santa Cruz"
+  ],
+  "hours": {
+   "known": 323,
+   "parsed": 274
+  },
+  "disused": 3,
+  "dupes": 35,
+  "kb": 222
+ },
+ "rome": {
+  "name": "Rome",
+  "places": 1967,
+  "counts": {
+   "coffee": {
+    "available": 923,
+    "kept": 280
+   },
+   "food": {
+    "available": 2644,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 497,
+    "kept": 120
+   },
+   "bars": {
+    "available": 374,
+    "kept": 374
+   },
+   "clubs": {
+    "available": 43,
+    "kept": 43
+   },
+   "culture": {
+    "available": 317,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 243,
+    "kept": 160
+   },
+   "shops": {
+    "available": 224,
+    "kept": 160
+   }
+  },
+  "wellKnown": 42,
+  "curated": 58,
+  "prefix": [
+   "Shari Vari Playhouse → Shari Vari",
+   "Scholars Lounge → Scholars Lounge Irish Pub",
+   "Terrazza Borromini → Terrazza Borromini (rooftop)",
+   "Da Enzo al 29 → Da Enzo",
+   "Faro - Luminari del Caffè → Faro",
+   "Sciascia Caffè 1919 → Sciascia Caffè",
+   "Alexanderplatz Jazz Club → Alexanderplatz",
+   "Charity Café → Charity cafe - jazz club"
+  ],
+  "areas": 21,
+  "nightlife": [
+   "Trastevere",
+   "Prati",
+   "San Lorenzo",
+   "Pigneto",
+   "Garbatella"
+  ],
+  "hours": {
+   "known": 1041,
+   "parsed": 927
+  },
+  "disused": 16,
+  "dupes": 75,
+  "kb": 426
+ },
+ "florence": {
+  "name": "Florence",
+  "places": 1198,
+  "counts": {
+   "coffee": {
+    "available": 296,
+    "kept": 160
+   },
+   "food": {
+    "available": 1054,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 240,
+    "kept": 80
+   },
+   "bars": {
+    "available": 246,
+    "kept": 246
+   },
+   "clubs": {
+    "available": 15,
+    "kept": 15
+   },
+   "culture": {
+    "available": 161,
+    "kept": 110
+   },
+   "outdoors": {
+    "available": 107,
+    "kept": 107
+   },
+   "shops": {
+    "available": 125,
+    "kept": 100
+   }
+  },
+  "wellKnown": 36,
+  "curated": 49,
+  "prefix": [
+   "Space Electronic → Space Club",
+   "The Fiddler's Elbow → The fiddler's elbow - Irish pub est. 1990",
+   "Locale Firenze → Locale",
+   "Melaleuca → Melaleuca bakery"
+  ],
+  "areas": 21,
+  "nightlife": [
+   "San Niccolò",
+   "San Frediano",
+   "Oltrarno"
+  ],
+  "hours": {
+   "known": 512,
+   "parsed": 435
+  },
+  "disused": 5,
+  "dupes": 49,
+  "kb": 243
+ },
+ "milan": {
+  "name": "Milan",
+  "places": 2055,
+  "counts": {
+   "coffee": {
+    "available": 1431,
+    "kept": 280
+   },
+   "food": {
+    "available": 3369,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 723,
+    "kept": 120
+   },
+   "bars": {
+    "available": 705,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 55,
+    "kept": 55
+   },
+   "culture": {
+    "available": 232,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 215,
+    "kept": 160
+   },
+   "shops": {
+    "available": 320,
+    "kept": 160
+   }
+  },
+  "wellKnown": 48,
+  "curated": 56,
+  "prefix": [
+   "Hollywood Rythmoteque → Hollywood",
+   "Terrazza Triennale → Terrazza Triennale - Osteria con vista",
+   "Trattoria Masuelli San Marco → Trattoria Masuelli"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Porta Genova",
+   "Foppette",
+   "Porta Ticinese",
+   "Porta Romana",
+   "Porta Garibaldi"
+  ],
+  "hours": {
+   "known": 1162,
+   "parsed": 999
+  },
+  "disused": 30,
+  "dupes": 56,
+  "kb": 467
+ },
+ "berlin": {
+  "name": "Berlin",
+  "places": 2126,
+  "counts": {
+   "coffee": {
+    "available": 1555,
+    "kept": 280
+   },
+   "food": {
+    "available": 4386,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 1138,
+    "kept": 120
+   },
+   "bars": {
+    "available": 1320,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 126,
+    "kept": 126
+   },
+   "culture": {
+    "available": 711,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 437,
+    "kept": 160
+   },
+   "shops": {
+    "available": 579,
+    "kept": 160
+   }
+  },
+  "wellKnown": 53,
+  "curated": 59,
+  "prefix": [
+   "Tresor → Tresor Berlin",
+   "Father Carpenter → Father Carpenter Coffee Brewers"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Reuterkiez",
+   "Schillerkiez",
+   "Boxhagener Kiez",
+   "Scheunenviertel",
+   "Wrangelkiez"
+  ],
+  "hours": {
+   "known": 1806,
+   "parsed": 1344
+  },
+  "disused": 67,
+  "dupes": 99,
+  "kb": 510
+ },
+ "amsterdam": {
+  "name": "Amsterdam",
+  "places": 2046,
+  "counts": {
+   "coffee": {
+    "available": 629,
+    "kept": 280
+   },
+   "food": {
+    "available": 2389,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 367,
+    "kept": 120
+   },
+   "bars": {
+    "available": 570,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 46,
+    "kept": 46
+   },
+   "culture": {
+    "available": 293,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 162,
+    "kept": 160
+   },
+   "shops": {
+    "available": 285,
+    "kept": 160
+   }
+  },
+  "wellKnown": 45,
+  "curated": 58,
+  "prefix": [
+   "Bourbon Street → Bourbon Street Music Club"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Grachtengordel",
+   "Nieuwmarktbuurt",
+   "Centrum",
+   "Jordaan"
+  ],
+  "hours": {
+   "known": 1554,
+   "parsed": 1207
+  },
+  "disused": 6,
+  "dupes": 63,
+  "kb": 471
+ },
+ "dublin": {
+  "name": "Dublin",
+  "places": 1816,
+  "counts": {
+   "coffee": {
+    "available": 510,
+    "kept": 280
+   },
+   "food": {
+    "available": 994,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 87,
+    "kept": 87
+   },
+   "bars": {
+    "available": 443,
+    "kept": 443
+   },
+   "clubs": {
+    "available": 26,
+    "kept": 26
+   },
+   "culture": {
+    "available": 111,
+    "kept": 111
+   },
+   "outdoors": {
+    "available": 113,
+    "kept": 113
+   },
+   "shops": {
+    "available": 106,
+    "kept": 106
+   }
+  },
+  "wellKnown": 50,
+  "curated": 54,
+  "prefix": [
+   "Two Pups → Two Pups Coffee"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Temple Bar",
+   "Portobello",
+   "The Liberties"
+  ],
+  "hours": {
+   "known": 627,
+   "parsed": 510
+  },
+  "disused": 13,
+  "dupes": 48,
+  "kb": 340
+ },
+ "edinburgh": {
+  "name": "Edinburgh",
+  "places": 1233,
+  "counts": {
+   "coffee": {
+    "available": 511,
+    "kept": 160
+   },
+   "food": {
+    "available": 949,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 141,
+    "kept": 80
+   },
+   "bars": {
+    "available": 413,
+    "kept": 280
+   },
+   "clubs": {
+    "available": 28,
+    "kept": 28
+   },
+   "culture": {
+    "available": 113,
+    "kept": 110
+   },
+   "outdoors": {
+    "available": 103,
+    "kept": 103
+   },
+   "shops": {
+    "available": 92,
+    "kept": 92
+   }
+  },
+  "wellKnown": 50,
+  "curated": 55,
+  "prefix": [
+   "Mums Great Comfort Food → Mum's"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Old Town",
+   "New Town",
+   "Greenside"
+  ],
+  "hours": {
+   "known": 735,
+   "parsed": 597
+  },
+  "disused": 50,
+  "dupes": 13,
+  "kb": 265
+ },
+ "lisbon": {
+  "name": "Lisbon",
+  "places": 1959,
+  "counts": {
+   "coffee": {
+    "available": 764,
+    "kept": 280
+   },
+   "food": {
+    "available": 2353,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 327,
+    "kept": 120
+   },
+   "bars": {
+    "available": 361,
+    "kept": 361
+   },
+   "clubs": {
+    "available": 48,
+    "kept": 48
+   },
+   "culture": {
+    "available": 226,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 212,
+    "kept": 160
+   },
+   "shops": {
+    "available": 204,
+    "kept": 160
+   }
+  },
+  "wellKnown": 49,
+  "curated": 57,
+  "prefix": [
+   "Trumps → Trumps Lisbon",
+   "Dois Corvos → Dois Corvos Cervejaria",
+   "Nicolau Lisboa → Nicolau Cafe"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Encarnação",
+   "Cais do Sodré",
+   "São Paulo",
+   "Santos-o-Velho",
+   "Mercês"
+  ],
+  "hours": {
+   "known": 1135,
+   "parsed": 962
+  },
+  "disused": 10,
+  "dupes": 76,
+  "kb": 431
+ },
+ "porto": {
+  "name": "Porto",
+  "places": 1195,
+  "counts": {
+   "coffee": {
+    "available": 651,
+    "kept": 160
+   },
+   "food": {
+    "available": 1275,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 190,
+    "kept": 80
+   },
+   "bars": {
+    "available": 219,
+    "kept": 219
+   },
+   "clubs": {
+    "available": 36,
+    "kept": 36
+   },
+   "culture": {
+    "available": 158,
+    "kept": 110
+   },
+   "outdoors": {
+    "available": 149,
+    "kept": 110
+   },
+   "shops": {
+    "available": 167,
+    "kept": 100
+   }
+  },
+  "wellKnown": 41,
+  "curated": 51,
+  "prefix": [
+   "Gare Porto → Gare Club",
+   "Eskada → Eskada Porto",
+   "Catraio → Catraio Craft Beer Shop & Bar",
+   "Conga → Conga - Casa das Bifanas",
+   "Época → Época Porto",
+   "Combi Coffee Roasters → Combi Coffee"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Oliveiras",
+   "Cordoaria",
+   "Reboleira",
+   "Lada",
+   "Aliados"
+  ],
+  "hours": {
+   "known": 679,
+   "parsed": 566
+  },
+  "disused": 7,
+  "dupes": 54,
+  "kb": 265
+ },
+ "prague": {
+  "name": "Prague",
+  "places": 2069,
+  "counts": {
+   "coffee": {
+    "available": 744,
+    "kept": 280
+   },
+   "food": {
+    "available": 2116,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 304,
+    "kept": 120
+   },
+   "bars": {
+    "available": 612,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 69,
+    "kept": 69
+   },
+   "culture": {
+    "available": 313,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 163,
+    "kept": 160
+   },
+   "shops": {
+    "available": 231,
+    "kept": 160
+   }
+  },
+  "wellKnown": 45,
+  "curated": 57,
+  "prefix": [
+   "Vzorkovna → Vzorkovna (Dog bar)"
+  ],
+  "areas": 25,
+  "nightlife": [
+   "Staré Město",
+   "Nové Město",
+   "Vinohrady",
+   "Josefov",
+   "Florenc"
+  ],
+  "hours": {
+   "known": 1698,
+   "parsed": 1422
+  },
+  "disused": 16,
+  "dupes": 87,
+  "kb": 502
+ },
+ "vienna": {
+  "name": "Vienna",
+  "places": 2069,
+  "counts": {
+   "coffee": {
+    "available": 814,
+    "kept": 280
+   },
+   "food": {
+    "available": 2874,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 652,
+    "kept": 120
+   },
+   "bars": {
+    "available": 583,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 69,
+    "kept": 69
+   },
+   "culture": {
+    "available": 397,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 311,
+    "kept": 160
+   },
+   "shops": {
+    "available": 414,
+    "kept": 160
+   }
+  },
+  "wellKnown": 51,
+  "curated": 58,
+  "prefix": [
+   "Dachboden → Der Dachboden im 25hours Hotel beim MuseumsQuartier",
+   "Neni am Naschmarkt → Neni",
+   "Balthasar → Balthasar Kaffee Bar"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Stubenviertel",
+   "Kärntner Viertel",
+   "Breitenfeld",
+   "Freihausviertel",
+   "Thurygrund II"
+  ],
+  "hours": {
+   "known": 1784,
+   "parsed": 1180
+  },
+  "disused": 32,
+  "dupes": 60,
+  "kb": 487
+ },
+ "budapest": {
+  "name": "Budapest",
+  "places": 2037,
+  "counts": {
+   "coffee": {
+    "available": 623,
+    "kept": 280
+   },
+   "food": {
+    "available": 1890,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 551,
+    "kept": 120
+   },
+   "bars": {
+    "available": 605,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 37,
+    "kept": 37
+   },
+   "culture": {
+    "available": 341,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 204,
+    "kept": 160
+   },
+   "shops": {
+    "available": 352,
+    "kept": 160
+   }
+  },
+  "wellKnown": 45,
+  "curated": 55,
+  "prefix": [
+   "Turbina → Turbina Kulturális Központ",
+   "Púder → Púder Bárszínház",
+   "Szatyor Bár → Szatyor Bár és Galéria",
+   "Doblo → Doblo Wine & Bar",
+   "Gerbeaud → Gerbeaud Cukrászda",
+   "Frici Papa → Frici papa kifőzdéje",
+   "Kispiac → Kispiac Bisztró",
+   "My Little Melbourne → My Little Melbourne Coffee",
+   "Kelet Kávézó → Kelet Kávézó és Galéria"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Pest",
+   "Erzsébetváros",
+   "Palotanegyed",
+   "Lipótváros",
+   "Terézváros"
+  ],
+  "hours": {
+   "known": 1728,
+   "parsed": 1447
+  },
+  "disused": 34,
+  "dupes": 27,
+  "kb": 503
+ },
+ "krakow": {
+  "name": "Kraków",
+  "places": 1185,
+  "counts": {
+   "coffee": {
+    "available": 308,
+    "kept": 160
+   },
+   "food": {
+    "available": 1058,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 321,
+    "kept": 80
+   },
+   "bars": {
+    "available": 237,
+    "kept": 237
+   },
+   "clubs": {
+    "available": 39,
+    "kept": 39
+   },
+   "culture": {
+    "available": 144,
+    "kept": 110
+   },
+   "outdoors": {
+    "available": 79,
+    "kept": 79
+   },
+   "shops": {
+    "available": 159,
+    "kept": 100
+   }
+  },
+  "wellKnown": 34,
+  "curated": 47,
+  "prefix": [
+   "Stara Zajezdnia → Stara Zajezdnia Kraków by DeSilva",
+   "Massolit Books & Cafe → Massolit"
+  ],
+  "areas": 25,
+  "nightlife": [
+   "Stare Miasto",
+   "Kazimierz",
+   "Stradom"
+  ],
+  "hours": {
+   "known": 848,
+   "parsed": 673
+  },
+  "disused": 10,
+  "dupes": 25,
+  "kb": 267
+ },
+ "copenhagen": {
+  "name": "Copenhagen",
+  "places": 2026,
+  "counts": {
+   "coffee": {
+    "available": 701,
+    "kept": 280
+   },
+   "food": {
+    "available": 1789,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 328,
+    "kept": 120
+   },
+   "bars": {
+    "available": 566,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 54,
+    "kept": 54
+   },
+   "culture": {
+    "available": 175,
+    "kept": 175
+   },
+   "outdoors": {
+    "available": 137,
+    "kept": 137
+   },
+   "shops": {
+    "available": 174,
+    "kept": 160
+   }
+  },
+  "wellKnown": 51,
+  "curated": 56,
+  "prefix": [
+   "Warpigs → Warpigs Brewpub",
+   "Den Vandrette → Den Vandrette Vinbar",
+   "CopenHill → CopenHill - Rooftop Bar",
+   "April Coffee → April Coffee Store & Showroom",
+   "La Cabra → La Cabra Risteri"
+  ],
+  "areas": 32,
+  "nightlife": [
+   "Indre By",
+   "Vestervold",
+   "Kødbyen",
+   "Nørrevold",
+   "Humleby"
+  ],
+  "hours": {
+   "known": 1451,
+   "parsed": 1141
+  },
+  "disused": 10,
+  "dupes": 33,
+  "kb": 463
+ },
+ "athens": {
+  "name": "Athens",
+  "places": 1929,
+  "counts": {
+   "coffee": {
+    "available": 1320,
+    "kept": 280
+   },
+   "food": {
+    "available": 1660,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 530,
+    "kept": 120
+   },
+   "bars": {
+    "available": 335,
+    "kept": 335
+   },
+   "clubs": {
+    "available": 72,
+    "kept": 72
+   },
+   "culture": {
+    "available": 339,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 132,
+    "kept": 132
+   },
+   "shops": {
+    "available": 274,
+    "kept": 160
+   }
+  },
+  "wellKnown": 29,
+  "curated": 49,
+  "prefix": [
+   "A for Athens → A for Athens rooftop bar"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Psiri",
+   "Gkazi",
+   "Exarcheia",
+   "Plaka",
+   "Akadimia"
+  ],
+  "hours": {
+   "known": 592,
+   "parsed": 483
+  },
+  "disused": 16,
+  "dupes": 54,
+  "kb": 379
  }
 }

@@ -59,6 +59,13 @@ in the city's time zone; the first and last weeks are cut to the semester's date
 spending before day one comes out of the pot, not out of week 1. Prices are estimates and
 the app labels them as such.
 
+Amounts are stored in the city's own currency. Changing city to one with a different currency
+converts the budget, spending, jar, event costs and trip fares at the reference rates in
+`PlaceData/index.json` (`fxPerEur`), and Settings says so in a line ("1 EUR ≈ 390 HUF"). If the
+sample semester is still showing, it's laid out again with the new city's places. Price
+levels use the currency's sign where it has a one-character one (€€, £££); otherwise they're
+words: cheap, mid-range, pricey, splurge.
+
 ## Code map
 
 ```
@@ -137,20 +144,55 @@ node pipeline/build.mjs --partial         # also build cities still downloading,
 - **Curated lists** are in `pipeline/curated/<id>.json`: names by group (clubs, bars, rooftops,
   beach, food, brunch, coffee, live), written for this project rather than copied from any
   guide. If a place is mapped under a different name, give alternatives with `|`. The first
-  name is the one people know it by: `"Sobrino de Botín|Botín"`. Names too generic to match
-  safely (e.g. "Café Central") are skipped and listed in the coverage report.
+  name is the one people know it by: `"Sobrino de Botín|Botín"`. Alternatives can be in the
+  local script (`"Romantso|Ρομάντσο"`). Start a name with `=` to accept only an exact match,
+  for names that would otherwise pick up a different place by prefix
+  (`"=Connaught Bar"` must not become The Connaught Grill). Generic names (e.g. "Café
+  Central") match only when the whole name is unique in the city; otherwise they're skipped
+  and listed in the coverage report.
+- **Names in other scripts**: a place whose name isn't in Latin letters is shown by its
+  `name:en` (or a `name:xx-Latn` value), or else romanised (Greek follows ELOT 743). The
+  original goes in the record's `l` field; the place card shows it under the title (what the
+  sign over the door says), search finds either, and Google Maps is searched with it.
 - After building, rebuild the app so the new `PlaceData/` is bundled.
 
 ### Current coverage
 
-| City | State |
-| --- | --- |
-| Madrid | Complete: 2,142 places, 450 bars, 142 clubs, 36 neighbourhoods, 53 of 56 curated names matched. |
-| The other 69 | Set up (areas, cost multipliers and curated lists are written), but the data isn't fetched yet. The app lists them under "Place data on the way". |
+19 cities are built and can be picked in the app:
 
-The public Overpass servers are slow at the moment and mostly answer with timeouts (HTTP
-504), so a full fetch of all 70 cities takes many hours. Run `node pipeline/fetch.mjs` and
-leave it running; you can stop and restart it at any time.
+| City | Places | Bars | Clubs | Neighbourhoods | Well known matched |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Madrid | 2,143 | 450 | 143 | 36 | 54 of 56 |
+| Barcelona | 2,075 | 450 | 75 | 36 | 50 of 58 |
+| Seville | 1,198 | 280 | 24 | 36 | 34 of 43 |
+| London | 2,132 | 450 | 132 | 36 | 53 of 59 |
+| Dublin | 1,816 | 443 | 26 | 36 | 50 of 54 |
+| Edinburgh | 1,233 | 280 | 28 | 36 | 50 of 55 |
+| Rome | 1,967 | 374 | 43 | 21 | 42 of 58 |
+| Florence | 1,198 | 246 | 15 | 21 | 36 of 49 |
+| Milan | 2,055 | 450 | 55 | 36 | 48 of 56 |
+| Berlin | 2,126 | 450 | 126 | 36 | 53 of 59 |
+| Amsterdam | 2,046 | 450 | 46 | 36 | 45 of 58 |
+| Vienna | 2,069 | 450 | 69 | 36 | 51 of 58 |
+| Prague | 2,069 | 450 | 69 | 25 | 45 of 57 |
+| Budapest | 2,037 | 450 | 37 | 36 | 45 of 55 |
+| Kraków | 1,185 | 237 | 39 | 25 | 34 of 47 |
+| Copenhagen | 2,026 | 450 | 54 | 32 | 51 of 56 |
+| Lisbon | 1,959 | 361 | 48 | 36 | 49 of 57 |
+| Porto | 1,195 | 219 | 36 | 36 | 41 of 51 |
+| Athens | 1,929 | 335 | 72 | 36 | 29 of 49 |
+
+Most of the unmatched names are places that aren't mapped, are mapped without a `name` tag,
+or are outside the city's download area (many of Athens's misses are beach clubs on the
+coast); `pipeline/reports/unmatched.json` lists each one with the closest names found.
+
+The other 51 cities (Paris, Valencia, Tokyo, Sydney and the rest) are set up, with areas,
+cost multipliers and curated lists written, but their data isn't fetched yet. The city
+picker shows them under "Coming soon". Paris's first fetch stopped partway and will be
+retried. The public Overpass servers are slow at the moment and often answer with timeouts
+(HTTP 504), so a full fetch takes many hours. Run `node pipeline/fetch.mjs` and leave it
+running; you can stop and restart it at any time, then run `node pipeline/build.mjs` and
+rebuild the app.
 
 ## Checks done
 
@@ -159,4 +201,7 @@ leave it running; you can stop and restart it at any time.
   and the quiz.
 - Madrid's Going out includes Teatro Kapital, Ištar, Los Amantes, Medias Puri and Shôko
   (OSM spells it "Shoko"), all flagged Well known.
+- Changing city converts money both ways (Madrid → Prague → Athens → Budapest), lays the
+  sample semester out again for the new city, and shows forint and koruna price levels as
+  words. An Athens place card shows the Greek name under the romanised one.
 - The app's own log shows no errors.

@@ -28,7 +28,7 @@
     "BA Wine Bar do Bairro Alto",
     "Duque Brewpub",
     "Dois Corvos",
-    "Musa"
+    "Musa|Musa da Bica"
   ],
   "rooftops": [
     "Topo",
@@ -61,13 +61,13 @@
   "coffee": [
     "Fábrica Coffee Roasters",
     "Hello, Kristof",
-    "Wish Slow Coffee House"
+    "Wish Slow Coffee House|Wish Slow Cafe"
   ],
   "live": [
     "Hot Clube de Portugal",
     "B.Leza",
     "Titanic Sur Mer",
-    "Village Underground Lisboa",
+    "Village Underground Lisboa|Village Underground",
     "Tasca do Chico",
     "Clube de Fado",
     "Mesa de Frades",

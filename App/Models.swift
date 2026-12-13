@@ -5,6 +5,8 @@ import Foundation
 struct Place: Identifiable, Hashable, Decodable {
     let id: String
     let name: String
+    /// The name as written locally when it's in another script ("Μαύρο Πρόβατο" for "Mavro Provato").
+    let localName: String?
     let category: PlaceCategory
     let kind: String
     let area: Int
@@ -24,12 +26,13 @@ struct Place: Identifiable, Hashable, Decodable {
     let searchKey: String
     let foldedName: String
 
-    private enum K: String, CodingKey { case i, n, c, k, a, y, x, d, p, e, r, q, h, w, f, g, t }
+    private enum K: String, CodingKey { case i, n, l, c, k, a, y, x, d, p, e, r, q, h, w, f, g, t }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: K.self)
         id = try c.decode(String.self, forKey: .i)
         name = try c.decode(String.self, forKey: .n)
+        localName = try c.decodeIfPresent(String.self, forKey: .l)
         category = PlaceCategory(rawValue: try c.decode(String.self, forKey: .c)) ?? .food
         kind = try c.decode(String.self, forKey: .k)
         area = try c.decodeIfPresent(Int.self, forKey: .a) ?? -1
@@ -46,7 +49,7 @@ struct Place: Identifiable, Hashable, Decodable {
         group = try c.decodeIfPresent(String.self, forKey: .g)
         tokens = try c.decodeIfPresent(String.self, forKey: .t)
         foldedName = name.folded
-        searchKey = [name, kind, tokens ?? ""].joined(separator: " ").folded
+        searchKey = [name, localName ?? "", kind, tokens ?? ""].joined(separator: " ").folded
     }
 
     static func == (a: Place, b: Place) -> Bool { a.id == b.id }

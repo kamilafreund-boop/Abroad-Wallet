@@ -9,6 +9,7 @@ struct SettingsView: View {
     @State private var pickedCity: String?
     @State private var showQuiz = false
     @State private var showBudget = false
+    @State private var convertedNote: String?
 
     var body: some View {
         let ctx = Ctx(store, cities)
@@ -18,6 +19,10 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     group("City") {
                         row(ctx.city?.name ?? "Choose a city", detail: "Change city", icon: "building.2") { showCity = true }
+                        if let convertedNote {
+                            Text(convertedNote).font(.caption).foregroundStyle(Theme.inkSoft)
+                                .fixedSize(horizontal: false, vertical: true).padding(.bottom, 10)
+                        }
                         Hairline()
                         if let city = ctx.city {
                             Menu {
@@ -90,8 +95,8 @@ struct SettingsView: View {
         .sheet(isPresented: $showCity) {
             CityPicker(selected: $pickedCity, confirmTitle: "Use this city") {
                 if let id = pickedCity, id != store.data.settings.cityId {
-                    store.data.settings.cityId = id
-                    store.data.settings.homeArea = nil
+                    let old = store.data.settings.cityId.flatMap { cities.entry($0) }
+                    convertedNote = store.moveCity(to: id, from: old, to: cities.entry(id), perEur: cities.index?.fxPerEur ?? [:])
                 }
                 showCity = false
             }

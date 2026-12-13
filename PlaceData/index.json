@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12",
+ "built": "2026-12-13",
  "fxPerEur": {
   "EUR": 1,
   "GBP": 0.86,
@@ -34,6 +34,23 @@
  "credit": "© OpenStreetMap contributors",
  "cities": [
   {
+   "id": "london",
+   "name": "London",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "tz": "Europe/London",
+   "currency": "GBP",
+   "cost": 1.45,
+   "center": [
+    51.5115,
+    -0.116
+   ],
+   "places": 2132,
+   "areas": 36,
+   "wellKnown": 53,
+   "kb": 503
+  },
+  {
    "id": "madrid",
    "name": "Madrid",
    "country": "Spain",
@@ -45,35 +62,306 @@
     40.42,
     -3.703
    ],
-   "places": 2142,
+   "places": 2143,
    "areas": 36,
-   "wellKnown": 53,
+   "wellKnown": 54,
    "kb": 447
-  }
- ],
- "pending": [
-  {
-   "id": "london",
-   "name": "London",
-   "country": "United Kingdom",
-   "region": "Europe"
-  },
-  {
-   "id": "paris",
-   "name": "Paris",
-   "country": "France",
-   "region": "Europe"
   },
   {
    "id": "barcelona",
    "name": "Barcelona",
    "country": "Spain",
-   "region": "Europe"
+   "region": "Europe",
+   "tz": "Europe/Madrid",
+   "currency": "EUR",
+   "cost": 1.1,
+   "center": [
+    41.388,
+    2.169
+   ],
+   "places": 2075,
+   "areas": 36,
+   "wellKnown": 50,
+   "kb": 482
   },
   {
    "id": "seville",
    "name": "Seville",
    "country": "Spain",
+   "region": "Europe",
+   "tz": "Europe/Madrid",
+   "currency": "EUR",
+   "cost": 0.85,
+   "center": [
+    37.389,
+    -5.99
+   ],
+   "places": 1198,
+   "areas": 36,
+   "wellKnown": 34,
+   "kb": 222
+  },
+  {
+   "id": "rome",
+   "name": "Rome",
+   "country": "Italy",
+   "region": "Europe",
+   "tz": "Europe/Rome",
+   "currency": "EUR",
+   "cost": 1.05,
+   "center": [
+    41.897,
+    12.479
+   ],
+   "places": 1967,
+   "areas": 21,
+   "wellKnown": 42,
+   "kb": 426
+  },
+  {
+   "id": "florence",
+   "name": "Florence",
+   "country": "Italy",
+   "region": "Europe",
+   "tz": "Europe/Rome",
+   "currency": "EUR",
+   "cost": 1.1,
+   "center": [
+    43.771,
+    11.254
+   ],
+   "places": 1198,
+   "areas": 21,
+   "wellKnown": 36,
+   "kb": 243
+  },
+  {
+   "id": "milan",
+   "name": "Milan",
+   "country": "Italy",
+   "region": "Europe",
+   "tz": "Europe/Rome",
+   "currency": "EUR",
+   "cost": 1.25,
+   "center": [
+    45.464,
+    9.19
+   ],
+   "places": 2055,
+   "areas": 36,
+   "wellKnown": 48,
+   "kb": 467
+  },
+  {
+   "id": "berlin",
+   "name": "Berlin",
+   "country": "Germany",
+   "region": "Europe",
+   "tz": "Europe/Berlin",
+   "currency": "EUR",
+   "cost": 1.05,
+   "center": [
+    52.515,
+    13.41
+   ],
+   "places": 2126,
+   "areas": 36,
+   "wellKnown": 53,
+   "kb": 510
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "country": "Netherlands",
+   "region": "Europe",
+   "tz": "Europe/Amsterdam",
+   "currency": "EUR",
+   "cost": 1.35,
+   "center": [
+    52.37,
+    4.895
+   ],
+   "places": 2046,
+   "areas": 36,
+   "wellKnown": 45,
+   "kb": 471
+  },
+  {
+   "id": "dublin",
+   "name": "Dublin",
+   "country": "Ireland",
+   "region": "Europe",
+   "tz": "Europe/Dublin",
+   "currency": "EUR",
+   "cost": 1.35,
+   "center": [
+    53.345,
+    -6.265
+   ],
+   "places": 1816,
+   "areas": 36,
+   "wellKnown": 50,
+   "kb": 340
+  },
+  {
+   "id": "edinburgh",
+   "name": "Edinburgh",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "tz": "Europe/London",
+   "currency": "GBP",
+   "cost": 1.25,
+   "center": [
+    55.952,
+    -3.19
+   ],
+   "places": 1233,
+   "areas": 36,
+   "wellKnown": 50,
+   "kb": 265
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "country": "Portugal",
+   "region": "Europe",
+   "tz": "Europe/Lisbon",
+   "currency": "EUR",
+   "cost": 0.9,
+   "center": [
+    38.713,
+    -9.14
+   ],
+   "places": 1959,
+   "areas": 36,
+   "wellKnown": 49,
+   "kb": 431
+  },
+  {
+   "id": "porto",
+   "name": "Porto",
+   "country": "Portugal",
+   "region": "Europe",
+   "tz": "Europe/Lisbon",
+   "currency": "EUR",
+   "cost": 0.8,
+   "center": [
+    41.147,
+    -8.612
+   ],
+   "places": 1195,
+   "areas": 36,
+   "wellKnown": 41,
+   "kb": 265
+  },
+  {
+   "id": "prague",
+   "name": "Prague",
+   "country": "Czechia",
+   "region": "Europe",
+   "tz": "Europe/Prague",
+   "currency": "CZK",
+   "cost": 0.75,
+   "center": [
+    50.085,
+    14.425
+   ],
+   "places": 2069,
+   "areas": 25,
+   "wellKnown": 45,
+   "kb": 502
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna",
+   "country": "Austria",
+   "region": "Europe",
+   "tz": "Europe/Vienna",
+   "currency": "EUR",
+   "cost": 1.15,
+   "center": [
+    48.2085,
+    16.372
+   ],
+   "places": 2069,
+   "areas": 36,
+   "wellKnown": 51,
+   "kb": 487
+  },
+  {
+   "id": "budapest",
+   "name": "Budapest",
+   "country": "Hungary",
+   "region": "Europe",
+   "tz": "Europe/Budapest",
+   "currency": "HUF",
+   "cost": 0.65,
+   "center": [
+    47.498,
+    19.055
+   ],
+   "places": 2037,
+   "areas": 36,
+   "wellKnown": 45,
+   "kb": 503
+  },
+  {
+   "id": "krakow",
+   "name": "Kraków",
+   "country": "Poland",
+   "region": "Europe",
+   "tz": "Europe/Warsaw",
+   "currency": "PLN",
+   "cost": 0.6,
+   "center": [
+    50.059,
+    19.94
+   ],
+   "places": 1185,
+   "areas": 25,
+   "wellKnown": 34,
+   "kb": 267
+  },
+  {
+   "id": "copenhagen",
+   "name": "Copenhagen",
+   "country": "Denmark",
+   "region": "Europe",
+   "tz": "Europe/Copenhagen",
+   "currency": "DKK",
+   "cost": 1.55,
+   "center": [
+    55.679,
+    12.58
+   ],
+   "places": 2026,
+   "areas": 32,
+   "wellKnown": 51,
+   "kb": 463
+  },
+  {
+   "id": "athens",
+   "name": "Athens",
+   "country": "Greece",
+   "region": "Europe",
+   "tz": "Europe/Athens",
+   "currency": "EUR",
+   "cost": 0.8,
+   "center": [
+    37.976,
+    23.73
+   ],
+   "places": 1929,
+   "areas": 36,
+   "wellKnown": 29,
+   "kb": 379
+  }
+ ],
+ "pending": [
+  {
+   "id": "paris",
+   "name": "Paris",
+   "country": "France",
    "region": "Europe"
   },
   {
@@ -137,24 +425,6 @@
    "region": "Europe"
   },
   {
-   "id": "rome",
-   "name": "Rome",
-   "country": "Italy",
-   "region": "Europe"
-  },
-  {
-   "id": "florence",
-   "name": "Florence",
-   "country": "Italy",
-   "region": "Europe"
-  },
-  {
-   "id": "milan",
-   "name": "Milan",
-   "country": "Italy",
-   "region": "Europe"
-  },
-  {
    "id": "bologna",
    "name": "Bologna",
    "country": "Italy",
@@ -215,21 +485,9 @@
    "region": "Europe"
   },
   {
-   "id": "berlin",
-   "name": "Berlin",
-   "country": "Germany",
-   "region": "Europe"
-  },
-  {
    "id": "munich",
    "name": "Munich",
    "country": "Germany",
-   "region": "Europe"
-  },
-  {
-   "id": "amsterdam",
-   "name": "Amsterdam",
-   "country": "Netherlands",
    "region": "Europe"
   },
   {
@@ -239,75 +497,15 @@
    "region": "Europe"
   },
   {
-   "id": "dublin",
-   "name": "Dublin",
-   "country": "Ireland",
-   "region": "Europe"
-  },
-  {
-   "id": "edinburgh",
-   "name": "Edinburgh",
-   "country": "United Kingdom",
-   "region": "Europe"
-  },
-  {
-   "id": "lisbon",
-   "name": "Lisbon",
-   "country": "Portugal",
-   "region": "Europe"
-  },
-  {
-   "id": "porto",
-   "name": "Porto",
-   "country": "Portugal",
-   "region": "Europe"
-  },
-  {
-   "id": "prague",
-   "name": "Prague",
-   "country": "Czechia",
-   "region": "Europe"
-  },
-  {
-   "id": "vienna",
-   "name": "Vienna",
-   "country": "Austria",
-   "region": "Europe"
-  },
-  {
-   "id": "budapest",
-   "name": "Budapest",
-   "country": "Hungary",
-   "region": "Europe"
-  },
-  {
-   "id": "krakow",
-   "name": "Kraków",
-   "country": "Poland",
-   "region": "Europe"
-  },
-  {
    "id": "warsaw",
    "name": "Warsaw",
    "country": "Poland",
    "region": "Europe"
   },
   {
-   "id": "copenhagen",
-   "name": "Copenhagen",
-   "country": "Denmark",
-   "region": "Europe"
-  },
-  {
    "id": "stockholm",
    "name": "Stockholm",
    "country": "Sweden",
-   "region": "Europe"
-  },
-  {
-   "id": "athens",
-   "name": "Athens",
-   "country": "Greece",
    "region": "Europe"
   },
   {

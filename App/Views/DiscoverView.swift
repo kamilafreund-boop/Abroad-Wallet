@@ -309,7 +309,7 @@ struct DiscoverView: View {
                     Chip(title: "Fits my budget", selected: price == .fits) { price = price == .fits ? nil : .fits }
                     Chip(title: "Free", selected: price == .free) { price = price == .free ? nil : .free }
                     ForEach(1...4, id: \.self) { l in
-                        Chip(title: MoneyFormat.tier(l, code: ctx.currency), selected: price == .level(l)) { price = price == .level(l) ? nil : .level(l) }
+                        Chip(title: MoneyFormat.tierTitle(l, code: ctx.currency), selected: price == .level(l)) { price = price == .level(l) ? nil : .level(l) }
                     }
                 }
                 .padding(.horizontal, 20)

@@ -64,7 +64,7 @@ struct QuizView: View {
     private func advance() { withAnimation(nil) { q += 1 } }
 
     private func priceLabel(_ level: Int, eur: [Double], code: String, scale: Double) -> String {
-        let tier = MoneyFormat.tier(level, code: code)
+        let tier = MoneyFormat.tierTitle(level, code: code)
         let lo = level == 1 ? 0 : eur[level - 2]
         let hi = eur[level - 1]
         func m(_ v: Double) -> String { MoneyFormat.string((v * scale / 5).rounded() * 5, code: code) }

@@ -15,10 +15,13 @@ struct TopBar: View {
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                Text(ctx.budget.weekLine)
-                    .font(.caption)
-                    .foregroundStyle(Theme.inkSoft)
-                    .lineLimit(1)
+                // a wide amount ("HUF 12,568") leaves less room: break at the dot rather than cut a word
+                ViewThatFits(in: .horizontal) {
+                    Text(ctx.budget.weekLine).lineLimit(1)
+                    Text(ctx.budget.weekLine.replacingOccurrences(of: " · ", with: "\n")).lineLimit(2)
+                }
+                .font(.caption)
+                .foregroundStyle(Theme.inkSoft)
             }
             .accessibilityElement(children: .combine)
             Spacer(minLength: 4)

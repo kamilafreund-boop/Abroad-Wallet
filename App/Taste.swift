@@ -145,7 +145,7 @@ struct TasteProfile: Codable, Hashable {
     /// e.g. "Going out + Food · Big group · €€ dinners"
     func summary(currency: String) -> String {
         let weeks = bestWeeks.isEmpty ? "A bit of everything" : bestWeeks.map(\.title).joined(separator: " + ")
-        let dinners = "\(MoneyFormat.tier(dinnerLevel, code: currency)) dinners"
+        let dinners = "\(MoneyFormat.tierTitle(dinnerLevel, code: currency)) dinners"
         return [weeks, company.short, dinners].joined(separator: " · ")
     }
 }

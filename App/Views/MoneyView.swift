@@ -365,7 +365,7 @@ struct LogExpenseSheet: View {
                 VStack(alignment: .leading, spacing: 18) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Button { if ctx.money.local != store.data.settings.homeCurrency { inHome.toggle() } } label: {
-                            Text(MoneyFormat.symbol(code) == "$" && code != "USD" && code != "AUD" && code != "NZD" && code != "CAD" ? code : MoneyFormat.symbol(code))
+                            Text(MoneyFormat.symbol(code))
                                 .font(.serif(.title)).foregroundStyle(Theme.inkSoft).frame(minWidth: 44, minHeight: 44)
                         }
                         .buttonStyle(.plain)

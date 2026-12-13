@@ -21,7 +21,7 @@
     "Tayēr + Elementary",
     "Satan's Whiskers",
     "Nightjar",
-    "Connaught Bar",
+    "=Connaught Bar",
     "Swift",
     "Happiness Forgets",
     "Coupette",
@@ -37,7 +37,7 @@
   ],
   "rooftops": [
     "Frank's Café",
-    "Sky Garden",
+    "Sky Garden|Skygarden - Sky Pod Café/Bar",
     "Netil360",
     "Seabird",
     "Madison"
@@ -60,7 +60,7 @@
     "E5 Bakehouse"
   ],
   "coffee": [
-    "Monmouth Coffee",
+    "Monmouth Coffee|Monmouth Coffee Company",
     "Prufrock Coffee",
     "Kaffeine",
     "Ozone Coffee"
@@ -72,7 +72,7 @@
     "Roundhouse",
     "Royal Albert Hall",
     "Scala",
-    "The Windmill Brixton",
+    "=The Windmill Brixton",
     "Moth Club"
   ]
 }

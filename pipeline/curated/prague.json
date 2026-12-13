@@ -1,12 +1,12 @@
 {
   "city": "prague",
   "reviewed": "2026-12",
-  "clubs": ["Karlovy Lázně", "Roxy", "Cross Club", "Lucerna Music Bar", "Duplex", "Chapeau Rouge", "Ankali", "Fuchs2", "SaSaZu", "Retro Music Hall", "Vzorkovna", "Double Trouble", "Bunkr Parukářka"],
-  "bars": ["Hemingway Bar", "Anonymous Bar", "Black Angel's Bar", "Tretter's New York Bar", "Bugsy's Bar", "Cash Only Bar", "L'Fleur", "Vinograf", "U Fleků", "U Zlatého tygra", "Klášterní pivovar Strahov", "U Pinkasů", "U Medvídků", "Letenský zámeček", "Dva Kohouti", "BeerGeek Bar"],
+  "clubs": ["Karlovy Lázně", "Roxy|Club Roxy Prague", "Cross Club", "Lucerna Music Bar", "Duplex", "Chapeau Rouge", "Ankali", "Fuchs2|Fuchs 2 / Bike Jesus", "SaSaZu", "=Retro Music Hall", "Vzorkovna", "Double Trouble", "Bunkr Parukářka"],
+  "bars": ["Hemingway Bar", "Anonymous Bar", "Black Angel's Bar", "Tretter's New York Bar", "Bugsy's Bar", "Cash Only Bar", "L'Fleur", "Vinograf", "U Fleků", "U Zlatého tygra", "Klášterní pivovar Strahov|Pivovar Strahov", "U Pinkasů", "U Medvídků", "Letenský zámeček", "Dva Kohouti", "BeerGeek Bar"],
   "rooftops": ["T-Anker", "Terasa U Prince", "Střecha Lucerny", "Cloud 9 Sky Bar & Lounge"],
   "beach": [],
   "food": ["Lokál Dlouhááá", "Manifesto Market", "Naše maso", "Kantýna", "Eska", "Café Louvre", "Kavárna Slavia", "U Modré kachničky"],
   "brunch": ["Café Savoy", "Kavárna co hledá jméno", "Můj šálek kávy", "Café Letka"],
-  "coffee": ["EMA Espresso Bar", "Doubleshot", "Onesip Coffee", "Super Tramp Coffee", "Kavárna Místo"],
+  "coffee": ["EMA Espresso Bar", "Doubleshot", "Onesip Coffee", "Super Tramp Coffee", "=Kavárna Místo"],
   "live": ["Palác Akropolis", "MeetFactory", "Jazz Dock", "Reduta Jazz Club", "AghaRTA Jazz Centrum", "Forum Karlín", "Rock Café"]
 }

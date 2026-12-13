@@ -5,7 +5,7 @@
   "bars": ["Alchemia", "Hevre", "Mleczarnia", "Singer", "Eszeweria", "Mercy Brown", "Weźże Krafta", "Ambasada Śledzia", "Forum Przestrzenie", "Wódka Cafe Bar", "T.E.A. Time Pub", "Stara Zajezdnia", "Kolanko No 6", "Pierwszy Lokal na Stolarskiej po Lewej Stronie Idąc od Małego Rynku"],
   "rooftops": [],
   "beach": [],
-  "food": ["Endzior", "Starka", "Pod Wawelem", "Pierogarnia Krakowiacy", "Pierożki u Vincenta", "Bar Mleczny Pod Temidą", "Milkbar Tomasza", "Marchewka z Groszkiem", "Szara Gęś", "Wierzynek", "Miód Malina", "Hala Targowa"],
+  "food": ["Endzior|Mini Bar Endzior", "Starka", "Pod Wawelem", "Pierogarnia Krakowiacy", "Pierożki u Vincenta", "Bar Mleczny Pod Temidą", "Milkbar Tomasza", "Marchewka z Groszkiem", "Szara Gęś", "Wierzynek", "Miód Malina", "Hala Targowa|Kiełbaski z niebieskiej Nyski"],
   "brunch": ["Café Camelot", "Massolit Books & Cafe", "Café Młynek"],
   "coffee": ["Wesoła Café", "Nowa Prowincja", "Bunkier Cafe"],
   "live": ["Harris Piano Jazz Bar", "Jazz Club U Muniaka", "Piec' Art", "Klub Re", "Lizard King", "Tauron Arena Kraków"]

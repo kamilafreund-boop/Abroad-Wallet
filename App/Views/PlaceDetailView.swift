@@ -31,6 +31,12 @@ struct PlaceDetailView: View {
                         Kicker(place.category.title, color: place.category.color)
                         Text(place.name).font(.serif(.title, weight: .medium)).foregroundStyle(Theme.ink)
                             .fixedSize(horizontal: false, vertical: true)
+                        if let local = place.localName {
+                            // what the sign over the door says
+                            Text(local).font(.serif(.title3)).foregroundStyle(Theme.inkSoft)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityLabel("Local name: \(local)")
+                        }
                         Text([place.kind.prefix(1).uppercased() + place.kind.dropFirst(), ctx.areaName(place), Geo.walkLabel(ctx.walk(place)) + " from \(ctx.homeName)"]
                             .compactMap { $0 }.joined(separator: " · "))
                             .font(.subheadline).foregroundStyle(Theme.inkSoft)
@@ -88,7 +94,7 @@ struct PlaceDetailView: View {
     private func actions(_ ctx: Ctx) -> some View {
         HStack(spacing: 10) {
             Button {
-                let q = place.name.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+                let q = (place.localName ?? place.name).addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
                 if let url = URL(string: "https://www.google.com/maps/search/?api=1&query=\(q)%20\(place.lat),\(place.lon)") { openURL(url) }
             } label: {
                 VStack(spacing: 4) { Image(systemName: "map"); Text("Google Maps").font(.caption2) }.frame(maxWidth: .infinity)

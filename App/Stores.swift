@@ -439,3 +439,42 @@ enum PhotoStore {
         for f in files where !names.contains(f) { delete(f) }
     }
 }
+
+// MARK: - Moving to another city
+
+extension AppStore {
+    /// Moves the semester to another city. Amounts are kept in the city's currency, so when the
+    /// currency changes every stored amount is converted at the bundled reference rate.
+    /// Returns a sentence saying what was converted, or nil when nothing needed it.
+    @discardableResult
+    func moveCity(to id: String, from old: CityEntry?, to new: CityEntry?, perEur: [String: Double]) -> String? {
+        var d = data
+        d.settings.cityId = id
+        d.settings.homeArea = nil
+        var note: String?
+        if let o = old?.currency, let n = new?.currency, o != n, let po = perEur[o], let pn = perEur[n], po > 0, pn > 0 {
+            let k = pn / po // new units per old unit
+            let whole = MoneyFormat.zeroDecimal.contains(n)
+            func conv(_ v: Double) -> Double { whole ? (v * k).rounded() : (v * k * 100).rounded() / 100 }
+            d.settings.totalBudget = conv(d.settings.totalBudget)
+            if let r = d.settings.customRate { d.settings.customRate = r / k }
+            for i in d.expenses.indices { d.expenses[i].amount = conv(d.expenses[i].amount) }
+            for i in d.jar.deposits.indices { d.jar.deposits[i].amount = conv(d.jar.deposits[i].amount) }
+            d.jar.goal = conv(d.jar.goal)
+            for i in d.events.indices { if let c = d.events[i].cost { d.events[i].cost = conv(c) } }
+            for i in d.trips.indices { d.trips[i].transport = conv(d.trips[i].transport) }
+            // say the rate the readable way round: "1 EUR ≈ 24.4 CZK", never "1 CZK ≈ 0.04 EUR"
+            let (one, other, r) = k >= 1 ? (o, n, k) : (n, o, 1 / k)
+            let rate = r >= 100 ? String(format: "%.0f", r) : String(format: r >= 10 ? "%.1f" : "%.2f", r)
+            note = "Your budget and spending are now in \(n), converted from \(o) at the reference rate (1 \(one) ≈ \(rate) \(other))."
+        }
+        data = d
+        // the sample semester is made of the old city's places: lay it out again for the new one
+        if data.hasSample {
+            clearSamples()
+            moment = nil
+            loadSampleWhenReady = true
+        }
+        return note
+    }
+}

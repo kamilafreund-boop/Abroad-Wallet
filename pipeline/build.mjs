@@ -75,8 +75,56 @@ const FILLER = new Set(('bar bars club sala the discoteca disco discotheque nigh
 
 export function normalize(name) {
   if (!name) return '';
-  const base = stripAccents(String(name)).toLowerCase().replace(/&/g, ' and ').replace(/['’`´]/g, '').replace(/[^a-z0-9]+/g, ' ');
+  // keep letters of every script (Greek, Cyrillic, Japanese...), not just a-z: names in local script must still match
+  const base = stripAccents(String(name)).toLowerCase().replace(/&/g, ' and ').replace(/['’`´]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ');
   return base.split(' ').filter((w) => w && !FILLER.has(w)).join(' ');
+}
+
+// ── names people can read ──────────────────────────────────────────────────
+// A name in Greek (or another non-Latin script) is shown in Latin letters: the mapped English name
+// if there is one, else a romanised form; the original goes in the place's "l" field for the card.
+
+const NON_LATIN = /[\u0370-\u03ff\u1f00-\u1fff\u0400-\u04ff\u0590-\u06ff\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
+const GREEK_PAIRS = { ου: 'ou', αυ: 'av', ευ: 'ev', ηυ: 'iv', γγ: 'ng', γξ: 'nx', γχ: 'nch', θ: 'th', χ: 'ch', ψ: 'ps' };
+const GREEK = { α: 'a', β: 'v', γ: 'g', δ: 'd', ε: 'e', ζ: 'z', η: 'i', ι: 'i', κ: 'k', λ: 'l', μ: 'm', ν: 'n', ξ: 'x', ο: 'o',
+  π: 'p', ρ: 'r', σ: 's', ς: 's', τ: 't', υ: 'y', φ: 'f', ω: 'o' };
+
+// Romanise Greek (ELOT 743, simplified): "Μαύρο Πρόβατο" → "Mavro Provato", "Γκάζι" → "Gkazi".
+export function romanizeGreek(text) {
+  return text.split(/(\s+)/).map((word) => {
+    const bare = word.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const lower = bare.toLowerCase();
+    let out = '';
+    for (let i = 0; i < lower.length; i++) {
+      const two = lower.slice(i, i + 2);
+      if (i === 0 && two === 'μπ') { out += 'b'; i++; continue; }
+      if (i === 0 && two === 'ντ') { out += 'd'; i++; continue; }
+      if (i === 0 && two === 'γκ') { out += 'g'; i++; continue; }
+      if (GREEK_PAIRS[two]) { out += GREEK_PAIRS[two]; i++; continue; }
+      const one = lower[i];
+      out += GREEK_PAIRS[one] ?? GREEK[one] ?? one;
+    }
+    if (!/[\u0370-\u03ff]/.test(bare)) return word;
+    const allCaps = bare.length > 1 && bare === bare.toUpperCase() && bare !== lower;
+    if (allCaps) return out.toUpperCase();
+    return bare[0] !== lower[0] ? out[0].toUpperCase() + out.slice(1) : out;
+  }).join('');
+}
+
+export function readableName(tags) {
+  const name = tags.name;
+  if (!name || !NON_LATIN.test(name)) return name;
+  const latin = tags['name:en'] || Object.entries(tags).find(([k, v]) => /^name:[a-z]{2,3}[-_](Latn|rm)/.test(k) && v)?.[1];
+  if (latin && !NON_LATIN.test(latin)) return latin;
+  if (/[\u0370-\u03ff\u1f00-\u1fff]/.test(name)) return romanizeGreek(name);
+  return name;
+}
+
+// The whole name, filler words kept: "The Jazz Cafe" → "the jazz cafe". Used only for exact, unambiguous
+// matches of names that normalize() reduces to something generic ("jazz", "royal", "360").
+function fullName(name) {
+  if (!name) return '';
+  return stripAccents(String(name)).toLowerCase().replace(/&/g, ' and ').replace(/['’`´]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
 const GENERIC = new Set(('central plaza mercado market terraza terrazza terrace rooftop roof jazz sky beach playa plage spiaggia ' +
@@ -393,7 +441,7 @@ const GROUP_PLACE = {
 function matchCurated(city, candidates, curated, cityNames) {
   const results = [];
   if (!curated) return results;
-  const byName = new Map(), byCompact = new Map();
+  const byName = new Map(), byCompact = new Map(), byFull = new Map();
   const add = (key, p) => {
     if (!key) return;
     if (!byName.has(key)) byName.set(key, []);
@@ -404,6 +452,14 @@ function matchCurated(city, candidates, curated, cityNames) {
     if (!byCompact.get(c).includes(p)) byCompact.get(c).push(p);
   };
   for (const p of candidates) {
+    for (const v of [p.name, p.tags['name:en'], p.tags.alt_name].filter(Boolean)) {
+      for (const part of v.split(';')) {
+        const f = fullName(part);
+        if (!f) continue;
+        if (!byFull.has(f)) byFull.set(f, []);
+        if (!byFull.get(f).includes(p)) byFull.get(f).push(p);
+      }
+    }
     add(p.norm, p);
     for (const k of ['name:en', 'alt_name', 'short_name', 'official_name', 'old_name']) {
       const v = p.tags[k];
@@ -421,18 +477,33 @@ function matchCurated(city, candidates, curated, cityNames) {
   for (const group of Object.keys(GROUP_CATS)) {
     for (const raw of curated[group] || []) {
       // "Sobrino de Botín|Botín": the first name is the one we know it by, the rest are how it may be mapped
-      const alts = String(raw).split('|').map((x) => x.trim()).filter(Boolean);
+      // A leading "=" means exact names only: never guess by prefix ("=Connaught Bar" must not become "The Connaught Grill")
+      const exactOnly = String(raw).trim().startsWith('=');
+      const alts = String(raw).trim().replace(/^=/, '').split('|').map((x) => x.trim()).filter(Boolean);
       const name = alts[0];
       const entry = { group, name, how: null, id: null, osmName: null };
       results.push(entry);
       const keys = alts.map(normalize).filter((n) => n && n.length >= 3 && !GENERIC.has(n) && !cityNames.has(n));
-      if (!keys.length) { entry.how = 'too-generic'; continue; }
+      // exact whole-name match ("The Palace Bar", "Café Central"): two words or more, one place only, right kind of place
+      const fulls = alts.map(fullName).filter((f) => f.includes(' ') && f.length >= 6 && !cityNames.has(f));
+      let fullPool = [];
+      for (const f of fulls) {
+        const ps = (byFull.get(f) || []).filter((p) => !taken.has(p.id));
+        if (ps.length === 1 && GROUP_CATS[group].includes(ps[0].cat)) { fullPool = ps; break; }
+      }
+      if (!keys.length && !fullPool.length) { entry.how = 'too-generic'; continue; }
+      // an exact name match in an unrelated category (a museum sharing a bar's name) is not trusted
+      // (clubs and gig venues often live in old theatres, which OSM tags as theatres: allow those)
+      const trusted = (p) => GROUP_CATS[group].includes(p.cat) || !['culture', 'outdoors', 'shops'].includes(p.cat) ||
+        ((group === 'clubs' || group === 'live') && ['theatre', 'arts centre'].includes(p.kind));
       let pool = [], how = 'exact';
       for (const n of keys) {
-        pool = (byName.get(n) || byCompact.get(n.replace(/ /g, '')) || []).filter((p) => !taken.has(p.id));
+        // skip names that only match an unrelated kind of place, so the next alternative name gets its turn
+        pool = (byName.get(n) || byCompact.get(n.replace(/ /g, '')) || []).filter((p) => !taken.has(p.id) && trusted(p));
         if (pool.length) break;
       }
-      if (!pool.length) {
+      if (!pool.length && fullPool.length) { pool = fullPool; how = 'full'; }
+      if (!pool.length && !exactOnly) {
         how = 'prefix';
         for (const n of keys) {
           if (n.length < 5) continue;
@@ -447,10 +518,7 @@ function matchCurated(city, candidates, curated, cityNames) {
       if (!pool.length) continue;
       pool.sort(rank(group));
       const best = pool[0];
-      // an exact name match in an unrelated category (a museum sharing a bar's name) is not trusted
-      // (clubs and gig venues often live in old theatres, which OSM tags as theatres: allow those)
-      const theatreVenue = (group === 'clubs' || group === 'live') && ['theatre', 'arts centre'].includes(best.kind);
-      if (!GROUP_CATS[group].includes(best.cat) && ['culture', 'outdoors', 'shops'].includes(best.cat) && !theatreVenue) continue;
+      if (!trusted(best)) continue;
       taken.add(best.id);
       entry.how = how;
       entry.id = best.id;
@@ -504,7 +572,7 @@ function deriveAreas(city, placeNodes, places) {
   const asg = assignTo(current);
   const counts = current.map(() => 0);
   asg.forEach((a) => { if (a >= 0) counts[a]++; });
-  const areas = current.map((c, i) => ({ n: c.tags.name, y: +c.lat.toFixed(5), x: +c.lon.toFixed(5), c: counts[i] }));
+  const areas = current.map((c, i) => ({ n: readableName(c.tags), y: +c.lat.toFixed(5), x: +c.lon.toFixed(5), c: counts[i] }));
   return { areas, asg };
 }
 
@@ -541,7 +609,9 @@ async function buildCity(city, cityNames) {
     if (lat == null || lon == null || !t.name) continue;
     const d = Math.min(...city.circles.map(([la, lo]) => dist(la, lo, lat, lon)));
     const inside = city.circles.some(([la, lo, r]) => dist(la, lo, lat, lon) <= r * 1.05);
-    if (t.place && !t.amenity && !t.shop && !t.tourism && !t.leisure) { placeNodes.push({ tags: t, lat, lon }); continue; }
+    const areaNode = t.place && !t.amenity && !t.shop && !t.leisure &&
+      (!t.tourism || (t.tourism === 'attraction' && ['suburb', 'quarter', 'neighbourhood', 'town', 'village'].includes(t.place)));
+    if (areaNode) { placeNodes.push({ tags: t, lat, lon }); continue; }
     if (!inside) { outside++; continue; }
     if (isDisused(t)) { disused++; continue; }
     const cls = classify(t);
@@ -624,10 +694,11 @@ async function buildCity(city, cityNames) {
   const places = selected.map((p) => {
     const level = priceLevel(p.cat, p.kind, p.tags, p.curated);
     const rec = {
-      i: p.id, n: p.name, c: p.cat, k: p.kind, a: p.area,
+      i: p.id, n: readableName(p.tags).trim(), c: p.cat, k: p.kind, a: p.area,
       y: +p.lat.toFixed(5), x: +p.lon.toFixed(5), d: p.d, p: level,
       e: nice(SPEND[p.cat][level] * city.cost * fx), r: p.r, q: p.q,
     };
+    if (rec.n !== p.name) rec.l = p.name; // the name as written locally, shown on the place card
     if (p.tags.opening_hours) rec.h = p.tags.opening_hours.slice(0, 160);
     if (p.intervals) rec.w = p.intervals;
     let f = flags(p.tags, p.cat, p.kind, p.intervals);

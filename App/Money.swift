@@ -62,23 +62,39 @@ struct MoneyFormat {
         }
     }
 
-    static func symbol(_ code: String) -> String {
+    /// The currency's own one-character sign, when it has one that can't be mistaken for another.
+    static func sign(_ code: String) -> String? {
         switch code {
         case "EUR": return "€"
         case "GBP": return "£"
-        case "JPY": return "¥"
+        case "JPY", "CNY": return "¥"
+        case "KRW": return "₩"
+        case "INR": return "₹"
         case "ILS": return "₪"
         case "THB": return "฿"
         case "USD", "AUD", "NZD", "CAD": return "$"
-        default: return "$"
+        default: return nil
         }
     }
 
-    /// "€€" style price tiers, using the local symbol where it is a single character.
+    /// The sign, or the code ("CZK") for currencies without a one-character sign.
+    static func symbol(_ code: String) -> String { sign(code) ?? code }
+
+    static let tierWords = ["cheap", "mid-range", "pricey", "splurge"]
+
+    /// Price levels: "€€" where the currency has a one-character sign, otherwise a word
+    /// ("mid-range"), so a Prague bar is never marked "$$" next to prices in crowns.
     static func tier(_ level: Int, code: String) -> String {
         guard level > 0 else { return "Free" }
+        guard let s = sign(code) else { return tierWords[min(4, level) - 1] }
         // word joiners keep "€€" together so a wrapping line never splits it
-        return Array(repeating: symbol(code), count: min(4, level)).joined(separator: "\u{2060}")
+        return Array(repeating: s, count: min(4, level)).joined(separator: "\u{2060}")
+    }
+
+    /// The same, capitalised for the start of a label or a chip: "Mid-range".
+    static func tierTitle(_ level: Int, code: String) -> String {
+        let t = tier(level, code: code)
+        return t.prefix(1).uppercased() + t.dropFirst()
     }
 }
 

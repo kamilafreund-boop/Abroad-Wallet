@@ -13,19 +13,19 @@
   ],
   "bars": [
     "El Garlochi",
-    "Bodega Santa Cruz",
+    "Bodega Santa Cruz|Bodega Santa Cruz Las columnas",
     "La Fresquita",
     "El Viajero Sedentario",
     "Bulebar Café",
     "Casa Vizcaíno",
     "Maquila",
     "Bar Americano",
-    "Bodega Dos de Mayo",
+    "=Bodega Dos de Mayo",
     "Cervecería Internacional"
   ],
   "rooftops": [
     "Terraza EME",
-    "Pura Vida Terraza"
+    "=Pura Vida Terraza"
   ],
   "beach": [],
   "food": [
@@ -57,6 +57,6 @@
     "Museo del Baile Flamenco",
     "Tablao El Arenal",
     "Sala Malandar",
-    "Café Naima"
+    "Café Naima|Cafe Jazz Naima"
   ]
 }

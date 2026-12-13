@@ -19,9 +19,9 @@
     "Café Hoppe",
     "In de Wildeman",
     "Café 't Smalle",
-    "Café Papeneiland",
+    "Café Papeneiland|Café 't Papeneiland",
     "Brouwerij 't IJ",
-    "Proeflokaal Arendsnest",
+    "Proeflokaal Arendsnest|Arendsnest",
     "Wynand Fockink",
     "Tales & Spirits",
     "Flying Dutchmen Cocktails",
@@ -34,7 +34,7 @@
     "Oedipus Brewing"
   ],
   "rooftops": [
-    "A'DAM Lookout",
+    "=A'DAM Lookout",
     "SkyLounge",
     "W Lounge",
     "Twenty Third Bar"
@@ -48,7 +48,7 @@
     "Foodhallen",
     "Albert Cuypmarkt",
     "Winkel 43",
-    "Vleminckx",
+    "Vleminckx|Vlaams Friethuis Vleminckx",
     "Moeders",
     "The Pancake Bakery",
     "De Kas",
@@ -72,7 +72,7 @@
     "Bimhuis",
     "Concertgebouw",
     "Bitterzoet",
-    "Café Alto",
+    "Café Alto|Jazz Cafe Alto",
     "Bourbon Street"
   ]
 }

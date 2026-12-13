@@ -1,9 +1,9 @@
 {
   "city": "budapest",
   "reviewed": "2026-12",
-  "clubs": ["Instant-Fogas", "A38", "Akvárium Klub", "Ötkert", "Doboz", "LÄRM", "Morrison's 2", "Gödör Klub", "Turbina", "Toldi Klub", "Tesla Budapest"],
-  "bars": ["Szimpla Kert", "Ellátó Kert", "Csendes", "Kőleves Kert", "Füge Udvar", "Anker't", "Mika Tivadar Mulató", "Hétkert", "Grandio", "Púder", "Szatyor Bár", "Pótkulcs", "Kisüzem", "Boutiq' Bar", "Doblo", "DiVino", "Élesztő", "Hopaholic"],
-  "rooftops": ["360 Bar", "High Note SkyBar", "Corvintető", "Leo Rooftop", "St. Andrea Wine & Skybar"],
+  "clubs": ["Instant-Fogas|Instant-Fogas Komplexum", "A38", "Akvárium Klub", "Ötkert", "Doboz", "LÄRM", "Morrison's 2", "Gödör Klub", "Turbina", "Toldi Klub", "Tesla Budapest"],
+  "bars": ["Szimpla Kert", "Ellátó Kert", "Csendes|Csendes Létterem", "Kőleves Kert", "Füge Udvar", "Anker't", "Mika Tivadar Mulató", "Hétkert|Hétker", "Grandio", "Púder", "Szatyor Bár", "Pótkulcs", "Kisüzem", "Boutiq' Bar|Boutiq'Bar", "Doblo", "DiVino", "Élesztő|Élesztőház", "Hopaholic"],
+  "rooftops": ["360 Bar", "High Note SkyBar|High Note Sky Bar", "Corvintető", "Leo Rooftop", "St. Andrea Wine & Skybar"],
   "beach": [],
   "food": ["Nagyvásárcsarnok", "Karaván", "Bors GasztroBár", "Mazel Tov", "New York Café", "Gerbeaud", "Frici Papa", "Kispiac", "Borkonyha", "Rosenstein"],
   "brunch": ["Cirkusz", "Massolit Books & Café"],
