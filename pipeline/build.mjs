@@ -111,13 +111,27 @@ export function romanizeGreek(text) {
   }).join('');
 }
 
+const isLatin = (v) => v && !NON_LATIN.test(v) && /[A-Za-z\u00c0-\u024f]/.test(v);
+
 export function readableName(tags) {
   const name = tags.name;
   if (!name || !NON_LATIN.test(name)) return name;
-  const latin = tags['name:en'] || Object.entries(tags).find(([k, v]) => /^name:[a-z]{2,3}[-_](Latn|rm)/.test(k) && v)?.[1];
-  if (latin && !NON_LATIN.test(latin)) return latin;
+  const entries = Object.entries(tags);
+  const latin = [tags['name:en'], ...entries.filter(([k]) => /^name:[a-z]{2,3}[-_](Latn|rm)/.test(k)).map(([, v]) => v)].find(isLatin);
+  if (latin) return latin;
   if (/[\u0370-\u03ff\u1f00-\u1fff]/.test(name)) return romanizeGreek(name);
-  return name;
+  // no English or romanised name: another language's Latin-script name ("\u65e5\u4ecf\u4f1a\u9928" \u2192 name:fr "Maison franco-japonaise")
+  return entries.filter(([k]) => /^name:[a-z]{2,3}$/.test(k)).map(([, v]) => v).find(isLatin) ?? name;
+}
+
+// Readable by someone who knows only the Latin alphabet: "D\u00e9lices de Belleville - \u5feb\u6a02\u7cd5\u9905\u5e97" is, "\u540d\u66f2\u55ab\u8336\u30e9\u30a4\u30aa\u30f3" is not.
+export const readable = (s) => !!s && (!NON_LATIN.test(s) || /[A-Za-z\u00c0-\u024f]/.test(s));
+
+// A neighbourhood's name for the app: Tokyo's numbered blocks ("Shibuya 3", "Nishi-Shinjuku 7") are one area.
+function areaName(tags) {
+  const n = readableName(tags)?.trim().replace(/\s+\d+(?:-ch[o\u014d]me)?$/i, '');
+  if (!readable(n) || /\p{L}\d/u.test(n)) return null; // "Towarowa22" is a venue mapped as a place
+  return n;
 }
 
 // The whole name, filler words kept: "The Jazz Cafe" → "the jazz cafe". Used only for exact, unambiguous
@@ -524,6 +538,7 @@ function matchCurated(city, candidates, curated, cityNames) {
       entry.id = best.id;
       entry.osmName = best.name;
       best.curated = group;
+      best.label = name; // shown when the mapped name is in a script the reader may not know
       const re = GROUP_PLACE[group](best);
       best.cat = re.cat;
       best.kind = re.kind;
@@ -536,21 +551,24 @@ function matchCurated(city, candidates, curated, cityNames) {
 
 function deriveAreas(city, placeNodes, places) {
   const levels = new Set(city.areaLevels);
-  let cands = placeNodes.filter((n) => levels.has(n.tags.place));
+  let cands = placeNodes.filter((n) => levels.has(n.tags.place)).map((n) => ({ ...n, label: areaName(n.tags) })).filter((n) => n.label);
   // de-duplicate identical names (keep the higher-level one)
   const levelRank = { town: 0, village: 1, suburb: 2, quarter: 3, neighbourhood: 4 };
   const seen = new Map();
   for (const c of cands) {
-    const k = normalize(c.tags.name) || c.tags.name;
+    const k = normalize(c.label) || c.label;
     const prev = seen.get(k);
     if (!prev || levelRank[c.tags.place] < levelRank[prev.tags.place]) seen.set(k, c);
   }
   cands = [...seen.values()];
   if (!cands.length) return { areas: [], assign: () => -1 };
+  // a city can ask for a shorter reach: Toledo's old town has no neighbourhood mapped, and none is better than
+  // naming the suburb across the river
+  const reach = city.areaReach ?? 3500;
   const assignTo = (list) => places.map((p) => {
     let best = -1, bd = Infinity;
     list.forEach((c, i) => { const d = dist(p.lat, p.lon, c.lat, c.lon); if (d < bd) { bd = d; best = i; } });
-    return bd <= 3500 ? best : -1;
+    return bd <= reach ? best : -1;
   });
   let current = cands;
   for (let iter = 0; iter < 3; iter++) {
@@ -572,7 +590,7 @@ function deriveAreas(city, placeNodes, places) {
   const asg = assignTo(current);
   const counts = current.map(() => 0);
   asg.forEach((a) => { if (a >= 0) counts[a]++; });
-  const areas = current.map((c, i) => ({ n: readableName(c.tags), y: +c.lat.toFixed(5), x: +c.lon.toFixed(5), c: counts[i] }));
+  const areas = current.map((c, i) => ({ n: c.label, y: +c.lat.toFixed(5), x: +c.lon.toFixed(5), c: counts[i] }));
   return { areas, asg };
 }
 
@@ -647,7 +665,8 @@ async function buildCity(city, cityNames) {
   const selected = [];
   const counts = {};
   for (const cat of CATS) {
-    const inCat = kept.filter((p) => p.cat === cat);
+    // a name only in a script the reader may not know (Tokyo: kanji with no romaji mapped) makes a card nobody can use
+    const inCat = kept.filter((p) => p.cat === cat && (p.curated || readable(readableName(p.tags))));
     inCat.sort((a, b) => (b.curated ? 1000 : 0) + b.pop - ((a.curated ? 1000 : 0) + a.pop) || a.d - b.d);
     const chosen = inCat.filter((p, i) => p.curated || i < quota[cat]);
     // the bottom of very long tails (undocumented, unnamed-kind places) is trimmed further
@@ -694,7 +713,7 @@ async function buildCity(city, cityNames) {
   const places = selected.map((p) => {
     const level = priceLevel(p.cat, p.kind, p.tags, p.curated);
     const rec = {
-      i: p.id, n: readableName(p.tags).trim(), c: p.cat, k: p.kind, a: p.area,
+      i: p.id, n: (readable(readableName(p.tags)) ? readableName(p.tags) : p.label ?? p.name).trim(), c: p.cat, k: p.kind, a: p.area,
       y: +p.lat.toFixed(5), x: +p.lon.toFixed(5), d: p.d, p: level,
       e: nice(SPEND[p.cat][level] * city.cost * fx), r: p.r, q: p.q,
     };

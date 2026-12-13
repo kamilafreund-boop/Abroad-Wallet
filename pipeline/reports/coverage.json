@@ -8,7 +8,7 @@
     "kept": 280
    },
    "food": {
-    "available": 3989,
+    "available": 3987,
     "kept": 650
    },
    "sweet": {
@@ -66,7 +66,7 @@
     "kept": 280
    },
    "food": {
-    "available": 6976,
+    "available": 6974,
     "kept": 650
    },
    "sweet": {
@@ -305,7 +305,7 @@
     "kept": 160
    },
    "food": {
-    "available": 1054,
+    "available": 1053,
     "kept": 380
    },
    "sweet": {
@@ -596,7 +596,7 @@
     "kept": 160
    },
    "food": {
-    "available": 949,
+    "available": 948,
     "kept": 380
    },
    "sweet": {
@@ -652,7 +652,7 @@
     "kept": 280
    },
    "food": {
-    "available": 2353,
+    "available": 2352,
     "kept": 650
    },
    "sweet": {
@@ -1074,7 +1074,7 @@
   "places": 1929,
   "counts": {
    "coffee": {
-    "available": 1320,
+    "available": 1319,
     "kept": 280
    },
    "food": {
@@ -1126,5 +1126,1556 @@
   "disused": 16,
   "dupes": 54,
   "kb": 379
+ },
+ "paris": {
+  "name": "Paris",
+  "places": 2093,
+  "counts": {
+   "coffee": {
+    "available": 2329,
+    "kept": 280
+   },
+   "food": {
+    "available": 11861,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 2209,
+    "kept": 120
+   },
+   "bars": {
+    "available": 2023,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 93,
+    "kept": 93
+   },
+   "culture": {
+    "available": 1136,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 659,
+    "kept": 160
+   },
+   "shops": {
+    "available": 1333,
+    "kept": 160
+   }
+  },
+  "wellKnown": 53,
+  "curated": 60,
+  "prefix": [
+   "Harry's New York Bar → Harry's Bar"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Les Halles",
+   "Champs-Elysées",
+   "Faubourg du Temple",
+   "Quartier de l'Horloge",
+   "Sentier"
+  ],
+  "hours": {
+   "known": 1739,
+   "parsed": 1515
+  },
+  "disused": 115,
+  "dupes": 265,
+  "kb": 548
+ },
+ "valencia": {
+  "name": "Valencia",
+  "places": 1234,
+  "counts": {
+   "coffee": {
+    "available": 403,
+    "kept": 160
+   },
+   "food": {
+    "available": 1470,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 333,
+    "kept": 80
+   },
+   "bars": {
+    "available": 499,
+    "kept": 280
+   },
+   "clubs": {
+    "available": 43,
+    "kept": 43
+   },
+   "culture": {
+    "available": 81,
+    "kept": 81
+   },
+   "outdoors": {
+    "available": 140,
+    "kept": 110
+   },
+   "shops": {
+    "available": 120,
+    "kept": 100
+   }
+  },
+  "wellKnown": 29,
+  "curated": 34,
+  "prefix": [
+   "L'Umbracle → L'Umbracle Terraza",
+   "Tyris on Tap → Tyris on Tap - Craft & Creative Beers",
+   "Olhöps Craft Beer House → Olhöps",
+   "Casa Montaña → Casa",
+   "Canalla Bistro → Canalla Bistro by Ricard Camarena",
+   "Jimmy Glass → Jimmy Glass Jazz",
+   "16 Toneladas → 16 Toneladas Rock Club"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Ciutat Vella",
+   "el Carme",
+   "Russafa",
+   "Campanar",
+   "Ciutat Jardí"
+  ],
+  "hours": {
+   "known": 589,
+   "parsed": 486
+  },
+  "disused": 1,
+  "dupes": 25,
+  "kb": 263
+ },
+ "granada": {
+  "name": "Granada",
+  "places": 1126,
+  "counts": {
+   "coffee": {
+    "available": 209,
+    "kept": 160
+   },
+   "food": {
+    "available": 558,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 178,
+    "kept": 80
+   },
+   "bars": {
+    "available": 401,
+    "kept": 280
+   },
+   "clubs": {
+    "available": 21,
+    "kept": 21
+   },
+   "culture": {
+    "available": 55,
+    "kept": 55
+   },
+   "outdoors": {
+    "available": 90,
+    "kept": 90
+   },
+   "shops": {
+    "available": 60,
+    "kept": 60
+   }
+  },
+  "wellKnown": 25,
+  "curated": 28,
+  "prefix": [
+   "Café Bib-Rambla → Bib Rambla Deco",
+   "Bar Ávila → Ávila Tapas II"
+  ],
+  "areas": 26,
+  "nightlife": [
+   "Barrio de la Duquesa",
+   "Barrio de la Magdalena",
+   "Sagrario"
+  ],
+  "hours": {
+   "known": 435,
+   "parsed": 331
+  },
+  "disused": 2,
+  "dupes": 16,
+  "kb": 223
+ },
+ "malaga": {
+  "name": "Málaga",
+  "places": 1026,
+  "counts": {
+   "coffee": {
+    "available": 170,
+    "kept": 160
+   },
+   "food": {
+    "available": 599,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 153,
+    "kept": 80
+   },
+   "bars": {
+    "available": 167,
+    "kept": 167
+   },
+   "clubs": {
+    "available": 22,
+    "kept": 22
+   },
+   "culture": {
+    "available": 74,
+    "kept": 74
+   },
+   "outdoors": {
+    "available": 91,
+    "kept": 91
+   },
+   "shops": {
+    "available": 52,
+    "kept": 52
+   }
+  },
+  "wellKnown": 22,
+  "curated": 34,
+  "prefix": [
+   "Taberna Uvedoble → Uvedoble Taverna",
+   "Next Level Specialty Coffee → Next Level"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Centro Histórico",
+   "La Merced",
+   "Ensanche Centro"
+  ],
+  "hours": {
+   "known": 235,
+   "parsed": 203
+  },
+  "disused": 2,
+  "dupes": 20,
+  "kb": 183
+ },
+ "marbella": {
+  "name": "Marbella",
+  "places": 385,
+  "counts": {
+   "coffee": {
+    "available": 26,
+    "kept": 26
+   },
+   "food": {
+    "available": 280,
+    "kept": 220
+   },
+   "sweet": {
+    "available": 27,
+    "kept": 27
+   },
+   "bars": {
+    "available": 45,
+    "kept": 45
+   },
+   "clubs": {
+    "available": 11,
+    "kept": 11
+   },
+   "culture": {
+    "available": 11,
+    "kept": 11
+   },
+   "outdoors": {
+    "available": 35,
+    "kept": 35
+   },
+   "shops": {
+    "available": 10,
+    "kept": 10
+   }
+  },
+  "wellKnown": 11,
+  "curated": 20,
+  "prefix": [
+   "Tibu Banús → Tibu",
+   "Funky Buddha → Funky Buddha Beach",
+   "Casanis Bistrot → Casanis Bistrot Marbella"
+  ],
+  "areas": 22,
+  "nightlife": [
+   "Aldea Blanca",
+   "Casco antiguo",
+   "Nagüeles"
+  ],
+  "hours": {
+   "known": 58,
+   "parsed": 50
+  },
+  "disused": 0,
+  "dupes": 9,
+  "kb": 63
+ },
+ "san-sebastian": {
+  "name": "San Sebastián",
+  "places": 914,
+  "counts": {
+   "coffee": {
+    "available": 79,
+    "kept": 79
+   },
+   "food": {
+    "available": 350,
+    "kept": 350
+   },
+   "sweet": {
+    "available": 128,
+    "kept": 80
+   },
+   "bars": {
+    "available": 405,
+    "kept": 280
+   },
+   "clubs": {
+    "available": 9,
+    "kept": 9
+   },
+   "culture": {
+    "available": 21,
+    "kept": 21
+   },
+   "outdoors": {
+    "available": 56,
+    "kept": 56
+   },
+   "shops": {
+    "available": 39,
+    "kept": 39
+   }
+  },
+  "wellKnown": 26,
+  "curated": 31,
+  "prefix": [
+   "Gandarias → Gandarias Jatetxea"
+  ],
+  "areas": 29,
+  "nightlife": [
+   "Parte Zaharra",
+   "Gros",
+   "Egia"
+  ],
+  "hours": {
+   "known": 138,
+   "parsed": 105
+  },
+  "disused": 1,
+  "dupes": 12,
+  "kb": 145
+ },
+ "toledo": {
+  "name": "Toledo",
+  "places": 360,
+  "counts": {
+   "coffee": {
+    "available": 42,
+    "kept": 42
+   },
+   "food": {
+    "available": 141,
+    "kept": 141
+   },
+   "sweet": {
+    "available": 38,
+    "kept": 38
+   },
+   "bars": {
+    "available": 66,
+    "kept": 66
+   },
+   "clubs": {
+    "available": 3,
+    "kept": 3
+   },
+   "culture": {
+    "available": 25,
+    "kept": 25
+   },
+   "outdoors": {
+    "available": 36,
+    "kept": 36
+   },
+   "shops": {
+    "available": 9,
+    "kept": 9
+   }
+  },
+  "wellKnown": 11,
+  "curated": 13,
+  "prefix": [
+   "Círculo de Arte → Círculo de Arte de Toledo",
+   "La Abadía → La Abadía Cervecería Artesana"
+  ],
+  "areas": 3,
+  "nightlife": [
+   "Santa Bárbara",
+   "Casa de Campo"
+  ],
+  "hours": {
+   "known": 39,
+   "parsed": 32
+  },
+  "disused": 0,
+  "dupes": 10,
+  "kb": 57
+ },
+ "ibiza": {
+  "name": "Ibiza",
+  "places": 624,
+  "counts": {
+   "coffee": {
+    "available": 43,
+    "kept": 43
+   },
+   "food": {
+    "available": 329,
+    "kept": 329
+   },
+   "sweet": {
+    "available": 23,
+    "kept": 23
+   },
+   "bars": {
+    "available": 119,
+    "kept": 119
+   },
+   "clubs": {
+    "available": 28,
+    "kept": 28
+   },
+   "culture": {
+    "available": 15,
+    "kept": 15
+   },
+   "outdoors": {
+    "available": 62,
+    "kept": 62
+   },
+   "shops": {
+    "available": 5,
+    "kept": 5
+   }
+  },
+  "wellKnown": 24,
+  "curated": 32,
+  "prefix": [],
+  "areas": 28,
+  "nightlife": [
+   "Sant Antoni de Portmany",
+   "Platja d'en Bossa",
+   "Cala de Bou"
+  ],
+  "hours": {
+   "known": 61,
+   "parsed": 43
+  },
+  "disused": 2,
+  "dupes": 7,
+  "kb": 94
+ },
+ "mallorca": {
+  "name": "Mallorca",
+  "places": 1074,
+  "counts": {
+   "coffee": {
+    "available": 481,
+    "kept": 160
+   },
+   "food": {
+    "available": 752,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 191,
+    "kept": 80
+   },
+   "bars": {
+    "available": 191,
+    "kept": 191
+   },
+   "clubs": {
+    "available": 37,
+    "kept": 37
+   },
+   "culture": {
+    "available": 66,
+    "kept": 66
+   },
+   "outdoors": {
+    "available": 199,
+    "kept": 110
+   },
+   "shops": {
+    "available": 50,
+    "kept": 50
+   }
+  },
+  "wellKnown": 18,
+  "curated": 30,
+  "prefix": [
+   "Nikki Beach Mallorca → Nikki",
+   "Mama Carmen's → Mama Carmen’s - New"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Magaluf",
+   "Santa Catalina",
+   "La Llotja - Born"
+  ],
+  "hours": {
+   "known": 265,
+   "parsed": 232
+  },
+  "disused": 5,
+  "dupes": 16,
+  "kb": 184
+ },
+ "tenerife": {
+  "name": "Tenerife",
+  "places": 1138,
+  "counts": {
+   "coffee": {
+    "available": 271,
+    "kept": 160
+   },
+   "food": {
+    "available": 1012,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 137,
+    "kept": 80
+   },
+   "bars": {
+    "available": 381,
+    "kept": 280
+   },
+   "clubs": {
+    "available": 31,
+    "kept": 31
+   },
+   "culture": {
+    "available": 43,
+    "kept": 43
+   },
+   "outdoors": {
+    "available": 113,
+    "kept": 110
+   },
+   "shops": {
+    "available": 54,
+    "kept": 54
+   }
+  },
+  "wellKnown": 10,
+  "curated": 12,
+  "prefix": [
+   "Tramps → Tramps, The King of Clubs",
+   "Auditorio de Tenerife → Auditorio de Tenerife Adán Martín"
+  ],
+  "areas": 35,
+  "nightlife": [
+   "Playa de las Américas",
+   "La Ranilla",
+   "El Toscal",
+   "Torviscas Bajo",
+   "San Cristóbal de La Laguna"
+  ],
+  "hours": {
+   "known": 412,
+   "parsed": 341
+  },
+  "disused": 3,
+  "dupes": 23,
+  "kb": 215
+ },
+ "costa-brava": {
+  "name": "Costa Brava",
+  "places": 485,
+  "counts": {
+   "coffee": {
+    "available": 45,
+    "kept": 45
+   },
+   "food": {
+    "available": 304,
+    "kept": 220
+   },
+   "sweet": {
+    "available": 24,
+    "kept": 24
+   },
+   "bars": {
+    "available": 87,
+    "kept": 87
+   },
+   "clubs": {
+    "available": 5,
+    "kept": 5
+   },
+   "culture": {
+    "available": 19,
+    "kept": 19
+   },
+   "outdoors": {
+    "available": 115,
+    "kept": 80
+   },
+   "shops": {
+    "available": 5,
+    "kept": 5
+   }
+  },
+  "wellKnown": 6,
+  "curated": 12,
+  "prefix": [
+   "Boia Nit → Boia"
+  ],
+  "areas": 24,
+  "nightlife": [
+   "Tossa de Mar",
+   "Platja d'Aro",
+   "Cadaqués",
+   "Nucli Antic",
+   "Begur"
+  ],
+  "hours": {
+   "known": 60,
+   "parsed": 49
+  },
+  "disused": 1,
+  "dupes": 19,
+  "kb": 77
+ },
+ "bologna": {
+  "name": "Bologna",
+  "places": 1223,
+  "counts": {
+   "coffee": {
+    "available": 273,
+    "kept": 160
+   },
+   "food": {
+    "available": 702,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 150,
+    "kept": 80
+   },
+   "bars": {
+    "available": 290,
+    "kept": 280
+   },
+   "clubs": {
+    "available": 13,
+    "kept": 13
+   },
+   "culture": {
+    "available": 100,
+    "kept": 100
+   },
+   "outdoors": {
+    "available": 141,
+    "kept": 110
+   },
+   "shops": {
+    "available": 113,
+    "kept": 100
+   }
+  },
+  "wellKnown": 32,
+  "curated": 41,
+  "prefix": [
+   "The Celtic Druid → Celtic druid irish pub",
+   "Tamburini → Tamburini \"Velocibò\""
+  ],
+  "areas": 23,
+  "nightlife": [
+   "Irnerio",
+   "Quadrilatero",
+   "Pioggia",
+   "Malpighi",
+   "Manifattura delle Arti"
+  ],
+  "hours": {
+   "known": 462,
+   "parsed": 371
+  },
+  "disused": 5,
+  "dupes": 22,
+  "kb": 238
+ },
+ "venice": {
+  "name": "Venice",
+  "places": 960,
+  "counts": {
+   "coffee": {
+    "available": 136,
+    "kept": 136
+   },
+   "food": {
+    "available": 678,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 121,
+    "kept": 80
+   },
+   "bars": {
+    "available": 172,
+    "kept": 172
+   },
+   "clubs": {
+    "available": 3,
+    "kept": 3
+   },
+   "culture": {
+    "available": 116,
+    "kept": 110
+   },
+   "outdoors": {
+    "available": 24,
+    "kept": 24
+   },
+   "shops": {
+    "available": 55,
+    "kept": 55
+   }
+  },
+  "wellKnown": 30,
+  "curated": 38,
+  "prefix": [
+   "Dal Moro's → Dal Moro's - Fresh Pasta To Go"
+  ],
+  "areas": 11,
+  "nightlife": [
+   "San Marco",
+   "San Polo",
+   "Cannaregio",
+   "Dorsoduro",
+   "Castello"
+  ],
+  "hours": {
+   "known": 388,
+   "parsed": 327
+  },
+  "disused": 3,
+  "dupes": 21,
+  "kb": 188
+ },
+ "verona": {
+  "name": "Verona",
+  "places": 615,
+  "counts": {
+   "coffee": {
+    "available": 144,
+    "kept": 90
+   },
+   "food": {
+    "available": 414,
+    "kept": 220
+   },
+   "sweet": {
+    "available": 133,
+    "kept": 50
+   },
+   "bars": {
+    "available": 113,
+    "kept": 113
+   },
+   "clubs": {
+    "available": 4,
+    "kept": 4
+   },
+   "culture": {
+    "available": 44,
+    "kept": 44
+   },
+   "outdoors": {
+    "available": 36,
+    "kept": 36
+   },
+   "shops": {
+    "available": 58,
+    "kept": 58
+   }
+  },
+  "wellKnown": 17,
+  "curated": 20,
+  "prefix": [],
+  "areas": 13,
+  "nightlife": [
+   "Città antica",
+   "Veronetta",
+   "Cittadella"
+  ],
+  "hours": {
+   "known": 296,
+   "parsed": 253
+  },
+  "disused": 1,
+  "dupes": 8,
+  "kb": 134
+ },
+ "parma": {
+  "name": "Parma",
+  "places": 581,
+  "counts": {
+   "coffee": {
+    "available": 179,
+    "kept": 90
+   },
+   "food": {
+    "available": 246,
+    "kept": 220
+   },
+   "sweet": {
+    "available": 108,
+    "kept": 50
+   },
+   "bars": {
+    "available": 61,
+    "kept": 61
+   },
+   "clubs": {
+    "available": 4,
+    "kept": 4
+   },
+   "culture": {
+    "available": 48,
+    "kept": 48
+   },
+   "outdoors": {
+    "available": 48,
+    "kept": 48
+   },
+   "shops": {
+    "available": 65,
+    "kept": 60
+   }
+  },
+  "wellKnown": 8,
+  "curated": 15,
+  "prefix": [
+   "Antica Cereria → Antica cereria. Osteria con cucina",
+   "Teatro Regio di Parma → Teatro Regio"
+  ],
+  "areas": 9,
+  "nightlife": [
+   "Oltretorrente",
+   "Cittadella",
+   "San Leonardo"
+  ],
+  "hours": {
+   "known": 266,
+   "parsed": 253
+  },
+  "disused": 1,
+  "dupes": 22,
+  "kb": 120
+ },
+ "amalfi": {
+  "name": "Amalfi Coast",
+  "places": 415,
+  "counts": {
+   "coffee": {
+    "available": 41,
+    "kept": 41
+   },
+   "food": {
+    "available": 228,
+    "kept": 220
+   },
+   "sweet": {
+    "available": 28,
+    "kept": 28
+   },
+   "bars": {
+    "available": 62,
+    "kept": 62
+   },
+   "clubs": {
+    "available": 2,
+    "kept": 2
+   },
+   "culture": {
+    "available": 21,
+    "kept": 21
+   },
+   "outdoors": {
+    "available": 38,
+    "kept": 38
+   },
+   "shops": {
+    "available": 3,
+    "kept": 3
+   }
+  },
+  "wellKnown": 14,
+  "curated": 23,
+  "prefix": [
+   "Fuoro 51 → Fuoro",
+   "Chaplin's Pub → Chaplin’s Irish Bar"
+  ],
+  "areas": 22,
+  "nightlife": [
+   "Sorrento",
+   "Marina Piccola",
+   "Positano"
+  ],
+  "hours": {
+   "known": 34,
+   "parsed": 30
+  },
+  "disused": 0,
+  "dupes": 9,
+  "kb": 65
+ },
+ "cinque-terre": {
+  "name": "Cinque Terre",
+  "places": 436,
+  "counts": {
+   "coffee": {
+    "available": 50,
+    "kept": 50
+   },
+   "food": {
+    "available": 261,
+    "kept": 220
+   },
+   "sweet": {
+    "available": 66,
+    "kept": 50
+   },
+   "bars": {
+    "available": 64,
+    "kept": 64
+   },
+   "clubs": {
+    "available": 3,
+    "kept": 3
+   },
+   "culture": {
+    "available": 13,
+    "kept": 13
+   },
+   "outdoors": {
+    "available": 22,
+    "kept": 22
+   },
+   "shops": {
+    "available": 14,
+    "kept": 14
+   }
+  },
+  "wellKnown": 15,
+  "curated": 17,
+  "prefix": [],
+  "areas": 21,
+  "nightlife": [
+   "Riomaggiore",
+   "Monterosso al Mare",
+   "Porta Rocca",
+   "Corniglia",
+   "Vicci"
+  ],
+  "hours": {
+   "known": 93,
+   "parsed": 71
+  },
+  "disused": 2,
+  "dupes": 8,
+  "kb": 75
+ },
+ "dolomites": {
+  "name": "Dolomites",
+  "places": 587,
+  "counts": {
+   "coffee": {
+    "available": 113,
+    "kept": 90
+   },
+   "food": {
+    "available": 279,
+    "kept": 220
+   },
+   "sweet": {
+    "available": 74,
+    "kept": 50
+   },
+   "bars": {
+    "available": 130,
+    "kept": 130
+   },
+   "clubs": {
+    "available": 7,
+    "kept": 7
+   },
+   "culture": {
+    "available": 38,
+    "kept": 38
+   },
+   "outdoors": {
+    "available": 32,
+    "kept": 32
+   },
+   "shops": {
+    "available": 20,
+    "kept": 20
+   }
+  },
+  "wellKnown": 10,
+  "curated": 21,
+  "prefix": [],
+  "areas": 19,
+  "nightlife": [
+   "Centro Storico - Altstadt",
+   "Europa-Novacella - Europa-Neustift",
+   "San Quirino - Quirein"
+  ],
+  "hours": {
+   "known": 183,
+   "parsed": 157
+  },
+  "disused": 1,
+  "dupes": 12,
+  "kb": 109
+ },
+ "tuscany": {
+  "name": "Tuscany",
+  "places": 1086,
+  "counts": {
+   "coffee": {
+    "available": 269,
+    "kept": 160
+   },
+   "food": {
+    "available": 812,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 190,
+    "kept": 80
+   },
+   "bars": {
+    "available": 138,
+    "kept": 138
+   },
+   "clubs": {
+    "available": 8,
+    "kept": 8
+   },
+   "culture": {
+    "available": 152,
+    "kept": 110
+   },
+   "outdoors": {
+    "available": 114,
+    "kept": 110
+   },
+   "shops": {
+    "available": 103,
+    "kept": 100
+   }
+  },
+  "wellKnown": 15,
+  "curated": 19,
+  "prefix": [
+   "Antica Osteria Da Divo → Antica Osteria",
+   "Antica Macelleria Falorni → Trattoria Antica Macelleria"
+  ],
+  "areas": 25,
+  "nightlife": [
+   "San Francesco",
+   "San Concordio",
+   "San Martino"
+  ],
+  "hours": {
+   "known": 440,
+   "parsed": 352
+  },
+  "disused": 11,
+  "dupes": 19,
+  "kb": 218
+ },
+ "sicily": {
+  "name": "Sicily",
+  "places": 1218,
+  "counts": {
+   "coffee": {
+    "available": 595,
+    "kept": 160
+   },
+   "food": {
+    "available": 1374,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 459,
+    "kept": 80
+   },
+   "bars": {
+    "available": 275,
+    "kept": 275
+   },
+   "clubs": {
+    "available": 12,
+    "kept": 12
+   },
+   "culture": {
+    "available": 176,
+    "kept": 110
+   },
+   "outdoors": {
+    "available": 101,
+    "kept": 101
+   },
+   "shops": {
+    "available": 154,
+    "kept": 100
+   }
+  },
+  "wellKnown": 28,
+  "curated": 35,
+  "prefix": [
+   "Champagneria del Massimo → champagneria",
+   "Razmataz → Razmataz l'Altro",
+   "Ke Palle → Ke Palle - Arancine d‘autore",
+   "Scirocco Sicilian Fish Lab → Scirocco",
+   "Ostaria del Duomo → Ostaria"
+  ],
+  "areas": 35,
+  "nightlife": [
+   "Il Capo",
+   "La Loggia",
+   "Kalsa",
+   "San Berillo",
+   "Taormina"
+  ],
+  "hours": {
+   "known": 478,
+   "parsed": 411
+  },
+  "disused": 6,
+  "dupes": 35,
+  "kb": 242
+ },
+ "sardinia": {
+  "name": "Sardinia",
+  "places": 872,
+  "counts": {
+   "coffee": {
+    "available": 246,
+    "kept": 160
+   },
+   "food": {
+    "available": 500,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 107,
+    "kept": 80
+   },
+   "bars": {
+    "available": 35,
+    "kept": 35
+   },
+   "clubs": {
+    "available": 8,
+    "kept": 8
+   },
+   "culture": {
+    "available": 52,
+    "kept": 52
+   },
+   "outdoors": {
+    "available": 128,
+    "kept": 110
+   },
+   "shops": {
+    "available": 47,
+    "kept": 47
+   }
+  },
+  "wellKnown": 9,
+  "curated": 15,
+  "prefix": [],
+  "areas": 33,
+  "nightlife": [
+   "Stampaxi/Stampace",
+   "S'Aliguera/l'Alguer/Alghero",
+   "Mercede",
+   "Biddanoa/Villanova",
+   "Lido San Giovanni"
+  ],
+  "hours": {
+   "known": 186,
+   "parsed": 150
+  },
+  "disused": 1,
+  "dupes": 17,
+  "kb": 152
+ },
+ "munich": {
+  "name": "Munich",
+  "places": 2019,
+  "counts": {
+   "coffee": {
+    "available": 579,
+    "kept": 280
+   },
+   "food": {
+    "available": 2050,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 542,
+    "kept": 120
+   },
+   "bars": {
+    "available": 472,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 51,
+    "kept": 51
+   },
+   "culture": {
+    "available": 303,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 128,
+    "kept": 128
+   },
+   "shops": {
+    "available": 263,
+    "kept": 160
+   }
+  },
+  "wellKnown": 41,
+  "curated": 54,
+  "prefix": [
+   "Vits der Kaffee → Vits"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Alt-Schwabing",
+   "Hackenviertel",
+   "Altstadt",
+   "Werksviertel",
+   "Gärtnerplatz"
+  ],
+  "hours": {
+   "known": 1705,
+   "parsed": 1127
+  },
+  "disused": 18,
+  "dupes": 61,
+  "kb": 479
+ },
+ "brussels": {
+  "name": "Brussels",
+  "places": 1258,
+  "counts": {
+   "coffee": {
+    "available": 464,
+    "kept": 160
+   },
+   "food": {
+    "available": 2064,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 424,
+    "kept": 80
+   },
+   "bars": {
+    "available": 558,
+    "kept": 280
+   },
+   "clubs": {
+    "available": 38,
+    "kept": 38
+   },
+   "culture": {
+    "available": 336,
+    "kept": 110
+   },
+   "outdoors": {
+    "available": 167,
+    "kept": 110
+   },
+   "shops": {
+    "available": 253,
+    "kept": 100
+   }
+  },
+  "wellKnown": 38,
+  "curated": 45,
+  "prefix": [
+   "Mirano → Mirano Brussels",
+   "Mokafé → Mokafé Taverne",
+   "Sounds Jazz Club → Sounds"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Quartier Saint-Jacques - Sint-Jacobswijk",
+   "Dansaert",
+   "Flagey"
+  ],
+  "hours": {
+   "known": 960,
+   "parsed": 735
+  },
+  "disused": 52,
+  "dupes": 42,
+  "kb": 298
+ },
+ "warsaw": {
+  "name": "Warsaw",
+  "places": 1886,
+  "counts": {
+   "coffee": {
+    "available": 503,
+    "kept": 280
+   },
+   "food": {
+    "available": 1720,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 482,
+    "kept": 120
+   },
+   "bars": {
+    "available": 300,
+    "kept": 300
+   },
+   "clubs": {
+    "available": 54,
+    "kept": 54
+   },
+   "culture": {
+    "available": 238,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 142,
+    "kept": 142
+   },
+   "shops": {
+    "available": 294,
+    "kept": 160
+   }
+  },
+  "wellKnown": 31,
+  "curated": 45,
+  "prefix": [
+   "Kraken Rum Bar → Kraken"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Śródmieście",
+   "Centrum",
+   "Śródmieście Południowe"
+  ],
+  "hours": {
+   "known": 1403,
+   "parsed": 1180
+  },
+  "disused": 22,
+  "dupes": 33,
+  "kb": 440
+ },
+ "stockholm": {
+  "name": "Stockholm",
+  "places": 1850,
+  "counts": {
+   "coffee": {
+    "available": 444,
+    "kept": 280
+   },
+   "food": {
+    "available": 1808,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 210,
+    "kept": 120
+   },
+   "bars": {
+    "available": 275,
+    "kept": 275
+   },
+   "clubs": {
+    "available": 30,
+    "kept": 30
+   },
+   "culture": {
+    "available": 175,
+    "kept": 175
+   },
+   "outdoors": {
+    "available": 268,
+    "kept": 160
+   },
+   "shops": {
+    "available": 167,
+    "kept": 160
+   }
+  },
+  "wellKnown": 44,
+  "curated": 56,
+  "prefix": [
+   "Östermalms Saluhall → Östermalms Pizzeria & Café",
+   "Drop Coffee → Drop Coffee Roasters"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Södermalm",
+   "Norrmalm",
+   "Gamla stan",
+   "Zinkensdamm"
+  ],
+  "hours": {
+   "known": 1442,
+   "parsed": 1199
+  },
+  "disused": 1,
+  "dupes": 33,
+  "kb": 452
+ },
+ "tokyo": {
+  "name": "Tokyo",
+  "places": 2081,
+  "counts": {
+   "coffee": {
+    "available": 1334,
+    "kept": 280
+   },
+   "food": {
+    "available": 3310,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 351,
+    "kept": 120
+   },
+   "bars": {
+    "available": 931,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 81,
+    "kept": 81
+   },
+   "culture": {
+    "available": 279,
+    "kept": 180
+   },
+   "outdoors": {
+    "available": 169,
+    "kept": 160
+   },
+   "shops": {
+    "available": 164,
+    "kept": 160
+   }
+  },
+  "wellKnown": 38,
+  "curated": 59,
+  "prefix": [
+   "Two Rooms → Two Rooms Bar & Grill",
+   "Bear Pond Espresso → Bear Pond"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Kabukichō",
+   "Udagawachō",
+   "Dōgenzaka",
+   "Roppongi",
+   "Shibuya"
+  ],
+  "hours": {
+   "known": 1226,
+   "parsed": 992
+  },
+  "disused": 13,
+  "dupes": 116,
+  "kb": 512
+ },
+ "sydney": {
+  "name": "Sydney",
+  "places": 1956,
+  "counts": {
+   "coffee": {
+    "available": 1007,
+    "kept": 280
+   },
+   "food": {
+    "available": 1690,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 256,
+    "kept": 120
+   },
+   "bars": {
+    "available": 486,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 32,
+    "kept": 32
+   },
+   "culture": {
+    "available": 176,
+    "kept": 176
+   },
+   "outdoors": {
+    "available": 618,
+    "kept": 160
+   },
+   "shops": {
+    "available": 88,
+    "kept": 88
+   }
+  },
+  "wellKnown": 44,
+  "curated": 60,
+  "prefix": [
+   "Frankie's Pizza by the Slice → Frankie's",
+   "Manly Wharf Bar → Manly Wharf Hotel",
+   "The Lansdowne → Lansdowne Hotel"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Wynyard",
+   "Koreatown",
+   "Darlinghurst"
+  ],
+  "hours": {
+   "known": 926,
+   "parsed": 796
+  },
+  "disused": 9,
+  "dupes": 53,
+  "kb": 402
  }
 }

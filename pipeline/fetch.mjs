@@ -64,6 +64,9 @@ export function buildQueries(city) {
       `nwr["shop"~"^(books|second_hand|pastry|confectionery|chocolate|bakery|music|antiques|wine)$"]["name"](${b});`,
       `nwr["shop"="clothes"]["second_hand"~"^(yes|only)$"]["name"](${b});`,
       `node["place"~"^(suburb|quarter|neighbourhood|town|village)$"]["name"](${b});`,
+      // some neighbourhoods are mapped only as outlines (Venice's sestieri): take those too, by their centre
+      `way["place"~"^(suburb|quarter|neighbourhood)$"]["name"](${b});`,
+      `relation["place"~"^(suburb|quarter|neighbourhood)$"]["name"](${b});`,
       `nwr["amenity"="marketplace"]["name"](${b});`,
     ].join('\n')));
     for (const t of tiles(c)) {

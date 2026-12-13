@@ -5,8 +5,8 @@
   "bars": ["Plan B", "Warszawa Powiśle", "Cud nad Wisłą", "Woda Ognista", "Kita Koguta", "Kraken Rum Bar", "Kieliszki na Próżnej", "PiwPaw", "Jabeerwocky", "Kufle i Kapsle", "Cuda na Kiju", "Chłodna 25", "Za Szafą"],
   "rooftops": ["Panorama Sky Bar"],
   "beach": [],
-  "food": ["Hala Koszyki", "Elektrownia Powiśle", "Fabryka Norblina", "Hala Gwardii", "Bar Mleczny Prasowy", "Bar Bambino", "U Fukiera", "Stary Dom", "Krowarzywa", "Vegan Ramen Shop", "Rozbrat 20"],
+  "food": ["Hala Koszyki|Koszyki", "Elektrownia Powiśle", "Fabryka Norblina", "Hala Gwardii", "Bar Mleczny Prasowy", "Bar Bambino", "U Fukiera", "Stary Dom", "Krowarzywa", "Vegan Ramen Shop", "Rozbrat 20"],
   "brunch": ["Charlotte", "Państwomiasto"],
   "coffee": ["Ministerstwo Kawy", "Filtry Cafe"],
-  "live": ["Stodoła", "Progresja", "Hydrozagadka", "Pardon, To Tu", "12on14 Jazz Club", "Jazz Club Tygmont"]
+  "live": ["Stodoła", "Progresja", "Hydrozagadka", "Pardon, To Tu", "12on14 Jazz Club", "Jazz Club Tygmont|Tygmont"]
 }

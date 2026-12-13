@@ -29,7 +29,7 @@ export const CITIES = [
   { id: 'malaga', name: 'Málaga', country: 'Spain', region: 'Europe', tz: 'Europe/Madrid', currency: 'EUR', cost: 0.9, size: 'mid', areaLevels: N, circles: [[36.7210, -4.4210, 3600]] },
   { id: 'marbella', name: 'Marbella', country: 'Spain', region: 'Europe', tz: 'Europe/Madrid', currency: 'EUR', cost: 1.3, size: 'small', areaLevels: T, circles: [[36.5100, -4.8850, 4000], [36.4870, -4.9530, 2500]] },
   { id: 'san-sebastian', name: 'San Sebastián', country: 'Spain', region: 'Europe', tz: 'Europe/Madrid', currency: 'EUR', cost: 1.15, size: 'mid', areaLevels: N, circles: [[43.3183, -1.9812, 3000]] },
-  { id: 'toledo', name: 'Toledo', country: 'Spain', region: 'Europe', tz: 'Europe/Madrid', currency: 'EUR', cost: 0.85, size: 'small', areaLevels: N, circles: [[39.8575, -4.0240, 2200]] },
+  { id: 'toledo', name: 'Toledo', country: 'Spain', region: 'Europe', tz: 'Europe/Madrid', currency: 'EUR', cost: 0.85, size: 'small', areaLevels: N, areaReach: 1500, circles: [[39.8575, -4.0240, 2200]] },
   { id: 'ibiza', name: 'Ibiza', country: 'Spain', region: 'Europe', tz: 'Europe/Madrid', currency: 'EUR', cost: 1.6, size: 'mid', areaLevels: T, circles: [[38.9090, 1.4330, 8000], [38.9800, 1.3030, 3000]] },
   { id: 'mallorca', name: 'Mallorca', country: 'Spain', region: 'Europe', tz: 'Europe/Madrid', currency: 'EUR', cost: 1.2, size: 'mid', areaLevels: T, circles: [[39.5700, 2.6500, 5000], [39.5100, 2.5350, 2000], [39.7670, 2.7150, 1500], [39.7480, 2.6490, 1000]] },
   { id: 'tenerife', name: 'Tenerife', country: 'Spain', region: 'Europe', tz: 'Atlantic/Canary', currency: 'EUR', cost: 0.95, size: 'mid', areaLevels: T, circles: [[28.4660, -16.2520, 3000], [28.4880, -16.3150, 2000], [28.0700, -16.7300, 4000], [28.4140, -16.5480, 1800]] },

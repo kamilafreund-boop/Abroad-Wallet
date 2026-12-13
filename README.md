@@ -63,8 +63,9 @@ Amounts are stored in the city's own currency. Changing city to one with a diffe
 converts the budget, spending, jar, event costs and trip fares at the reference rates in
 `PlaceData/index.json` (`fxPerEur`), and Settings says so in a line ("1 EUR ≈ 390 HUF"). If the
 sample semester is still showing, it's laid out again with the new city's places. Price
-levels use the currency's sign where it has a one-character one (€€, £££); otherwise they're
-words: cheap, mid-range, pricey, splurge.
+levels use the currency's sign where it has a one-character one (€€, £££, ¥¥); otherwise they're
+words: cheap, mid-range, pricey, splurge. Amounts in dollars other than US dollars say whose
+("A$37"), so a Sydney price never reads like the "≈ $16" home-currency hint beside it.
 
 ## Code map
 
@@ -137,8 +138,9 @@ node pipeline/build.mjs --partial         # also build cities still downloading,
   `OVERPASS_URL` to use a different Overpass server.
 - **Build** classifies places into the app's categories, removes duplicates and closed
   venues, scores popularity, matches the curated "well known" lists, applies per-category
-  quotas (generous for nightlife; selection is never by distance), derives 20 to 40
-  neighbourhoods, estimates prices with each city's cost multiplier, and parses opening hours.
+  quotas (generous for nightlife; selection is never by distance), derives up to 36
+  neighbourhoods (mapped as points or as outlines, like Venice's sestieri; Tokyo's numbered
+  blocks such as "Shibuya 3" count as one area), estimates prices with each city's cost multiplier, and parses opening hours.
   It writes `PlaceData/<id>.json`, `PlaceData/index.json`, `pipeline/reports/coverage.md`
   and `pipeline/reports/unmatched.json`.
 - **Curated lists** are in `pipeline/curated/<id>.json`: names by group (clubs, bars, rooftops,
@@ -151,47 +153,80 @@ node pipeline/build.mjs --partial         # also build cities still downloading,
   Central") match only when the whole name is unique in the city; otherwise they're skipped
   and listed in the coverage report.
 - **Names in other scripts**: a place whose name isn't in Latin letters is shown by its
-  `name:en` (or a `name:xx-Latn` value), or else romanised (Greek follows ELOT 743). The
-  original goes in the record's `l` field; the place card shows it under the title (what the
-  sign over the door says), search finds either, and Google Maps is searched with it.
+  `name:en` (or a `name:xx-Latn` value), else romanised (Greek follows ELOT 743), else another
+  language's Latin-script name. The original goes in the record's `l` field; the place card
+  shows it under the title (what the sign over the door says), search finds either, and
+  Google Maps is searched with it. A place left with no readable name (in Tokyo, kanji with
+  no romaji mapped) is skipped unless it's on the curated list, where the list's name is used.
+- **Neighbourhood reach**: places are given the nearest neighbourhood within 3.5 km. A city
+  can set a shorter `areaReach` in `pipeline/cities.mjs`; Toledo uses 1.5 km because its old
+  town has no neighbourhood mapped, and no name is better than the suburb across the river.
 - After building, rebuild the app so the new `PlaceData/` is bundled.
 
 ### Current coverage
 
-19 cities are built and can be picked in the app:
+46 cities are built and can be picked in the app:
 
 | City | Places | Bars | Clubs | Neighbourhoods | Well known matched |
 | --- | ---: | ---: | ---: | ---: | --- |
+| London | 2,132 | 450 | 132 | 36 | 53 of 59 |
+| Paris | 2,093 | 450 | 93 | 36 | 53 of 60 |
 | Madrid | 2,143 | 450 | 143 | 36 | 54 of 56 |
 | Barcelona | 2,075 | 450 | 75 | 36 | 50 of 58 |
 | Seville | 1,198 | 280 | 24 | 36 | 34 of 43 |
-| London | 2,132 | 450 | 132 | 36 | 53 of 59 |
-| Dublin | 1,816 | 443 | 26 | 36 | 50 of 54 |
-| Edinburgh | 1,233 | 280 | 28 | 36 | 50 of 55 |
+| Valencia | 1,234 | 280 | 43 | 36 | 29 of 34 |
+| Granada | 1,126 | 280 | 21 | 26 | 25 of 28 |
+| Málaga | 1,026 | 167 | 22 | 36 | 22 of 34 |
+| Marbella | 385 | 45 | 11 | 22 | 11 of 20 |
+| San Sebastián | 914 | 280 | 9 | 29 | 26 of 31 |
+| Toledo | 360 | 66 | 3 | 3 | 11 of 13 |
+| Ibiza | 624 | 119 | 28 | 28 | 24 of 32 |
+| Mallorca | 1,074 | 191 | 37 | 36 | 18 of 30 |
+| Tenerife | 1,138 | 280 | 31 | 35 | 10 of 12 |
+| Costa Brava | 485 | 87 | 5 | 24 | 6 of 12 |
 | Rome | 1,967 | 374 | 43 | 21 | 42 of 58 |
 | Florence | 1,198 | 246 | 15 | 21 | 36 of 49 |
 | Milan | 2,055 | 450 | 55 | 36 | 48 of 56 |
+| Bologna | 1,223 | 280 | 13 | 23 | 32 of 41 |
+| Venice | 960 | 172 | 3 | 11 | 30 of 38 |
+| Verona | 615 | 113 | 4 | 13 | 17 of 20 |
+| Parma | 581 | 61 | 4 | 9 | 8 of 15 |
+| Amalfi Coast | 415 | 62 | 2 | 22 | 14 of 23 |
+| Cinque Terre | 436 | 64 | 3 | 21 | 15 of 17 |
+| Dolomites | 587 | 130 | 7 | 19 | 10 of 21 |
+| Tuscany | 1,086 | 138 | 8 | 25 | 15 of 19 |
+| Sicily | 1,218 | 275 | 12 | 35 | 28 of 35 |
+| Sardinia | 872 | 35 | 8 | 33 | 9 of 15 |
 | Berlin | 2,126 | 450 | 126 | 36 | 53 of 59 |
+| Munich | 2,019 | 450 | 51 | 36 | 41 of 54 |
 | Amsterdam | 2,046 | 450 | 46 | 36 | 45 of 58 |
-| Vienna | 2,069 | 450 | 69 | 36 | 51 of 58 |
-| Prague | 2,069 | 450 | 69 | 25 | 45 of 57 |
-| Budapest | 2,037 | 450 | 37 | 36 | 45 of 55 |
-| Kraków | 1,185 | 237 | 39 | 25 | 34 of 47 |
-| Copenhagen | 2,026 | 450 | 54 | 32 | 51 of 56 |
+| Brussels | 1,258 | 280 | 38 | 36 | 38 of 45 |
+| Dublin | 1,816 | 443 | 26 | 36 | 50 of 54 |
+| Edinburgh | 1,233 | 280 | 28 | 36 | 50 of 55 |
 | Lisbon | 1,959 | 361 | 48 | 36 | 49 of 57 |
 | Porto | 1,195 | 219 | 36 | 36 | 41 of 51 |
+| Prague | 2,069 | 450 | 69 | 25 | 45 of 57 |
+| Vienna | 2,069 | 450 | 69 | 36 | 51 of 58 |
+| Budapest | 2,037 | 450 | 37 | 36 | 45 of 55 |
+| Kraków | 1,185 | 237 | 39 | 25 | 34 of 47 |
+| Warsaw | 1,886 | 300 | 54 | 36 | 31 of 45 |
+| Copenhagen | 2,026 | 450 | 54 | 32 | 51 of 56 |
+| Stockholm | 1,850 | 275 | 30 | 36 | 44 of 56 |
 | Athens | 1,929 | 335 | 72 | 36 | 29 of 49 |
+| Tokyo | 2,081 | 450 | 81 | 36 | 38 of 59 |
+| Sydney | 1,956 | 450 | 32 | 36 | 44 of 60 |
 
 Most of the unmatched names are places that aren't mapped, are mapped without a `name` tag,
-or are outside the city's download area (many of Athens's misses are beach clubs on the
-coast); `pipeline/reports/unmatched.json` lists each one with the closest names found.
+or are outside the city's download area (many of Athens's, Ibiza's and Marbella's misses are
+beach clubs on the coast; the Dolomites' are mountain huts); `pipeline/reports/unmatched.json`
+lists each one with the closest names found. Small places have few clubs (Venice 3, Amalfi 2):
+that's what's there, not a gap.
 
-The other 51 cities (Paris, Valencia, Tokyo, Sydney and the rest) are set up, with areas,
-cost multipliers and curated lists written, but their data isn't fetched yet. The city
-picker shows them under "Coming soon". Paris's first fetch stopped partway and will be
-retried. The public Overpass servers are slow at the moment and often answer with timeouts
-(HTTP 504), so a full fetch takes many hours. Run `node pipeline/fetch.mjs` and leave it
-running; you can stop and restart it at any time, then run `node pipeline/build.mjs` and
+The other 24 (Greek Islands, Mykonos, Dubrovnik, Hvar and the rest) are set up, with areas, cost multipliers and
+curated lists written, but their data isn't fetched yet. The city picker shows them under
+"Coming soon". The public Overpass servers are slow at the moment and often answer with
+timeouts (HTTP 504), so a full fetch takes many hours. Run `node pipeline/fetch.mjs` and leave
+it running; you can stop and restart it at any time, then run `node pipeline/build.mjs` and
 rebuild the app.
 
 ## Checks done
@@ -204,4 +239,7 @@ rebuild the app.
 - Changing city converts money both ways (Madrid → Prague → Athens → Budapest), lays the
   sample semester out again for the new city, and shows forint and koruna price levels as
   words. An Athens place card shows the Greek name under the romanised one.
+- Tokyo: Going out lists Womb, Kamiya Bar and Blue Note Tokyo as Well known, with Kabukichō,
+  Udagawachō and Dōgenzaka as the nightlife areas; the Kamiya Bar card shows 神谷バー under
+  the title and prices in yen ("≈ ¥2,500 a head"). Sydney shows "A$402.12 left this week".
 - The app's own log shows no errors.

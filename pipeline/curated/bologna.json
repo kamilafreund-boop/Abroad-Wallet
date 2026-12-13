@@ -1,7 +1,7 @@
 {
   "city": "bologna",
   "reviewed": "2026-12",
-  "clubs": ["Kindergarten", "Numa Club", "Matis", "Cassero", "TPO", "Sottotetto Sound Club", "Arterìa"],
+  "clubs": ["Kindergarten", "Numa Club", "Matis", "Cassero", "TPO|TPO - Teatro Polivalente Occupato", "Sottotetto Sound Club", "Arterìa"],
   "bars": ["Osteria del Sole", "Le Stanze", "Camera a Sud", "Bar Senza Nome", "Nu Lounge Bar", "Ruggine", "Altotasso", "Marsalino", "Enoteca Storica Faccioli", "The Celtic Druid", "Birreria Popolare", "Le Serre dei Giardini", "Chalet dei Giardini Margherita"],
   "rooftops": [],
   "beach": [],

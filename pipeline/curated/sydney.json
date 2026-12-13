@@ -1,12 +1,12 @@
 {
   "city": "sydney",
   "reviewed": "2026-12",
-  "clubs": ["Ivy", "Club 77", "Burdekin", "Kit & Kaboodle", "Soda Factory", "Stonewall Hotel", "Kings Cross Hotel", "Jacksons on George", "Cargo Bar"],
+  "clubs": ["Ivy", "Club 77", "Burdekin", "Kit & Kaboodle", "Soda Factory", "Stonewall Hotel", "Kings Cross Hotel", "Jacksons on George|Jackson's on George - Public Bar", "Cargo Bar"],
   "bars": ["Maybe Sammy", "The Baxter Inn", "Shady Pines Saloon", "Frankie's Pizza by the Slice", "Earl's Juke Joint", "PS40", "Cantina OK!", "Mjølner", "Since I Left You", "Palmer & Co", "Lobo Plantation", "Uncle Ming's", "Opera Bar", "Young Henrys", "Archie Rose"],
   "rooftops": ["Old Mate's Place", "The Glenmore Hotel", "Henry Deane", "The Rook"],
   "beach": ["Bondi Icebergs Club", "Bucket List", "North Bondi RSL", "Bondi Beach Public Bar", "Coogee Pavilion", "Manly Wharf Bar", "Hotel Steyne"],
   "food": ["Mr Wong", "Totti's", "Chat Thai", "Mamak", "Spice Alley", "Porteño", "Bennelong", "Sydney Fish Market", "Gelato Messina"],
-  "brunch": ["Bills", "Three Blue Ducks", "Speedos Café", "Bread & Circus"],
+  "brunch": ["Bills", "Three Blue Ducks", "Speedos Café|Speedo Cafe", "Bread & Circus"],
   "coffee": ["Single O", "Reuben Hills", "Artificer", "Edition Coffee Roasters", "Sample Coffee"],
   "live": ["Oxford Art Factory", "Enmore Theatre", "Metro Theatre", "The Lansdowne", "Manning Bar", "Venue 505", "Foundry616"]
 }

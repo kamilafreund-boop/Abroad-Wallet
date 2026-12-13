@@ -54,10 +54,9 @@ struct MoneyFormat {
         switch code {
         case "EUR": return Locale(identifier: "en_IE")
         case "GBP": return Locale(identifier: "en_GB")
-        case "USD": return Locale(identifier: "en_US")
-        case "AUD": return Locale(identifier: "en_AU")
-        case "NZD": return Locale(identifier: "en_NZ")
-        case "CAD": return Locale(identifier: "en_CA")
+        // "$" means US dollars: other dollars say whose ("A$24"), so a Sydney price never reads like
+        // the "≈ $16" home-currency hint beside it. Yen is "¥2,600", not "JP¥2,600".
+        case "USD", "JPY": return Locale(identifier: "en_US")
         default: return Locale(identifier: "en_GB")
         }
     }
@@ -78,7 +77,14 @@ struct MoneyFormat {
     }
 
     /// The sign, or the code ("CZK") for currencies without a one-character sign.
-    static func symbol(_ code: String) -> String { sign(code) ?? code }
+    static func symbol(_ code: String) -> String {
+        switch code {
+        case "AUD": return "A$"
+        case "NZD": return "NZ$"
+        case "CAD": return "CA$"
+        default: return sign(code) ?? code
+        }
+    }
 
     static let tierWords = ["cheap", "mid-range", "pricey", "splurge"]
 
