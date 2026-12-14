@@ -11,6 +11,7 @@ struct OnboardingView: View {
     @State private var budget = ""
     @State private var home = Locale.current.currency?.identifier ?? "USD"
     @State private var budgetInHome = true
+    @State private var showRestore = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -43,6 +44,9 @@ struct OnboardingView: View {
         .onAppear {
             if !FX.homeCurrencies.contains(home) { home = "USD" }
         }
+        .sheet(isPresented: $showRestore) {
+            RestoreSheet().presentationDetents([.height(400), .large]).paperBackground()
+        }
     }
 
     // MARK: Welcome
@@ -65,11 +69,16 @@ struct OnboardingView: View {
                 point("tab-plan", "A plan for today, a slow day when you need one, and what's worth going to tonight.")
                 point("tab-discover", "The places that make a city worth living in, including the ones everyone talks about.")
                 point("tab-money", "A weekly figure that's honest, and a treat jar for what you don't spend.")
-                point("lock", "Everything stays on this phone. No account, no sign-up, no tracking.")
+                point("lock", "Everything stays on this phone, or in your own iCloud if you sign in. No tracking.")
             }
             Spacer()
             Button { step = 1 } label: { Text("Begin").frame(maxWidth: .infinity) }
                 .buttonStyle(InkButtonStyle())
+            Button { showRestore = true } label: {
+                Text("Used it on another phone? Bring your semester back").font(.footnote).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(QuietButtonStyle())
+            .padding(.top, 10)
             Text("Places © OpenStreetMap contributors")
                 .font(.caption2).foregroundStyle(Theme.inkFaint).frame(maxWidth: .infinity).padding(.top, 12)
         }
@@ -477,5 +486,46 @@ struct RequestCitySheet: View {
         .paperBackground()
         .presentationDetents([.medium])
         .onAppear { name = initial }
+    }
+}
+
+/// A new phone: bring the semester back from iCloud instead of setting it up again. Once it arrives the
+/// semester is onboarded, so the app opens on it and this sheet goes with the onboarding.
+private struct RestoreSheet: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        let sync = Sync.shared
+        VStack(alignment: .leading, spacing: 0) {
+            SheetHeader(kicker: "Welcome back", title: "Bring your semester back") { dismiss() }
+            VStack(alignment: .leading, spacing: 16) {
+                Text(GoogleAuth.isConfigured
+                     ? "Sign in the same way you did on your other phone, with Apple or Google, on a phone signed in to the same iCloud. Your semester comes back, photos included."
+                     : "Sign in with the Apple Account you used on your other phone. Your semester comes back from your own iCloud, photos included.")
+                    .font(.subheadline).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
+                if !sync.isSignedIn {
+                    if let notice = sync.notice {
+                        Text(notice).font(.caption).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+                    }
+                    SignInButtons()
+                } else if sync.status == .syncing {
+                    HStack(spacing: 8) {
+                        ProgressView()
+                        Text("Looking for your semester in iCloud…")
+                    }
+                    .font(.subheadline).foregroundStyle(Theme.inkSoft)
+                } else if sync.nothingToRestore {
+                    Text("Signed in, but there's no semester for this account in iCloud yet. Set one up and it'll sync from here.")
+                        .font(.subheadline).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+                    Button("Set up a semester") { dismiss() }.buttonStyle(InkButtonStyle())
+                } else if case .problem(let message) = sync.status {
+                    Text(message).font(.subheadline).foregroundStyle(Theme.oxblood).fixedSize(horizontal: false, vertical: true)
+                    Button("Try again") { Task { await sync.sync() } }.buttonStyle(QuietButtonStyle())
+                }
+                Spacer()
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+        }
     }
 }

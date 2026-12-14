@@ -31,6 +31,8 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>GoogleClientID</key>
+	<string>$(GOOGLE_CLIENT_ID)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSApplicationQueriesSchemes</key>
@@ -38,7 +40,7 @@
 		<string>comgooglemaps</string>
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Semester Wallet uses your location to notice the places you spend time at, so its suggestions learn what you like. It stays on this phone.</string>
+	<string>Semester Wallet uses your location to show which neighbourhood you're in on the map and, if you turn on Learn from where I go, to notice the places you spend time at. It stays on this phone.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Allow "Always" so Semester Wallet can notice the cafés, restaurants and bars you spend time at, even when the app is closed, and learn from them. Nothing leaves this phone.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>

@@ -38,7 +38,7 @@ Built 2026-12-14. Data © OpenStreetMap contributors (ODbL).
 | Brussels | 1258 | 280 | 38 | 38/45 | 36 | Quartier Saint-Jacques - Sint-Jacobswijk, Dansaert, Flagey | 77% |
 | Dublin | 1817 | 443 | 26 | 50/54 | 36 | Temple Bar, Portobello, The Liberties | 81% |
 | Edinburgh | 1236 | 280 | 28 | 50/55 | 36 | Old Town, New Town, Greenside | 81% |
-| Lisbon | 1960 | 361 | 48 | 49/57 | 36 | Encarnação, Cais do Sodré, São Paulo, Santos-o-Velho, Mercês | 85% |
+| Lisbon | 1960 | 361 | 48 | 49/57 | 36 | Cais do Sodré, Bairro Alto, Santos, Príncipe Real, Bica | 85% |
 | Porto | 1195 | 219 | 36 | 41/51 | 36 | Oliveiras, Cordoaria, Reboleira, Lada, Aliados | 83% |
 | Prague | 2071 | 450 | 69 | 45/57 | 25 | Staré Město, Nové Město, Vinohrady, Josefov, Florenc | 84% |
 | Vienna | 2073 | 450 | 69 | 51/58 | 36 | Stubenviertel, Kärntner Viertel, Breitenfeld, Freihausviertel, Thurygrund II | 66% |

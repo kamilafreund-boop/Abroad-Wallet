@@ -1,11 +1,12 @@
 import SwiftUI
 
 enum DiscoverSegment: String, CaseIterable, Identifiable {
-    case forYou, loved, deals, goingOut, mine, browse, scene, events
+    case forYou, map, loved, deals, goingOut, mine, browse, scene, events
     var id: String { rawValue }
     var title: String {
         switch self {
         case .forYou: return "For you"
+        case .map: return "Map"
         case .mine: return "My places"
         case .loved: return "Favourites"
         case .browse: return "Browse"
@@ -19,7 +20,7 @@ enum DiscoverSegment: String, CaseIterable, Identifiable {
 
 extension DiscoverSegment {
     /// The tabs always on show; the rest sit under "More".
-    static let main: [DiscoverSegment] = [.forYou, .loved, .deals, .goingOut, .mine]
+    static let main: [DiscoverSegment] = [.forYou, .map, .loved, .deals, .goingOut, .mine]
     static let more: [DiscoverSegment] = [.browse, .scene, .events]
 }
 
@@ -101,6 +102,20 @@ struct DiscoverView: View {
             }
             if segment == .mine && query.trimmingCharacters(in: .whitespaces).count < 2 {
                 ListsView()
+            } else if segment == .map && query.trimmingCharacters(in: .whitespaces).count < 2 {
+                if let city = cities.city {
+                    NeighbourhoodMapView(city: city, home: ctx.home, explored: store.exploredAreas(cityId: city.id)) { i in
+                        // its places, in Browse
+                        filter = .all
+                        price = nil
+                        showMap = false
+                        area = i
+                        limit = 60
+                        segmentRaw = DiscoverSegment.browse.rawValue
+                    }
+                } else {
+                    ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             } else {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
@@ -117,7 +132,7 @@ struct DiscoverView: View {
                         case .scene: scene(ctx)
                         case .goingOut: goingOutView(ctx)
                         case .events: events(ctx)
-                        case .mine: EmptyView()
+                        case .mine, .map: EmptyView()
                         }
                     }
                     OSMCredit().padding(.horizontal, 20).padding(.vertical, 16)
@@ -224,7 +239,7 @@ struct DiscoverView: View {
                     Spacer()
                     Button("Switch") {
                         store.data.settings.cityId = other.id
-                        store.data.settings.homeArea = nil
+                        store.setHome(nil, in: nil)
                         query = ""
                     }
                     .buttonStyle(InkButtonStyle())

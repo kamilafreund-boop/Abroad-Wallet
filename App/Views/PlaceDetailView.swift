@@ -398,7 +398,7 @@ struct ReportSheet: View {
                 .pickerStyle(.segmented)
                 TextField("What did you notice? (optional)", text: $note, axis: .vertical)
                     .lineLimit(3...6).padding(.vertical, 8).overlay(alignment: .bottom) { Hairline() }
-                Text("Your note stays on this phone. From Settings › Data you can export all your notes as a list of fixes to make on OpenStreetMap.")
+                Text("Your note is just for you until you export it: from Settings › Data you can export all your notes as a list of fixes to make on OpenStreetMap.")
                     .font(.caption).foregroundStyle(Theme.inkSoft)
                 Button {
                     store.data.fixes.append(FixNote(placeId: place.id, osmPath: place.osmPath, placeName: place.name, cityId: store.cityId, kind: kind, note: note, date: Date()))

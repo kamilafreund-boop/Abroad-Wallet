@@ -23,14 +23,17 @@ struct SemesterWalletApp: App {
                 }
                 .task { Signals.shared.connect(store: store) }
                 .task { await Deals.refreshIfNeeded() }
+                .task { await Sync.shared.connect(store: store) }
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .background, .inactive:
                 store.flush()
                 WidgetBridge.refresh(store: store, cities: cities)
+                if phase == .background { Sync.shared.syncBeforeSuspend() }
             case .active:
                 Task { await Reminders.refresh(store: store, ctx: Ctx(store, cities)) }
+                Task { await Sync.shared.sync() }
                 if let city = cities.city { Signals.shared.resolve(city: city) }
             @unknown default: break
             }
@@ -169,6 +172,7 @@ struct RootView: View {
         var byName: [String: Int] = [:]
         for (i, a) in city.areas.enumerated() { byName[a.n] = i }
         store.areaIndexByName = byName
+        store.matchAreas(to: city)
         Signals.shared.resolve(city: city)
         if store.loadSampleWhenReady {
             store.loadSampleWhenReady = false

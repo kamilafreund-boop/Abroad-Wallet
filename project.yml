@@ -29,6 +29,9 @@ targets:
       path: App/SemesterWallet.entitlements
       properties:
         com.apple.security.application-groups: [group.app.semesterwallet]
+        com.apple.developer.applesignin: [Default]
+        com.apple.developer.icloud-container-identifiers: [iCloud.app.semesterwallet]
+        com.apple.developer.icloud-services: [CloudKit]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.semesterwallet.ios
@@ -41,9 +44,12 @@ targets:
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         GENERATE_INFOPLIST_FILE: YES
         ENABLE_PREVIEWS: YES
+        # an OAuth client ID for iOS from Google Cloud (see README › Accounts and sync); empty hides Google sign-in
+        GOOGLE_CLIENT_ID: "17435217537-8urit8nhp2etmq9rqrko5k576ns77khm.apps.googleusercontent.com"
     info:
       path: App/Info.plist
       properties:
+        GoogleClientID: $(GOOGLE_CLIENT_ID)
         CFBundleDisplayName: Semester Wallet
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "1"
@@ -55,7 +61,7 @@ targets:
           - CFBundleURLName: app.semesterwallet.share
             CFBundleURLSchemes: [semesterwallet]
         LSApplicationQueriesSchemes: [comgooglemaps]
-        NSLocationWhenInUseUsageDescription: Semester Wallet uses your location to notice the places you spend time at, so its suggestions learn what you like. It stays on this phone.
+        NSLocationWhenInUseUsageDescription: Semester Wallet uses your location to show which neighbourhood you're in on the map and, if you turn on Learn from where I go, to notice the places you spend time at. It stays on this phone.
         NSLocationAlwaysAndWhenInUseUsageDescription: Allow "Always" so Semester Wallet can notice the cafés, restaurants and bars you spend time at, even when the app is closed, and learn from them. Nothing leaves this phone.
         NSCalendarsFullAccessUsageDescription: Semester Wallet reads your calendar so Plan my day can work around your classes and plans. Events are never stored or sent anywhere.
   SemesterWalletWidgets:

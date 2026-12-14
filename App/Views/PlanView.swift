@@ -669,7 +669,7 @@ struct PlanView: View {
                 Button("Not now") { store.data.dismissed["checkin-\(today)"] = Date() }
                     .buttonStyle(QuietButtonStyle(tint: Theme.inkSoft))
             }
-            Text("A line you write here goes into your journal. It never leaves this phone.")
+            Text("A line you write here goes into your journal. Only you can see it.")
                 .font(.caption).foregroundStyle(Theme.inkSoft)
         }
     }

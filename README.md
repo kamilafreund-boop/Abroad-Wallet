@@ -46,15 +46,55 @@ pick a home base in the part you're living in.
 
 ### Privacy
 
-- No accounts, analytics, tracking or network calls. Place data is bundled with the app, so
-  it works offline.
+- No analytics or tracking, and no account unless you sign in. Apart from signing in, iCloud
+  sync, a once-a-day download of `PlaceData/deals.json` from this repo (a plain request that
+  sends nothing about the person) and the street map under Explore › Map (Apple Maps, for the
+  area on screen) the app makes no network calls. Place data is bundled with the app, so the
+  rest works offline.
+- Location is asked for only when someone taps "Show where I am" on the map or turns on
+  "Learn from where I go", and it stays on the phone.
 - Your data is one JSON file in the app's Application Support folder (`semester.json`). You
   can export it as a backup and restore it from Settings.
-- Sharing a day's plan, a place or your Want list sends readable text plus a
-  `semesterwallet://share?d=…` link that carries the data itself (base64url-encoded JSON), so
-  no server is involved. The semester recap shares as an image.
-- Links out (Google Maps, OpenStreetMap) open only when you tap them. Reminders are local
-  notifications and are off until you turn them on.
+
+### Accounts and sync
+
+An account is Sign in with Apple or Sign in with Google (Settings › Account, or "Used it on
+another phone?" on the welcome screen). There's no server: signed in either way, the semester
+and the journal photos sync through the person's own private iCloud database, in CloudKit
+encrypted fields, so only their own devices can read them and nothing reaches the developer.
+Because the data lives in iCloud, a Google account's semester shows up on phones signed in to
+the same iCloud.
+
+- Each account has its own zone in the container `iCloud.app.semesterwallet` (`ICloudStore.swift`):
+  `Semester` for an Apple account, `Semester-google-<id>` for a Google one. A zone holds one
+  `Semester` record (compressed JSON) and a `Photo` record per journal photo.
+- Google sign-in (`GoogleAuth.swift`) is OAuth with PKCE in the system's web sign-in sheet, with
+  no Google SDK. It asks only for `openid profile`, keeps the account's ID and first name, and
+  drops the tokens.
+- Two phones that changed things apart are merged item by item (`JSONMerge.swift`) against
+  the version both last saw, so neither loses anything. An edit beats a delete, and when both
+  changed the same field the more recent phone wins.
+- What a phone learned from location (`detectedVisits`) and the switches that ask iOS for a
+  permission (Learn from where I go, calendar, reminders) stay on that phone.
+- Sign out keeps everything on the phone and in iCloud. Delete account removes the account's
+  zone. Erase everything does both when signed in.
+
+**Setting up Google sign-in.** Google sign-in only appears when the build has a client ID (build
+setting `GOOGLE_CLIENT_ID`, read from Info.plist as `GoogleClientID`). To get one, in Google
+Cloud Console:
+
+1. Create a project. Under Google Auth Platform, fill in Branding (app name, support email) and
+   set Audience to External. The app only uses the basic `openid` and `profile` scopes.
+2. Under Clients, create an OAuth client of type **iOS** with the app's bundle ID, and copy
+   its client ID (`….apps.googleusercontent.com`). An iOS client ID isn't a secret.
+3. Publish the app (Audience › Publish app). While it's in Testing, only listed test users can
+   sign in.
+
+Then set `GOOGLE_CLIENT_ID` in `project.yml` and the project, or pass it to `xcodebuild`.
+
+Before a TestFlight or App Store build, also deploy the CloudKit schema to production in
+CloudKit Console (debug builds use the development environment), and enable iCloud and Sign
+in with Apple for the App ID.
 
 ### Budget method
 
@@ -80,6 +120,11 @@ App/
   SemesterWalletApp.swift   entry point, tab shell, URL handling
   Models.swift              places, expenses, plans, journal, store shape
   Stores.swift              persistence, place-data loading, backup/restore, CSV
+  Sync.swift                accounts, the sync engine, sign-in buttons, Settings › Account
+  ICloudStore.swift         a signed-in semester in the person's iCloud (CloudKit)
+  GoogleAuth.swift          Sign in with Google (OAuth + PKCE, no SDK)
+  JSONMerge.swift           three-way merge of two phones' semesters
+  Neighbourhoods.swift      neighbourhood shapes and vibes, worked out on the phone
   Budget.swift              weeks, pace, rollover, treat jar
   Recommender.swift         scoring, time-of-day fit, "Because…" reasons
   Taste.swift               quiz answers → profile and weights
@@ -90,6 +135,7 @@ App/
   Share.swift               share links, reminders
   Theme.swift               colours, type, hairlines (light and dark)
   Views/                    one file per tab, plus place card, quiz, onboarding, settings, maps
+                            (NeighbourhoodMapView.swift is Explore › Map)
   Assets.xcassets/Art       pen-and-ink drawings (city covers, welcome, empty journal)
   Assets.xcassets/TabIcons  the four tab icons (vector SVG)
 PlaceData/                  bundled city JSON (built by the pipeline below)
@@ -173,15 +219,27 @@ node pipeline/build.mjs --partial         # also build cities still downloading,
   shows it under the title (what the sign over the door says), search finds either, and
   Google Maps is searched with it. A place left with no readable name (in Tokyo, kanji with
   no romaji mapped) is skipped unless it's on the curated list, where the list's name is used.
-- **Neighbourhoods**: places are given the nearest neighbourhood within 3.5 km. A city can
+- **Neighbourhoods**: places are given the nearest neighbourhood within 3.5 km. On the phone,
+  Explore › Map shades each one by its vibe (`App/Neighbourhoods.swift`): its shape is the part
+  of the city nearer its centre than any other's, cut to a circle around its places, and its
+  vibe is the kind of place that stands out there against the whole city (well-known places
+  and student favourites count extra; the city's nightlife areas lean towards Nightlife). A
+  neighbourhood with under six places is "Quiet & local"; a busy one where nothing stands out
+  is "A bit of everything". A city can
   tune this in `pipeline/cities.mjs`:
   - `areaReach`, a shorter reach. Toledo uses 1.5 km because its old town has no neighbourhood
     mapped, and no name is better than the suburb across the river.
   - `areaPoints`, its own named points, where the mapped neighbourhoods are street blocks or
     missing: Kyoto (2,300 blocks such as "Nijuikkencho", so Gion, Pontochō, Kawaramachi and
     others instead), Chiang Mai (one mapped community, so Old City, Nimman and Night Bazaar),
-    Bangkok's Khao San, Thonglor and Ari, and Perth CBD. Each point was checked against the
-    places mapped around it.
+    Bangkok's Khao San, Thonglor and Ari, Perth CBD, and Lisbon, whose mapped neighbourhoods
+    are mostly the parishes abolished in 2012 (Encarnação, Mártires, Socorro), so Bairro Alto,
+    Chiado, Baixa, Príncipe Real, Intendente, Arroios, Alcântara and Belém instead. Each point
+    was checked against the places mapped around it.
+  - `areaRename`, a mapped name visitors don't use (Lisbon's Santa Justa is Rossio, Santos-o-Velho
+    is Santos), or null to drop one that another name already covers.
+  - The app keeps a visit's neighbourhood by its place and the home base by where it is, so a
+    rebuild that renames or renumbers a city's neighbourhoods doesn't move them.
   - `areaNamesEn`, English names where visitors use them: Malta's Sliema and Saint Julian's,
     not Tas-Sliema and San Ġiljan.
   - `areaRename`, for single names: Patong, not Pa Tong; Valletta for its districts; Vieil

@@ -3,7 +3,8 @@ import SwiftUI
 import UIKit
 import Observation
 
-// MARK: - App data store: everything the user does lives here, on the device only.
+// MARK: - App data store: everything the user does lives here, on the device (and in their own iCloud if they
+// sign in: see Sync).
 
 struct Moment: Identifiable, Equatable {
     let id = UUID()
@@ -15,8 +16,13 @@ struct Moment: Identifiable, Equatable {
 @Observable
 final class AppStore {
     var data: AppData {
-        didSet { scheduleSave() }
+        didSet {
+            scheduleSave()
+            onChange?()
+        }
     }
+    /// Told about every change, so a signed-in phone can sync it.
+    @ObservationIgnored var onChange: (() -> Void)?
     var moment: Moment?
     var pendingShare: SharePayload?
     /// Set when onboarding finishes; the sample semester is laid out once the city's data has loaded.
@@ -131,6 +137,59 @@ final class AppStore {
     func isYourSpot(_ placeId: String) -> Bool { goodVisits(placeId) >= 3 }
     func isSaved(_ placeId: String) -> Bool { data.saved.contains { $0.placeId == placeId } }
     func lastRating(_ placeId: String) -> Rating? { visits(for: placeId).max { $0.date < $1.date }?.rating }
+
+    /// Sets the home base to one of the city's neighbourhoods, or the centre for nil, and remembers where it is.
+    func setHome(_ index: Int?, in city: CityData?) {
+        var s = data.settings
+        s.homeArea = index
+        if let index, let city, city.areas.indices.contains(index) {
+            s.homeAt = [city.areas[index].y, city.areas[index].x]
+        } else {
+            s.homeAt = nil
+        }
+        data.settings = s
+    }
+
+    /// Visits, plan feedback, noticed stops and the home base keep a neighbourhood by its number in the city's
+    /// data, and an update can rename or renumber them (Lisbon's were). When the city loads each is matched
+    /// again: a visit by its place, the home base by where it is. Saves only if something moved.
+    func matchAreas(to city: CityData) {
+        var areaOf: [String: Int] = [:]
+        for p in city.places { areaOf[p.id] = p.area }
+        var d = data
+        var changed = false
+        for i in d.visits.indices where d.visits[i].cityId == city.id {
+            if let a = areaOf[d.visits[i].placeId], a != d.visits[i].area { d.visits[i].area = a; changed = true }
+        }
+        if var list = d.planFeedback {
+            for i in list.indices where list[i].cityId == city.id {
+                if let a = areaOf[list[i].placeId], a != list[i].area { list[i].area = a; changed = true }
+            }
+            d.planFeedback = list
+        }
+        if var list = d.detectedVisits {
+            for i in list.indices where list[i].cityId == city.id {
+                if let pid = list[i].placeId, let a = areaOf[pid], a != list[i].area { list[i].area = a; changed = true }
+            }
+            d.detectedVisits = list
+        }
+        if d.settings.cityId == city.id, let h = d.settings.homeArea {
+            if let at = d.settings.homeAt, at.count == 2 {
+                let nearest = city.areas.indices.min {
+                    Geo.metres(at[0], at[1], city.areas[$0].y, city.areas[$0].x) < Geo.metres(at[0], at[1], city.areas[$1].y, city.areas[$1].x)
+                }
+                if nearest != h { d.settings.homeArea = nearest; changed = true }
+            } else if city.areas.indices.contains(h) {
+                // saved before the app remembered where: from now on it does
+                d.settings.homeAt = [city.areas[h].y, city.areas[h].x]
+                changed = true
+            } else {
+                d.settings.homeArea = nil
+                changed = true
+            }
+        }
+        if changed { data = d }
+    }
 
     func exploredAreas(cityId: String) -> Set<Int> {
         var s = Set(data.visits.filter { $0.cityId == cityId && $0.area >= 0 }.map(\.area))
@@ -499,6 +558,7 @@ extension AppStore {
         var d = data
         d.settings.cityId = id
         d.settings.homeArea = nil
+        d.settings.homeAt = nil
         var note: String?
         if let o = old?.currency, let n = new?.currency, o != n, let po = perEur[o], let pn = perEur[n], po > 0, pn > 0 {
             let k = pn / po // new units per old unit

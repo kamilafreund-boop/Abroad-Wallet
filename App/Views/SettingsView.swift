@@ -27,9 +27,9 @@ struct SettingsView: View {
                         Hairline()
                         if let city = ctx.city {
                             Menu {
-                                Button("City centre") { store.data.settings.homeArea = nil }
+                                Button("City centre") { store.setHome(nil, in: city) }
                                 ForEach(city.areas.indices.sorted { city.areas[$0].n < city.areas[$1].n }, id: \.self) { i in
-                                    Button(city.areas[i].n) { store.data.settings.homeArea = i }
+                                    Button(city.areas[i].n) { store.setHome(i, in: city) }
                                 }
                             } label: {
                                 HStack {
@@ -113,9 +113,12 @@ struct SettingsView: View {
                                 .padding(.bottom, 8)
                         }
                     }
+                    group("Account") { AccountRows() }
                     group("Data") { DataExportRows() }
                     group("Privacy") {
-                        Text("Everything you enter lives only on this phone: no account, no analytics, no tracking. Location and calendar are off unless you turn them on above, and what they show stays on this phone too. The app makes no network requests; every city's place data ships inside it, so it works offline. Links out, such as Google Maps, open only when you tap them.")
+                        Text(GoogleAuth.isConfigured
+                             ? "Everything you enter lives on this phone: no analytics, no tracking, and no account unless you sign in. Signed in with Apple or Google, your semester also syncs through your own iCloud, encrypted on the phone so only your devices can read it. Google only learns that you signed in, and nothing comes to us. Location is used only when you tap Show where I am on Explore's map or turn on Learn from where I go, and calendar only if you turn it on; what they show stays on this phone, even when you sync. Apart from signing in, iCloud sync, a once-a-day check for the newest student deals and the street map on Explore's Map, which Apple Maps draws for the area on screen, the app makes no network requests; every city's place data ships inside it, so the rest works offline. Links out, such as Google Maps, open only when you tap them."
+                             : "Everything you enter lives on this phone: no analytics, no tracking, and no account unless you sign in. Signed in, your semester also syncs through your own iCloud, encrypted on the phone so only your devices can read it; nothing comes to us. Location is used only when you tap Show where I am on Explore's map or turn on Learn from where I go, and calendar only if you turn it on; what they show stays on this phone, even when you sync. Apart from iCloud sync, a once-a-day check for the newest student deals and the street map on Explore's Map, which Apple Maps draws for the area on screen, the app makes no network requests; every city's place data ships inside it, so the rest works offline. Links out, such as Google Maps, open only when you tap them.")
                             .font(.footnote).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
                             .padding(.vertical, 8)
                     }
@@ -207,7 +210,9 @@ struct DataExportRows: View {
             }
             Hairline()
             button("Erase everything", icon: "trash", tint: Theme.oxblood) { confirmErase = true }
-            Text("A backup includes your journal photos, so a lost phone doesn't mean a lost semester. Keep it somewhere safe; it's the only copy outside this phone.")
+            Text(Sync.shared.isSignedIn
+                 ? "A backup includes your journal photos. iCloud keeps a copy too while you're signed in."
+                 : "A backup includes your journal photos, so a lost phone doesn't mean a lost semester. Keep it somewhere safe; unless you sign in to sync, it's the only copy outside this phone.")
                 .font(.caption).foregroundStyle(Theme.inkSoft).padding(.vertical, 8)
             if let error { Text(error).font(.caption).foregroundStyle(Theme.oxblood) }
         }
@@ -226,13 +231,27 @@ struct DataExportRows: View {
                 }
                 confirmRestore = nil
             }
-        } message: { Text("Your current data will be replaced by the backup.") }
+        } message: { Text(Sync.shared.isSignedIn ? "Your current data here and in iCloud will be replaced by the backup." : "Your current data will be replaced by the backup.") }
         .confirmationDialog("Clear the sample semester?", isPresented: $confirmClear, titleVisibility: .visible) {
             Button("Start with my own") { store.clearSamples() }
         } message: { Text("Removes the sample places, memories, spending and jar deposits. Your settings and quiz stay.") }
-        .confirmationDialog("Erase everything on this phone?", isPresented: $confirmErase, titleVisibility: .visible) {
-            Button("Erase everything", role: .destructive) { store.eraseEverything() }
-        } message: { Text("This deletes your budget, expenses, lists, journal and photos. It can't be undone unless you have a backup.") }
+        .confirmationDialog(Sync.shared.isSignedIn ? "Erase everything on this phone and in iCloud?" : "Erase everything on this phone?", isPresented: $confirmErase, titleVisibility: .visible) {
+            Button("Erase everything", role: .destructive) {
+                if Sync.shared.isSignedIn {
+                    // the iCloud copy goes first, so a phone that's offline doesn't erase only half
+                    Task {
+                        if await Sync.shared.deleteAccount() { store.eraseEverything() }
+                        else { error = "Couldn't reach iCloud, so nothing was erased. Try again when you're online." }
+                    }
+                } else {
+                    store.eraseEverything()
+                }
+            }
+        } message: {
+            Text(Sync.shared.isSignedIn
+                 ? "This deletes your budget, expenses, lists, journal and photos here and in iCloud, and signs you out. It can't be undone unless you have a backup."
+                 : "This deletes your budget, expenses, lists, journal and photos. It can't be undone unless you have a backup.")
+        }
     }
 
     private func share(name: String, data: Data) {

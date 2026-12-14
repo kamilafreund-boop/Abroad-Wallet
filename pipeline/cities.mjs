@@ -53,7 +53,20 @@ export const CITIES = [
   { id: 'brussels', name: 'Brussels', country: 'Belgium', region: 'Europe', tz: 'Europe/Brussels', currency: 'EUR', cost: 1.15, size: 'mid', areaLevels: N, circles: [[50.8460, 4.3520, 3500]] },
   { id: 'dublin', name: 'Dublin', country: 'Ireland', region: 'Europe', tz: 'Europe/Dublin', currency: 'EUR', cost: 1.35, size: 'big', areaLevels: N, circles: [[53.3450, -6.2650, 3800]] },
   { id: 'edinburgh', name: 'Edinburgh', country: 'United Kingdom', region: 'Europe', tz: 'Europe/London', currency: 'GBP', cost: 1.25, size: 'mid', areaLevels: N, circles: [[55.9520, -3.1900, 3200]] },
-  { id: 'lisbon', name: 'Lisbon', country: 'Portugal', region: 'Europe', tz: 'Europe/Lisbon', currency: 'EUR', cost: 0.9, size: 'big', areaLevels: N, circles: [[38.7130, -9.1400, 4000], [38.6970, -9.2060, 1500]] },
+  { id: 'lisbon', name: 'Lisbon', country: 'Portugal', region: 'Europe', tz: 'Europe/Lisbon', currency: 'EUR', cost: 0.9, size: 'big', areaLevels: N,
+    // its mapped neighbourhoods are mostly the parishes abolished in 2012 (Encarnação, Mártires, Socorro), which
+    // crowd out the names students use; those are named here, from OSM's own nodes where they're well placed
+    areaPoints: [['Bairro Alto', 38.7138, -9.1448], ['Chiado', 38.7106, -9.1412], ['Baixa', 38.7100, -9.1372], ['Príncipe Real', 38.7167, -9.1486], ['Intendente', 38.7213, -9.1360], ['Arroios', 38.73223, -9.13655], ['Alcântara', 38.70388, -9.18239], ['Belém', 38.69777, -9.20943]],
+    areaRename: {
+      'Santa Justa': 'Rossio', 'Santa Catarina': 'Bica', 'Santos-o-Velho': 'Santos', 'Santo Condestável': 'Campo de Ourique', 'São José': 'Avenida da Liberdade',
+      'Coração de Jesus': 'Marquês de Pombal', 'São Sebastião da Pedreira': 'Avenidas Novas', 'São Vicente de Fora': 'São Vicente', 'São João': 'Penha de França', 'Almada Velha': 'Almada', 'Bairro dos Alfinetes': 'Marvila',
+      // covered by the names above, or too small to be a neighbourhood (Lisbon's Castelo also shares its name with one in Almada)
+      'Encarnação': null, 'Mártires': null, 'Sacramento': null, Chiado: null, 'Santa Maria Maior': null, 'São Nicolau': null, 'Socorro': null, 'São Cristóvão e São Lourenço': null,
+      Castelo: null, Santiago: null, 'São Miguel': null, 'Mercês': null, 'São Mamede': null, 'Santo António': null, 'São Paulo': null, Restelo: null, 'Santo Amaro': null,
+      'Santa Isabel': null, Prazeres: null, Pena: null, 'Santa Engrácia': null,
+      'Casal Ventoso': null, 'Ceuta Sul': null, 'Quinta do Cabrinha': null, 'Quinta do Loureiro': null, 'Quinta da Alegria': null, 'Olho de Boi': null, Torcatas: null, Margueira: null, Arialva: null, 'Cristo-Rei': null,
+    },
+    circles: [[38.7130, -9.1400, 4000], [38.6970, -9.2060, 1500]] },
   { id: 'porto', name: 'Porto', country: 'Portugal', region: 'Europe', tz: 'Europe/Lisbon', currency: 'EUR', cost: 0.8, size: 'mid', areaLevels: N, circles: [[41.1470, -8.6120, 3500], [41.1820, -8.6890, 1500]] },
   { id: 'prague', name: 'Prague', country: 'Czechia', region: 'Europe', tz: 'Europe/Prague', currency: 'CZK', cost: 0.75, size: 'big', areaLevels: N, circles: [[50.0850, 14.4250, 3800]] },
   { id: 'vienna', name: 'Vienna', country: 'Austria', region: 'Europe', tz: 'Europe/Vienna', currency: 'EUR', cost: 1.15, size: 'big', areaLevels: N, circles: [[48.2085, 16.3720, 4000]] },

@@ -399,6 +399,8 @@ struct Settings: Codable, Hashable {
     var learnFromPlaces: Bool?
     /// Opt-in: plan days around the events in the phone's calendar.
     var useCalendar: Bool?
+    /// Where the home base is (lat, lon), so it stays put if a data update renumbers the city's neighbourhoods.
+    var homeAt: [Double]?
 }
 
 struct AppData: Codable {
@@ -547,7 +549,7 @@ extension AppData {
 extension Settings {
     enum CodingKeys: String, CodingKey {
         case cityId, startDay, endDay, totalBudget, homeCurrency, customRate, showHome, homeArea, groupMode,
-             reminders, appearance, onboarded, learnFromPlaces, useCalendar
+             reminders, appearance, onboarded, learnFromPlaces, useCalendar, homeAt
     }
 
     init(from decoder: Decoder) throws {
@@ -567,5 +569,6 @@ extension Settings {
         onboarded = c.soft(Bool.self, .onboarded) ?? false
         learnFromPlaces = c.soft(Bool.self, .learnFromPlaces)
         useCalendar = c.soft(Bool.self, .useCalendar)
+        homeAt = c.soft([Double].self, .homeAt)
     }
 }

@@ -7,45 +7,75 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		052F15B9B815F1A8DAAB3A3B /* Deals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 248129B117563AD8DA5FFDC6 /* Deals.swift */; };
+		0AFC90E55FC82A10487552AF /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5251A56613001C4D51D355C0 /* WidgetSnapshot.swift */; };
 		0F67D624E9BB5938A2B88822 /* PlaceData in Resources */ = {isa = PBXBuildFile; fileRef = 67C12F45E635AA77E0A7A618 /* PlaceData */; };
 		15602F7D7C0220C9B903A8A1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B1D15DBD0F27C445E76E030 /* SettingsView.swift */; };
 		1BBFA71234E17E58C1FE6778 /* RecapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 558348B42F950EB8FD98227F /* RecapView.swift */; };
+		1F03F35B00DAA03C203671EC /* SemesterWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 386EC6B4AAF6F3E8055787D2 /* SemesterWidgets.swift */; };
+		28B137C9F22BDACE3DE30715 /* SemesterWalletWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F91EF4BE4162A3B16B6844D6 /* SemesterWalletWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		29C4699A35BA31649F37CC4D /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 060D20D068D7CFDD015BDE50 /* QuizView.swift */; };
+		2A57D943C6E91C76AFE0B5E4 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5251A56613001C4D51D355C0 /* WidgetSnapshot.swift */; };
 		30AA1E128F765504462E4413 /* MapViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDDA9D8001F93B5F3F2931F0 /* MapViews.swift */; };
 		31B9CDDF33F4A370F975091F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5BB70E88B7EC8F858520A3B /* Theme.swift */; };
+		34D37C323818C15DDB8997FA /* DayPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1714DC9E21A5AC5096E0AB34 /* DayPlanner.swift */; };
 		3C3D85CD8BD77D9A13515EA8 /* ListsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BA58DFCE68636147E62E417 /* ListsView.swift */; };
 		409E5BAA2576ACCE2C0BD65C /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6745FD6480F6071F0E33D42B /* DiscoverView.swift */; };
+		66FCC9B8080F46B82D16A3F1 /* NeighbourhoodMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E944A6B10202DEA2EE58BC4C /* NeighbourhoodMapView.swift */; };
 		49B7B23252499C60586EFCF8 /* SemesterWalletApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419F7B8676BC35E7712B3CBD /* SemesterWalletApp.swift */; };
 		4DA58208717968A4E9469FF5 /* Taste.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FCCC9F9B112866D4BCD83BE /* Taste.swift */; };
 		581C152BF40449B5F20BC4A4 /* Recommender.swift in Sources */ = {isa = PBXBuildFile; fileRef = A749AE070D7704B184C191B2 /* Recommender.swift */; };
-		34D37C323818C15DDB8997FA /* DayPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1714DC9E21A5AC5096E0AB34 /* DayPlanner.swift */; };
-		D22F002FBA5DBDB459AFF25D /* Signals.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5BEA00451D6C025784CDDF /* Signals.swift */; };
+		58586C1196B7D4AFD5369DC5 /* Sync.swift in Sources */ = {isa = PBXBuildFile; fileRef = D66C1B81476DDB76547C79C9 /* Sync.swift */; };
+		5D52B0700146E6B18A2E0176 /* QuestsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7B3E79DB8336883971A6CD /* QuestsView.swift */; };
+		63186FB17F39B8382119FB9D /* GoogleAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCC26F7452B260E83CD63A17 /* GoogleAuth.swift */; };
 		6F9CCC6C580C52CCC165AA6E /* Share.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A2F44B71F237CA0A02D92BC /* Share.swift */; };
 		816169E852D605D360EFF798 /* Stores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 649E17CFA65220FD016FA836 /* Stores.swift */; };
 		84A5C35F1CDC16402ABCCEB9 /* PlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55578C1ECA57D4A3B939496D /* PlanView.swift */; };
 		8A41AC8B8BE2920EE4601739 /* MoneyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4AFA6853371233F17830C5B /* MoneyView.swift */; };
+		8AD9B50F9CC56ED5410BF201 /* WidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F08D9A7A185E71439712583 /* WidgetBridge.swift */; };
 		8CC735610C5CD50821A49A79 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0497E2FA3D9141A486C5B156 /* Assets.xcassets */; };
 		967189C54263E8D9B2ACCE12 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A765B5D279FF7E2BBDF3E6 /* Components.swift */; };
 		9A91A9A7705BE9878E4F3405 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76D1160FC7187FE924EAA40A /* SampleData.swift */; };
+		9DFC9F04BBE5CFBAE553EAFB /* JSONMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F78A6439A68371923057E8DB /* JSONMerge.swift */; };
 		9F7283E38689A8DE201F9B42 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 646D1238884EBE92BFFD814E /* OnboardingView.swift */; };
 		A63DF158119789936251B180 /* PlaceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA23D2D10FFAA8AC63FECA77 /* PlaceDetailView.swift */; };
 		B5B408828D7FA5CF4BB1833D /* Budget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8115A513DDAC02721EB761 /* Budget.swift */; };
+		B8DC3C0A3A61A823818E3EA8 /* ICloudStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EEF4C76D334E433B20770E1 /* ICloudStore.swift */; };
 		BDF6C9B8C9DC4D8FB3975F07 /* TripsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1275BEF577F50E3FB68EB8 /* TripsView.swift */; };
+		C8974CDD33C140C7CCBED4A7 /* ConverterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11958BED3D7C41178D94AB7 /* ConverterView.swift */; };
 		CDC99BBC56D54B63148EFAD3 /* Money.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04955BCBABFEF207AA302270 /* Money.swift */; };
+		D22F002FBA5DBDB459AFF25D /* Signals.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5BEA00451D6C025784CDDF /* Signals.swift */; };
+		D5CA4664C2BA1A97393DC9B4 /* Neighbourhoods.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6170CB21C47E8F8956D701B3 /* Neighbourhoods.swift */; };
+		DB0565A8D7ADAF88E8C1F93A /* Quests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB53454939D7D4BC73163442 /* Quests.swift */; };
 		E1765BA47BD931726B843FC1 /* Context.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87EF5517501010E3E95B98A5 /* Context.swift */; };
 		EC5BFBDDFB1757B4359065BB /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15B33144CB22987D54D67C95 /* Models.swift */; };
 		F63EC8A226A24740B6CDF2F8 /* Time.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4E566D533C2168AFBF1A2FA /* Time.swift */; };
-		DB0565A8D7ADAF88E8C1F93A /* Quests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB53454939D7D4BC73163442 /* Quests.swift */; };
-		052F15B9B815F1A8DAAB3A3B /* Deals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 248129B117563AD8DA5FFDC6 /* Deals.swift */; };
-		2A57D943C6E91C76AFE0B5E4 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5251A56613001C4D51D355C0 /* WidgetSnapshot.swift */; };
-		8AD9B50F9CC56ED5410BF201 /* WidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F08D9A7A185E71439712583 /* WidgetBridge.swift */; };
-		C8974CDD33C140C7CCBED4A7 /* ConverterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11958BED3D7C41178D94AB7 /* ConverterView.swift */; };
-		5D52B0700146E6B18A2E0176 /* QuestsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7B3E79DB8336883971A6CD /* QuestsView.swift */; };
 		F84F33FCE036ED71460B35A9 /* DealsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B293A4554751B459E76B851 /* DealsView.swift */; };
-		1F03F35B00DAA03C203671EC /* SemesterWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 386EC6B4AAF6F3E8055787D2 /* SemesterWidgets.swift */; };
-		0AFC90E55FC82A10487552AF /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5251A56613001C4D51D355C0 /* WidgetSnapshot.swift */; };
-		28B137C9F22BDACE3DE30715 /* SemesterWalletWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F91EF4BE4162A3B16B6844D6 /* SemesterWalletWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		875F4DDD785B8290B1B71D47 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E494C9B0ADECBF7263BE67E9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 05A6EA0CA5F3D89A5C3D3AE8;
+			remoteInfo = SemesterWalletWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D75E68466D34F770F1AC5AA3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				28B137C9F22BDACE3DE30715 /* SemesterWalletWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		03CA386B28C0354CDE5A1669 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -53,44 +83,60 @@
 		0497E2FA3D9141A486C5B156 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		060D20D068D7CFDD015BDE50 /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
 		15B33144CB22987D54D67C95 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		1714DC9E21A5AC5096E0AB34 /* DayPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayPlanner.swift; sourceTree = "<group>"; };
+		1B293A4554751B459E76B851 /* DealsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DealsView.swift; sourceTree = "<group>"; };
 		1BA58DFCE68636147E62E417 /* ListsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListsView.swift; sourceTree = "<group>"; };
 		1C8115A513DDAC02721EB761 /* Budget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Budget.swift; sourceTree = "<group>"; };
+		1EEF4C76D334E433B20770E1 /* ICloudStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICloudStore.swift; sourceTree = "<group>"; };
+		1F08D9A7A185E71439712583 /* WidgetBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridge.swift; sourceTree = "<group>"; };
+		248129B117563AD8DA5FFDC6 /* Deals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deals.swift; sourceTree = "<group>"; };
+		386EC6B4AAF6F3E8055787D2 /* SemesterWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SemesterWidgets.swift; sourceTree = "<group>"; };
 		3A2F44B71F237CA0A02D92BC /* Share.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Share.swift; sourceTree = "<group>"; };
 		419F7B8676BC35E7712B3CBD /* SemesterWalletApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SemesterWalletApp.swift; sourceTree = "<group>"; };
+		5251A56613001C4D51D355C0 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
 		55578C1ECA57D4A3B939496D /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanView.swift; sourceTree = "<group>"; };
 		558348B42F950EB8FD98227F /* RecapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecapView.swift; sourceTree = "<group>"; };
 		5B1D15DBD0F27C445E76E030 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		646D1238884EBE92BFFD814E /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		649E17CFA65220FD016FA836 /* Stores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stores.swift; sourceTree = "<group>"; };
 		6745FD6480F6071F0E33D42B /* DiscoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverView.swift; sourceTree = "<group>"; };
+		E944A6B10202DEA2EE58BC4C /* NeighbourhoodMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeighbourhoodMapView.swift; sourceTree = "<group>"; };
 		67C12F45E635AA77E0A7A618 /* PlaceData */ = {isa = PBXFileReference; lastKnownFileType = folder; path = PlaceData; sourceTree = SOURCE_ROOT; };
 		76D1160FC7187FE924EAA40A /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
+		7A7B3E79DB8336883971A6CD /* QuestsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestsView.swift; sourceTree = "<group>"; };
 		7FCCC9F9B112866D4BCD83BE /* Taste.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Taste.swift; sourceTree = "<group>"; };
 		87EF5517501010E3E95B98A5 /* Context.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Context.swift; sourceTree = "<group>"; };
-		9224FF7E5B7D015215F0F068 /* SemesterWallet.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SemesterWallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8E9A391ABE82E31CFF101A46 /* SemesterWallet.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SemesterWallet.entitlements; sourceTree = "<group>"; };
+		9224FF7E5B7D015215F0F068 /* SemesterWallet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SemesterWallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A11958BED3D7C41178D94AB7 /* ConverterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConverterView.swift; sourceTree = "<group>"; };
 		A4AFA6853371233F17830C5B /* MoneyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoneyView.swift; sourceTree = "<group>"; };
 		A4E566D533C2168AFBF1A2FA /* Time.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Time.swift; sourceTree = "<group>"; };
 		A749AE070D7704B184C191B2 /* Recommender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recommender.swift; sourceTree = "<group>"; };
-		1714DC9E21A5AC5096E0AB34 /* DayPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayPlanner.swift; sourceTree = "<group>"; };
-		BC5BEA00451D6C025784CDDF /* Signals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Signals.swift; sourceTree = "<group>"; };
 		BA23D2D10FFAA8AC63FECA77 /* PlaceDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceDetailView.swift; sourceTree = "<group>"; };
+		BB53454939D7D4BC73163442 /* Quests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quests.swift; sourceTree = "<group>"; };
+		BC5BEA00451D6C025784CDDF /* Signals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Signals.swift; sourceTree = "<group>"; };
+		6170CB21C47E8F8956D701B3 /* Neighbourhoods.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Neighbourhoods.swift; sourceTree = "<group>"; };
 		C5BB70E88B7EC8F858520A3B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		CA1275BEF577F50E3FB68EB8 /* TripsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripsView.swift; sourceTree = "<group>"; };
+		D66C1B81476DDB76547C79C9 /* Sync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sync.swift; sourceTree = "<group>"; };
+		DCC26F7452B260E83CD63A17 /* GoogleAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleAuth.swift; sourceTree = "<group>"; };
+		DE0E11603F986547597F7067 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		EDDA9D8001F93B5F3F2931F0 /* MapViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapViews.swift; sourceTree = "<group>"; };
 		F1A765B5D279FF7E2BBDF3E6 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
-		BB53454939D7D4BC73163442 /* Quests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quests.swift; sourceTree = "<group>"; };
-		248129B117563AD8DA5FFDC6 /* Deals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deals.swift; sourceTree = "<group>"; };
-		5251A56613001C4D51D355C0 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
-		1F08D9A7A185E71439712583 /* WidgetBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridge.swift; sourceTree = "<group>"; };
-		A11958BED3D7C41178D94AB7 /* ConverterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConverterView.swift; sourceTree = "<group>"; };
-		7A7B3E79DB8336883971A6CD /* QuestsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestsView.swift; sourceTree = "<group>"; };
-		1B293A4554751B459E76B851 /* DealsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DealsView.swift; sourceTree = "<group>"; };
-		8E9A391ABE82E31CFF101A46 /* SemesterWallet.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SemesterWallet.entitlements; sourceTree = "<group>"; };
-		386EC6B4AAF6F3E8055787D2 /* SemesterWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SemesterWidgets.swift; sourceTree = "<group>"; };
-		DE0E11603F986547597F7067 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		FBD1C5C8E92F6FA70573CF2A /* Widgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widgets.entitlements; sourceTree = "<group>"; };
+		F78A6439A68371923057E8DB /* JSONMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONMerge.swift; sourceTree = "<group>"; };
 		F91EF4BE4162A3B16B6844D6 /* SemesterWalletWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SemesterWalletWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		FBD1C5C8E92F6FA70573CF2A /* Widgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widgets.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		440F83BB980E6525ACE660BE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		2FB91457FCECFF728A909244 /* Views */ = {
@@ -101,6 +147,7 @@
 				A11958BED3D7C41178D94AB7 /* ConverterView.swift */,
 				F1A765B5D279FF7E2BBDF3E6 /* Components.swift */,
 				6745FD6480F6071F0E33D42B /* DiscoverView.swift */,
+				E944A6B10202DEA2EE58BC4C /* NeighbourhoodMapView.swift */,
 				1BA58DFCE68636147E62E417 /* ListsView.swift */,
 				EDDA9D8001F93B5F3F2931F0 /* MapViews.swift */,
 				A4AFA6853371233F17830C5B /* MoneyView.swift */,
@@ -131,6 +178,11 @@
 				04955BCBABFEF207AA302270 /* Money.swift */,
 				1714DC9E21A5AC5096E0AB34 /* DayPlanner.swift */,
 				BC5BEA00451D6C025784CDDF /* Signals.swift */,
+				6170CB21C47E8F8956D701B3 /* Neighbourhoods.swift */,
+				1EEF4C76D334E433B20770E1 /* ICloudStore.swift */,
+				DCC26F7452B260E83CD63A17 /* GoogleAuth.swift */,
+				D66C1B81476DDB76547C79C9 /* Sync.swift */,
+				F78A6439A68371923057E8DB /* JSONMerge.swift */,
 				A749AE070D7704B184C191B2 /* Recommender.swift */,
 				76D1160FC7187FE924EAA40A /* SampleData.swift */,
 				419F7B8676BC35E7712B3CBD /* SemesterWalletApp.swift */,
@@ -176,6 +228,25 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		05A6EA0CA5F3D89A5C3D3AE8 /* SemesterWalletWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 740E33B21DF0B2072A01F62E /* Build configuration list for PBXNativeTarget "SemesterWalletWidgets" */;
+			buildPhases = (
+				FA91E51AC0533CAA0EFB1A2C /* Sources */,
+				440F83BB980E6525ACE660BE /* Frameworks */,
+				AC906E1FBA40B4403D21053C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SemesterWalletWidgets;
+			packageProductDependencies = (
+			);
+			productName = SemesterWalletWidgets;
+			productReference = F91EF4BE4162A3B16B6844D6 /* SemesterWalletWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		56C9DD66B41DA1A77B4C7BE1 /* SemesterWallet */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8FA387D839DA32A92E25D7D4 /* Build configuration list for PBXNativeTarget "SemesterWallet" */;
@@ -196,25 +267,6 @@
 			productReference = 9224FF7E5B7D015215F0F068 /* SemesterWallet.app */;
 			productType = "com.apple.product-type.application";
 		};
-		05A6EA0CA5F3D89A5C3D3AE8 /* SemesterWalletWidgets */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 740E33B21DF0B2072A01F62E /* Build configuration list for PBXNativeTarget "SemesterWalletWidgets" */;
-			buildPhases = (
-				FA91E51AC0533CAA0EFB1A2C /* Sources */,
-				440F83BB980E6525ACE660BE /* Frameworks */,
-				AC906E1FBA40B4403D21053C /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = SemesterWalletWidgets;
-			packageProductDependencies = (
-			);
-			productName = SemesterWalletWidgets;
-			productReference = F91EF4BE4162A3B16B6844D6 /* SemesterWalletWidgets.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -224,12 +276,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
-					56C9DD66B41DA1A77B4C7BE1 = {
-						DevelopmentTeam = "";
+					05A6EA0CA5F3D89A5C3D3AE8 = {
 						ProvisioningStyle = Automatic;
 					};
-					05A6EA0CA5F3D89A5C3D3AE8 = {
-						DevelopmentTeam = "";
+					56C9DD66B41DA1A77B4C7BE1 = {
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -289,6 +339,7 @@
 				967189C54263E8D9B2ACCE12 /* Components.swift in Sources */,
 				E1765BA47BD931726B843FC1 /* Context.swift in Sources */,
 				409E5BAA2576ACCE2C0BD65C /* DiscoverView.swift in Sources */,
+				66FCC9B8080F46B82D16A3F1 /* NeighbourhoodMapView.swift in Sources */,
 				3C3D85CD8BD77D9A13515EA8 /* ListsView.swift in Sources */,
 				30AA1E128F765504462E4413 /* MapViews.swift in Sources */,
 				EC5BFBDDFB1757B4359065BB /* Models.swift in Sources */,
@@ -302,6 +353,11 @@
 				581C152BF40449B5F20BC4A4 /* Recommender.swift in Sources */,
 				34D37C323818C15DDB8997FA /* DayPlanner.swift in Sources */,
 				D22F002FBA5DBDB459AFF25D /* Signals.swift in Sources */,
+				D5CA4664C2BA1A97393DC9B4 /* Neighbourhoods.swift in Sources */,
+				B8DC3C0A3A61A823818E3EA8 /* ICloudStore.swift in Sources */,
+				63186FB17F39B8382119FB9D /* GoogleAuth.swift in Sources */,
+				58586C1196B7D4AFD5369DC5 /* Sync.swift in Sources */,
+				9DFC9F04BBE5CFBAE553EAFB /* JSONMerge.swift in Sources */,
 				9A91A9A7705BE9878E4F3405 /* SampleData.swift in Sources */,
 				49B7B23252499C60586EFCF8 /* SemesterWalletApp.swift in Sources */,
 				15602F7D7C0220C9B903A8A1 /* SettingsView.swift in Sources */,
@@ -325,26 +381,6 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXFrameworksBuildPhase section */
-		440F83BB980E6525ACE660BE /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
-
-/* Begin PBXContainerItemProxy section */
-		875F4DDD785B8290B1B71D47 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = E494C9B0ADECBF7263BE67E9 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 05A6EA0CA5F3D89A5C3D3AE8;
-			remoteInfo = SemesterWalletWidgets;
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXTargetDependency section */
 		9FB6335E4188AAB52B1917C7 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -353,29 +389,16 @@
 		};
 /* End PBXTargetDependency section */
 
-/* Begin PBXCopyFilesBuildPhase section */
-		D75E68466D34F770F1AC5AA3 /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				28B137C9F22BDACE3DE30715 /* SemesterWalletWidgets.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
-
 /* Begin XCBuildConfiguration section */
 		00C8AE36CFEFC0E7ADD9DC14 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = App/SemesterWallet.entitlements;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/SemesterWallet.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				GOOGLE_CLIENT_ID = "17435217537-8urit8nhp2etmq9rqrko5k576ns77khm.apps.googleusercontent.com";
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Semester Wallet";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -392,14 +415,57 @@
 			};
 			name = Debug;
 		};
+		3BD51FDC9AE6FAD3C633E5DE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Semester Wallet";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.semesterwallet.ios.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		670A1567496E2E506CE11AD1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Semester Wallet";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.semesterwallet.ios.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 		A67F301B327BAD6736957946 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = App/SemesterWallet.entitlements;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/SemesterWallet.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				GOOGLE_CLIENT_ID = "17435217537-8urit8nhp2etmq9rqrko5k576ns77khm.apps.googleusercontent.com";
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Semester Wallet";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -543,48 +609,6 @@
 			};
 			name = Debug;
 		};
-		3BD51FDC9AE6FAD3C633E5DE /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Widgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Semester Wallet";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = app.semesterwallet.ios.widgets;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Debug;
-		};
-		670A1567496E2E506CE11AD1 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Widgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Semester Wallet";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = app.semesterwallet.ios.widgets;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -597,20 +621,20 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		8FA387D839DA32A92E25D7D4 /* Build configuration list for PBXNativeTarget "SemesterWallet" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				00C8AE36CFEFC0E7ADD9DC14 /* Debug */,
-				A67F301B327BAD6736957946 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
 		740E33B21DF0B2072A01F62E /* Build configuration list for PBXNativeTarget "SemesterWalletWidgets" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				3BD51FDC9AE6FAD3C633E5DE /* Debug */,
 				670A1567496E2E506CE11AD1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8FA387D839DA32A92E25D7D4 /* Build configuration list for PBXNativeTarget "SemesterWallet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00C8AE36CFEFC0E7ADD9DC14 /* Debug */,
+				A67F301B327BAD6736957946 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

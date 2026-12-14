@@ -289,7 +289,7 @@ struct JournalEditor: View {
                         }
                     }
                     DatePicker("Date", selection: $date, in: ...Date(), displayedComponents: .date)
-                    Text("Photos are resized on this phone and stored only here. They're included in your backup.")
+                    Text("Photos are resized on this phone and kept with your journal: in your backup, and in your own iCloud if you sign in.")
                         .font(.caption).foregroundStyle(Theme.inkSoft)
                     Button {
                         let photo = image.flatMap { PhotoStore.save($0) }
