@@ -256,6 +256,10 @@ struct PlanItem: Codable, Identifiable, Hashable {
     var slowDay = false
     var done = false
     var sample = false
+    /// Set on stops made by "Plan my day". Optional so older saved data still loads.
+    var fullDay: Bool?
+    /// The DaySlot a "Plan my day" stop fills (breakfast, lunch, drinks…).
+    var slot: String?
 }
 
 struct JournalEntry: Codable, Identifiable, Hashable {
@@ -379,6 +383,8 @@ struct AppData: Codable {
     var trips: [Trip] = []
     var cityRequests: [String] = []
     var hasSample = false
+    /// What the user finished, swapped or removed from planned days; the recommender learns from it.
+    var planFeedback: [PlanFeedback]?
 }
 
 // MARK: - Firsts

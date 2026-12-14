@@ -12,6 +12,8 @@ struct PlanView: View {
     @State private var showTrips = false
     @State private var slowDayKey: String?
     @State private var showAllFirsts = false
+    @State private var dayPace: DayPace = .full
+    @State private var nightOut = true
 
     var body: some View {
         let ctx = Ctx(store, cities)
@@ -30,6 +32,7 @@ struct PlanView: View {
                 Hairline()
                 if day == ctx.clock.todayKey { tonight(ctx); Hairline() }
                 if day == ctx.clock.todayKey && showCheckIn(ctx) { checkIn(ctx); Hairline() }
+                if day >= ctx.clock.todayKey { fullDay(ctx, day: day); Hairline() }
                 slowDay(ctx)
                 Hairline()
                 season(ctx)
@@ -202,8 +205,19 @@ struct PlanView: View {
                 Spacer(minLength: 0)
                 Menu {
                     if let place { Button("Open place") { openPlace(place) } }
-                    Button(item.done ? "Not done" : "Mark done") { store.toggleDone(item.id) }
-                    Button("Remove", role: .destructive) { store.removePlan(item.id) }
+                    Button(item.done ? "Not done" : "Mark done") {
+                        if let place {
+                            if item.done { store.undoDoneFeedback(item) } else { store.recordPlanFeedback(item, place: place, outcome: .done) }
+                        }
+                        store.toggleDone(item.id)
+                    }
+                    if item.fullDay == true, place != nil, !item.done {
+                        Button("Swap for something else") { swapStop(ctx, item) }
+                    }
+                    Button("Remove", role: .destructive) {
+                        if let place, !item.done { store.recordPlanFeedback(item, place: place, outcome: .removed) }
+                        store.removePlan(item.id)
+                    }
                 } label: {
                     Image(systemName: "ellipsis").foregroundStyle(Theme.inkSoft).frame(width: 40, height: 40)
                 }
@@ -412,6 +426,120 @@ struct PlanView: View {
         }
     }
 
+    // MARK: Plan my day (morning to night)
+
+    private func dayName(_ ctx: Ctx, _ day: String) -> String {
+        if day == ctx.clock.todayKey { return "today" }
+        if day == ctx.clock.addDays(1, toKey: ctx.clock.todayKey) { return "tomorrow" }
+        return ctx.clock.date(fromKey: day).map { ctx.clock.format($0, "EEEE") } ?? "this day"
+    }
+
+    /// The day's money: what's left today, or a normal day's figure for a future day.
+    private func dayCap(_ ctx: Ctx, day: String) -> Double? {
+        guard ctx.budget.isSet else { return nil }
+        return max(0, day == ctx.clock.todayKey ? ctx.budget.leftToday : ctx.budget.daily)
+    }
+
+    private func planner(_ ctx: Ctx, day: String) -> DayPlanner? {
+        guard let city = ctx.city, let rec = ctx.recommender() else { return nil }
+        return DayPlanner(city: city, data: store.data, rec: rec, clock: ctx.clock, home: ctx.home, cap: dayCap(ctx, day: day))
+    }
+
+    private func buildFullDay(_ ctx: Ctx, day: String, vary: Bool) {
+        guard let city = ctx.city, let planner = planner(ctx, day: day) else { return }
+        store.data.plan.removeAll { $0.day == day && $0.fullDay == true }
+        var busy: [(Int, Int)] = store.data.plan.filter { $0.day == day }.map { ($0.start, $0.end) }
+        busy += store.data.events.filter { $0.day == day }.map { ($0.start, $0.end ?? $0.start + 90) }
+        let from: Int? = day == ctx.clock.todayKey ? ctx.clock.minuteOfDay : nil
+        let stops = planner.plan(day: day, pace: dayPace, nightOut: nightOut, from: from, busy: busy, vary: vary)
+        store.data.plan.append(contentsOf: stops.map { st in
+            PlanItem(day: day, start: st.start, end: st.end, kind: .place, title: st.place.name, placeId: st.place.id,
+                     areaName: city.areaName(st.place.area), note: st.slot.title, fullDay: true, slot: st.slot.rawValue)
+        })
+        selectedDay = day
+    }
+
+    private func swapStop(_ ctx: Ctx, _ item: PlanItem) {
+        guard let city = ctx.city, let planner = planner(ctx, day: item.day),
+              let slot = item.slot.flatMap(DaySlot.init(rawValue:)),
+              let current = item.placeId.flatMap({ cities.places[$0] }) else { return }
+        let dayItems = store.data.plan.filter { $0.day == item.day }.sorted { $0.start < $1.start }
+        let before = dayItems.last { $0.start < item.start && $0.placeId != nil }
+        let fromPlace: Place? = before.flatMap { $0.placeId }.flatMap { cities.places[$0] }
+        let from: (lat: Double, lon: Double) = fromPlace.map { (lat: $0.lat, lon: $0.lon) } ?? ctx.home
+        let used = Set(dayItems.compactMap(\.placeId))
+        let othersSpend = dayItems.filter { $0.id != item.id }.compactMap { $0.placeId.flatMap { cities.places[$0] } }
+            .reduce(0.0) { $0 + ($1.free ? 0 : $1.spend) }
+        let left = dayCap(ctx, day: item.day).map { $0 - othersSpend }
+        guard let alt = planner.alternative(slot: slot, day: item.day, minute: item.start, from: from, avoid: used, budgetLeft: left),
+              let i = store.data.plan.firstIndex(where: { $0.id == item.id }) else { return }
+        store.recordPlanFeedback(item, place: current, outcome: .swapped)
+        store.data.plan[i].title = alt.name
+        store.data.plan[i].placeId = alt.id
+        store.data.plan[i].areaName = city.areaName(alt.area)
+    }
+
+    private func learningLine(_ ctx: Ctx) -> String {
+        guard let city = ctx.city else { return "" }
+        let habits = LearnedHabits(data: store.data, cityId: city.id, tz: city.timeZone)
+        let taste = LearnedTaste(data: store.data, cityId: city.id, places: cities.places)
+        if taste.signal + habits.samples < 4 {
+            return "It learns as you go: what you finish, swap or remove teaches it your taste and your timing."
+        }
+        var bits: [String] = []
+        if let when = habits.summary { bits.append(when) }
+        if let liked = taste.kind.filter({ $0.value > 0.3 }).max(by: { $0.value < $1.value })?.key { bits.append("more \(plural(liked))") }
+        if let disliked = taste.kind.filter({ $0.value < -0.3 }).min(by: { $0.value < $1.value })?.key { bits.append("fewer \(plural(disliked))") }
+        guard !bits.isEmpty else { return "Learning from \(taste.signal) things you've done so far." }
+        return "Learned so far: " + bits.joined(separator: " · ") + "."
+    }
+
+    private func fullDay(_ ctx: Ctx, day: String) -> some View {
+        let existing = store.data.plan.filter { $0.day == day && $0.fullDay == true }.sorted { $0.start < $1.start }
+        let name = dayName(ctx, day)
+        let spend = existing.compactMap { $0.placeId.flatMap { cities.places[$0] } }.reduce(0.0) { $0 + ($1.free ? 0 : $1.spend) }
+        let cap = dayCap(ctx, day: day)
+        return SectionBlock(kicker: "Plan my day", title: existing.isEmpty ? "Plan \(name) for me" : "\(name.prefix(1).uppercased() + name.dropFirst()), morning to night") {
+            Text("Breakfast to bedtime: things to do, lunch, dinner and a night out if you want one. Each stop is a short walk from the last, open when you get there, and the day fits your money.")
+                .font(.subheadline).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
+            FlowLayout(spacing: 8) {
+                ForEach(DayPace.allCases) { p in
+                    Chip(title: p.title, selected: dayPace == p) { dayPace = p }
+                }
+                Chip(title: "Night out", icon: "moon.stars", selected: nightOut) { nightOut.toggle() }
+            }
+            if existing.isEmpty {
+                Button { buildFullDay(ctx, day: day, vary: false) } label: {
+                    Text("Plan \(name)").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(InkButtonStyle())
+            } else {
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(existing) { i in
+                        HStack(spacing: 10) {
+                            Text(hhmm(i.start)).font(.system(.footnote, design: .serif).monospacedDigit()).foregroundStyle(Theme.inkSoft).frame(width: 44, alignment: .leading)
+                            Text(i.title).font(.subheadline).foregroundStyle(i.done ? Theme.inkSoft : Theme.ink).strikethrough(i.done, color: Theme.inkSoft).lineLimit(1)
+                            Spacer()
+                            Text(i.note).font(.caption).foregroundStyle(Theme.inkSoft)
+                        }
+                    }
+                }
+                Text(cap.map { spend <= $0 * 1.05 ? "About \(ctx.money(spend)) a head, within \(ctx.money($0)) for \(name)." : "About \(ctx.money(spend)) a head, more than \(ctx.money($0)) for \(name). Swap a stop or drop the night out." }
+                     ?? "About \(ctx.money(spend)) a head. Set a budget and the day will fit it.")
+                    .font(.footnote).foregroundStyle(Theme.inkSoft)
+                HStack {
+                    Button("Shuffle") { buildFullDay(ctx, day: day, vary: true) }.buttonStyle(InkButtonStyle(filled: false))
+                    Button("Replan") { buildFullDay(ctx, day: day, vary: false) }.buttonStyle(QuietButtonStyle())
+                    Spacer()
+                    Button("Clear") { store.data.plan.removeAll { $0.day == day && $0.fullDay == true } }.buttonStyle(QuietButtonStyle(tint: Theme.inkSoft))
+                }
+                Text("Tap ··· on a stop in the timeline to swap it, mark it done or remove it.")
+                    .font(.caption).foregroundStyle(Theme.inkSoft)
+            }
+            Text(learningLine(ctx)).font(.caption).foregroundStyle(Theme.brass).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
     // MARK: Evening check-in
 
     private func showCheckIn(_ ctx: Ctx) -> Bool {
@@ -568,15 +696,17 @@ struct AddPlanSheet: View {
     @State private var time = Calendar.current.date(bySettingHour: 19, minute: 0, second: 0, of: Date()) ?? Date()
     @State private var title = ""
     @State private var area = 0
+    @State private var query = ""
 
     var body: some View {
         let ctx = Ctx(store, cities)
         VStack(alignment: .leading, spacing: 0) {
             SheetHeader(kicker: ctx.clock.dayTitle(day), title: "Add to the day") { dismiss() }
             Picker("What", selection: $mode) {
-                Text("Saved place").tag(0)
+                Text("Saved").tag(0)
+                Text("Any place").tag(3)
                 Text("Wander").tag(1)
-                Text("Something else").tag(2)
+                Text("Other").tag(2)
             }
             .pickerStyle(.segmented)
             .padding(20)
@@ -590,6 +720,18 @@ struct AddPlanSheet: View {
                         let saved = store.data.saved.filter { $0.cityId == store.cityId }.compactMap { cities.places[$0.placeId] }
                         if saved.isEmpty { EmptyNote(title: "Nothing saved yet.", detail: "Save places from Discover and they'll show up here.") }
                         ForEach(saved) { p in
+                            Button { add(.place, title: p.name, place: p) } label: { PlaceRow(place: p, ctx: ctx) }.buttonStyle(.plain)
+                            Hairline()
+                        }
+                    case 3:
+                        TextField("A name, a kind of place, a dish…", text: $query)
+                            .font(.serif(.title3)).padding(.vertical, 14).overlay(alignment: .bottom) { Hairline() }
+                            .autocorrectionDisabled()
+                        let found = matches(ctx)
+                        if found.isEmpty {
+                            EmptyNote(title: "Nothing by that name.", detail: "Try a kind of place, like \"rooftop\" or \"ramen\".")
+                        }
+                        ForEach(found) { p in
                             Button { add(.place, title: p.name, place: p) } label: { PlaceRow(place: p, ctx: ctx) }.buttonStyle(.plain)
                             Hairline()
                         }
@@ -616,6 +758,26 @@ struct AddPlanSheet: View {
             }
         }
         .paperBackground()
+    }
+
+    /// Search results, or picks for the chosen time when nothing is typed yet.
+    private func matches(_ ctx: Ctx) -> [Place] {
+        guard let city = ctx.city else { return [] }
+        let q = query.trimmingCharacters(in: .whitespaces).folded
+        if q.isEmpty {
+            guard let rec = ctx.recommender() else { return [] }
+            let c = Calendar.current.dateComponents([.hour, .minute], from: time)
+            let minute = (c.hour ?? 19) * 60 + (c.minute ?? 0)
+            return city.places
+                .map { ($0, rec.score($0, mode: .everyday, minute: minute)) }
+                .sorted { $0.1 > $1.1 }
+                .prefix(12)
+                .map { $0.0 }
+        }
+        let words = q.split(separator: " ").map(String.init)
+        return Array(city.places.filter { p in words.allSatisfy { p.searchKey.contains($0) } }
+            .sorted { ($0.foldedName.hasPrefix(q) ? 0 : 1, $0.rank) < ($1.foldedName.hasPrefix(q) ? 0 : 1, $1.rank) }
+            .prefix(30))
     }
 
     private func add(_ kind: PlanKind, title: String, place: Place? = nil, areaName: String? = nil) {

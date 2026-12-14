@@ -287,6 +287,14 @@ struct LearnedTaste {
             }
             signal += 1
         }
+        // planned days: a finished stop counts for it, a swapped or removed one against it
+        for f in data.planFeedback ?? [] where f.cityId == cityId {
+            let w: Double = f.outcome == .done ? 1.2 : (f.outcome == .swapped ? -0.5 : -0.8)
+            cat[f.category, default: 0] += w * 0.6
+            kinds[f.kind, default: 0] += w
+            if f.area >= 0 { areas[f.area, default: 0] += w * 0.4 }
+            signal += 1
+        }
         for e in data.expenses where e.placeId != nil {
             if let id = e.placeId, let p = places[id] { cat[p.category, default: 0] += 0.5 }
         }
