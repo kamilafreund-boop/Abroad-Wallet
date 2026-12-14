@@ -29,7 +29,7 @@ struct BingoSquare: Identifiable {
     var manual: Bool
 }
 
-struct Badge: Identifiable {
+struct QuestBadge: Identifiable {
     let id: String
     let title: String
     let detail: String
@@ -293,21 +293,21 @@ struct QuestEngine {
 
     // MARK: badges
 
-    func badges(squares: [BingoSquare], streaks: Streaks) -> [Badge] {
+    func badges(squares: [BingoSquare], streaks: Streaks) -> [QuestBadge] {
         let placesTried = Set(visits.filter { !$0.sample }.map(\.placeId)).count
         let areas = store.exploredAreas(cityId: city.id).count
         let firstsDone = Firsts.all.filter { data.firsts[$0.id] != nil }.count
         let lineCount = lines(squares)
         return [
-            Badge(id: "bingo1", title: "Bingo", detail: "A full line on your city bingo", icon: "square.grid.3x3.fill", earned: lineCount >= 1),
-            Badge(id: "blackout", title: "Blackout", detail: "Every square on the card", icon: "checkerboard.rectangle", earned: squares.count == 25 && squares.allSatisfy(\.done)),
-            Badge(id: "places10", title: "Regular explorer", detail: "10 different places", icon: "mappin.and.ellipse", earned: placesTried >= 10),
-            Badge(id: "places50", title: "Knows the city", detail: "50 different places", icon: "map.fill", earned: placesTried >= 50),
-            Badge(id: "areas10", title: "Neighbourhood hopper", detail: "10 neighbourhoods explored", icon: "figure.walk", earned: areas >= 10),
-            Badge(id: "streak7", title: "On a roll", detail: "Something new 7 days in a row", icon: "flame", earned: streaks.exploreDays >= 7),
-            Badge(id: "budget3", title: "Money smart", detail: "3 weeks in a row on budget", icon: "banknote", earned: streaks.budgetWeeks >= 3),
-            Badge(id: "quests3", title: "Quest streak", detail: "All quests done 3 weeks running", icon: "sparkles", earned: streaks.questWeeks >= 3),
-            Badge(id: "firsts", title: "All the firsts", detail: "Every first ticked off", icon: "checkmark.seal.fill", earned: firstsDone == Firsts.all.count),
+            QuestBadge(id: "bingo1", title: "Bingo", detail: "A full line on your city bingo", icon: "square.grid.3x3.fill", earned: lineCount >= 1),
+            QuestBadge(id: "blackout", title: "Blackout", detail: "Every square on the card", icon: "checkerboard.rectangle", earned: squares.count == 25 && squares.allSatisfy(\.done)),
+            QuestBadge(id: "places10", title: "Regular explorer", detail: "10 different places", icon: "mappin.and.ellipse", earned: placesTried >= 10),
+            QuestBadge(id: "places50", title: "Knows the city", detail: "50 different places", icon: "map.fill", earned: placesTried >= 50),
+            QuestBadge(id: "areas10", title: "Neighbourhood hopper", detail: "10 neighbourhoods explored", icon: "figure.walk", earned: areas >= 10),
+            QuestBadge(id: "streak7", title: "On a roll", detail: "Something new 7 days in a row", icon: "flame", earned: streaks.exploreDays >= 7),
+            QuestBadge(id: "budget3", title: "Money smart", detail: "3 weeks in a row on budget", icon: "banknote", earned: streaks.budgetWeeks >= 3),
+            QuestBadge(id: "quests3", title: "Quest streak", detail: "All quests done 3 weeks running", icon: "sparkles", earned: streaks.questWeeks >= 3),
+            QuestBadge(id: "firsts", title: "All the firsts", detail: "Every first ticked off", icon: "checkmark.seal.fill", earned: firstsDone == Firsts.all.count),
         ]
     }
 }
