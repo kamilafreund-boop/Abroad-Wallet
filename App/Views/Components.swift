@@ -74,7 +74,7 @@ enum AppTab: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .plan: return "Today"
+        case .plan: return "Plan"
         case .discover: return "Explore"
         case .money: return "Money"
         }
