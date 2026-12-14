@@ -321,6 +321,8 @@ final class CityStore {
         Keyword(words: ["gallery", "galleries", "art"], label: "Galleries") { $0.kind == "gallery" || $0.kind == "arts centre" || $0.kind == "museum" },
         Keyword(words: ["park", "parks", "green"], label: "Parks") { $0.kind == "park" || $0.kind == "garden" },
         Keyword(words: ["view", "views", "viewpoint", "sunset", "mirador"], label: "Viewpoints") { $0.kind == "viewpoint" },
+        Keyword(words: ["tiktok", "instagram", "insta", "viral", "trending"], label: "Big on TikTok & Instagram") { $0.viral },
+        Keyword(words: ["student", "students", "erasmus", "favourite", "favourites", "favorite", "favorites"], label: "Student favourites") { $0.loved },
         Keyword(words: ["beach", "beaches"], label: "Beaches") { $0.kind == "beach" || $0.kind == "beach club" },
         Keyword(words: ["market", "markets", "mercado"], label: "Markets") { $0.kind == "market" || $0.kind == "food hall" },
         Keyword(words: ["books", "bookshop", "bookstore"], label: "Bookshops") { $0.kind == "bookshop" },

@@ -33,7 +33,7 @@ xcodegen generate
 | **Lists** | Been (Loved, Fine or Meh; three good visits make it ★ Your spot), Want, Journal, Explored (neighbourhood map) and the My semester recap. |
 | **Money** | Setup, fast logging by category, pace and breakdown, a treat jar, honest rollover, CSV export, and JSON backup and restore. |
 
-There's also a 15-question taste quiz (many questions take up to three answers) with a short profile, an on-device recommender that
+Student favourites (spots that keep coming up with students abroad and on TikTok and Instagram, with why people love them) feed suggestions and Plan my day. There's also a 15-question taste quiz (many questions take up to three answers) with a short profile, an on-device recommender that
 explains each pick, sample data on first run with "Start with my own", onboarding under a
 minute, sharing without accounts, opt-in local reminders and a data-quality loop (flag a
 wrong place, then export the notes with OpenStreetMap links).
