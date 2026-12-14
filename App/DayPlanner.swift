@@ -191,7 +191,7 @@ struct DayPlanner {
 
         let noMorning = morning == .none
         let breakfastDefault = noMorning ? 11 * 60 : (morning == .active ? 8 * 60 + 30 : (weekend ? 10 * 60 : 9 * 60 + 15))
-        let breakfast = habits.typical[.breakfast] ?? breakfastDefault
+        let breakfast = habits.typical[.breakfast] ?? profile?.wake?.breakfastMinute ?? breakfastDefault
         out.append((.breakfast, breakfast, breakfast + (noMorning ? 75 : 60)))
 
         let lunch = habits.typical[.lunch] ?? (noMorning ? max(meals.lunch, 14 * 60 + 30) : meals.lunch)
@@ -247,7 +247,7 @@ struct DayPlanner {
             let m = profile?.morning ?? .coffee
             switch m {
             case .pastries: return (p.category == .sweet && ["bakery", "pastry & dessert"].contains(p.kind)) || p.category == .coffee
-            case .none: return (p.category == .food && Self.morningFoodKinds.contains(p.kind)) || p.kind == "brunch café"
+            case .none, .brunch: return (p.category == .food && Self.morningFoodKinds.contains(p.kind)) || p.kind == "brunch café"
             default: return p.category == .coffee || (p.category == .food && Self.morningFoodKinds.contains(p.kind))
             }
         case .morning:

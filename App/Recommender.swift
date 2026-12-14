@@ -77,6 +77,7 @@ struct Recommender {
         if let k = learned.kind[p.kind] { v += 0.25 * k * (learned.signal >= 8 ? 1.4 : 1) }
         if p.area >= 0, let a = learned.area[p.area] { v += 0.12 * a * (learned.signal >= 8 ? 1.4 : 1) }
         if quiz.noveltyBias > 0, learned.kind[p.kind] == nil, p.category == .food { v += 0.1 * quiz.noveltyBias }
+        if let k = quiz.kindBoost[p.kind] { v += k }
         return min(1, max(0, v))
     }
 
@@ -169,9 +170,10 @@ struct Recommender {
         if group { a += p.groupFriendly ? 0.08 : -0.06 }
         a += quiz.groupBias * (p.groupFriendly ? 0.05 : 0)
         a += quiz.soloBias * (p.soloFriendly ? 0.05 : 0)
-        if let diet = data.profile?.diet, diet != .none, p.category == .food {
+        if let diet = data.profile?.diet, diet.meatFree, p.category == .food {
             if p.vegOnly { a += 0.12 } else if p.vegetarian { a += 0.07 }
-            if ["steakhouse", "barbecue", "burgers", "seafood"].contains(p.kind) { a -= diet == .vegan ? 0.15 : 0.08 }
+            let meaty = diet == .pescatarian ? ["steakhouse", "barbecue", "burgers"] : ["steakhouse", "barbecue", "burgers", "seafood"]
+            if meaty.contains(p.kind) { a -= diet == .vegan ? 0.15 : 0.08 }
         }
         if data.profile?.stepFree == true {
             if p.stepFree { a += 0.06 }
@@ -275,7 +277,10 @@ struct Recommender {
             }
         }
         if group && p.groupFriendly { parts.append((1.9, "it works for a group of six")) }
-        if let diet = data.profile?.diet, diet != .none, p.category == .food {
+        if let k = quiz.kindBoost[p.kind], k >= 0.15 {
+            parts.append((2.4, p.category == .bars || p.category == .clubs ? "it's your kind of night out" : "you said you'd go out of your way for \(plural(p.kind))"))
+        }
+        if let diet = data.profile?.diet, diet.meatFree, p.category == .food {
             if p.vegOnly { parts.append((2.3, "it's fully vegetarian")) }
             else if p.vegetarian { parts.append((1.8, "it has vegetarian options")) }
         }
@@ -293,6 +298,10 @@ struct Recommender {
                 case .nightsOut: return p.isGoingOut
                 case .newFood: return p.category == .food
                 case .locals: return p.groupFriendly && !p.touristy && p.isGoingOut
+                case .music: return p.kind == "live music" || p.kind == "jazz"
+                case .coffee: return p.kind == "specialty coffee"
+                case .photos: return p.kind == "viewpoint" || p.kind == "rooftop"
+                case .fitness: return p.category == .outdoors && p.kind != "viewpoint"
                 default: return false
                 }
             }) { parts.append((1.5, "you said you want \(m.phrase)")) }
@@ -304,6 +313,9 @@ struct Recommender {
                 case .slowCozy: return p.category == .coffee || p.category == .sweet
                 case .wellness: return p.category == .outdoors
                 case .sideQuests: return p.category == .shops
+                case .music: return p.kind == "live music" || p.kind == "jazz"
+                case .beach: return p.kind == "beach" || p.kind == "beach club"
+                case .trips: return false
                 case .scene: return p.scene
                 }
             }) { parts.append((1.3, "your best weeks have a lot of \(b.title.lowercased())")) }
