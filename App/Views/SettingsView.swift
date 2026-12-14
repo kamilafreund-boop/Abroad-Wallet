@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
 
 struct SettingsView: View {
@@ -72,9 +73,49 @@ struct SettingsView: View {
                         .tint(Theme.brassFill)
                         .padding(.vertical, 8)
                     }
+                    group("Smarter suggestions") {
+                        Toggle(isOn: Binding(get: { store.data.settings.learnFromPlaces == true }, set: { on in
+                            if on { Signals.shared.turnOnPlaces(store: store) } else { Signals.shared.turnOffPlaces(store: store) }
+                        })) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Learn from where I go")
+                                Text("With location set to Always, iOS tells the app when you've spent a while somewhere. Places it recognises teach your suggestions and the day planner, and it may ask how one was. Kept on this phone only.")
+                                    .font(.caption).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .tint(Theme.brassFill)
+                        .padding(.vertical, 8)
+                        if store.data.settings.learnFromPlaces == true && !Signals.shared.visitsActive {
+                            Button {
+                                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                            } label: {
+                                Text("Location isn't set to Always yet, so it can't notice stops. Open iOS Settings to change it.")
+                                    .font(.caption).multilineTextAlignment(.leading)
+                            }
+                            .buttonStyle(QuietButtonStyle())
+                            .padding(.bottom, 8)
+                        }
+                        Hairline()
+                        Toggle(isOn: Binding(get: { store.data.settings.useCalendar == true }, set: { on in
+                            if on { Task { await Signals.shared.turnOnCalendar(store: store) } } else { store.data.settings.useCalendar = false }
+                        })) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Plan around my calendar")
+                                Text("Plan my day leaves room for your classes and plans. Events are read on this phone and never stored or sent.")
+                                    .font(.caption).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .tint(Theme.brassFill)
+                        .padding(.vertical, 8)
+                        if (store.data.detectedVisits ?? []).isEmpty == false {
+                            Button("Forget the places it noticed") { store.data.detectedVisits = [] }
+                                .buttonStyle(QuietButtonStyle(tint: Theme.inkSoft))
+                                .padding(.bottom, 8)
+                        }
+                    }
                     group("Data") { DataExportRows() }
                     group("Privacy") {
-                        Text("Everything you enter lives only on this phone: no account, no analytics, no tracking. The app makes no network requests; every city's place data ships inside it, so it works offline. Links out, such as Google Maps, open only when you tap them.")
+                        Text("Everything you enter lives only on this phone: no account, no analytics, no tracking. Location and calendar are off unless you turn them on above, and what they show stays on this phone too. The app makes no network requests; every city's place data ships inside it, so it works offline. Links out, such as Google Maps, open only when you tap them.")
                             .font(.footnote).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
                             .padding(.vertical, 8)
                     }

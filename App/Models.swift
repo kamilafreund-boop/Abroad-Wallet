@@ -256,6 +256,10 @@ struct PlanItem: Codable, Identifiable, Hashable {
     var slowDay = false
     var done = false
     var sample = false
+    /// Set on stops made by "Plan my day". Optional so older saved data still loads.
+    var fullDay: Bool?
+    /// The DaySlot a "Plan my day" stop fills (breakfast, lunch, drinks…).
+    var slot: String?
 }
 
 struct JournalEntry: Codable, Identifiable, Hashable {
@@ -357,6 +361,10 @@ struct Settings: Codable, Hashable {
     var reminders = false
     var appearance: Appearance = .system
     var onboarded = false
+    /// Opt-in: learn from places the phone notices you spend time at. Optional so older data loads.
+    var learnFromPlaces: Bool?
+    /// Opt-in: plan days around the events in the phone's calendar.
+    var useCalendar: Bool?
 }
 
 struct AppData: Codable {
@@ -379,6 +387,10 @@ struct AppData: Codable {
     var trips: [Trip] = []
     var cityRequests: [String] = []
     var hasSample = false
+    /// What the user finished, swapped or removed from planned days; the recommender learns from it.
+    var planFeedback: [PlanFeedback]?
+    /// Stops the phone noticed (only when "Learn from where I go" is on).
+    var detectedVisits: [DetectedVisit]?
 }
 
 // MARK: - Firsts

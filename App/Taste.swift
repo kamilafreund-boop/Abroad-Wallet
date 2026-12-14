@@ -287,6 +287,25 @@ struct LearnedTaste {
             }
             signal += 1
         }
+        // planned days: a finished stop counts for it, a swapped or removed one against it
+        for f in data.planFeedback ?? [] where f.cityId == cityId {
+            let w: Double = f.outcome == .done ? 1.2 : (f.outcome == .swapped ? -0.5 : -0.8)
+            cat[f.category, default: 0] += w * 0.6
+            kinds[f.kind, default: 0] += w
+            if f.area >= 0 { areas[f.area, default: 0] += w * 0.4 }
+            signal += 1
+        }
+        // places the phone noticed you spending time at (only if "Learn from where I go" is on);
+        // a longer stay counts for more, and a stop you also rated by hand isn't counted twice
+        for d in data.detectedVisits ?? [] where d.cityId == cityId && d.notMe != true {
+            guard let pid = d.placeId, let c = d.category, let k = d.kind else { continue }
+            if data.visits.contains(where: { $0.placeId == pid && abs($0.date.timeIntervalSince(d.arrival)) < 12 * 3600 }) { continue }
+            let w = d.minutes >= 45 ? 1.0 : 0.6
+            cat[c, default: 0] += w * 0.8
+            kinds[k, default: 0] += w
+            if let a = d.area, a >= 0 { areas[a, default: 0] += w * 0.5 }
+            signal += 1
+        }
         for e in data.expenses where e.placeId != nil {
             if let id = e.placeId, let p = places[id] { cat[p.category, default: 0] += 0.5 }
         }
