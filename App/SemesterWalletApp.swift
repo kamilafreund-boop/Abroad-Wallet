@@ -6,6 +6,11 @@ struct SemesterWalletApp: App {
     @State private var cities = CityStore()
     @Environment(\.scenePhase) private var scenePhase
 
+    init() {
+        // set up early so a visit iOS reports while the app is closed isn't missed
+        _ = Signals.shared
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -16,12 +21,14 @@ struct SemesterWalletApp: App {
                 .onOpenURL { url in
                     if let p = SharePayload.decode(url) { store.pendingShare = p }
                 }
+                .task { Signals.shared.connect(store: store) }
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .background, .inactive: store.flush()
             case .active:
                 Task { await Reminders.refresh(store: store, ctx: Ctx(store, cities)) }
+                if let city = cities.city { Signals.shared.resolve(city: city) }
             @unknown default: break
             }
         }
@@ -158,6 +165,7 @@ struct RootView: View {
         var byName: [String: Int] = [:]
         for (i, a) in city.areas.enumerated() { byName[a.n] = i }
         store.areaIndexByName = byName
+        Signals.shared.resolve(city: city)
         if store.loadSampleWhenReady {
             store.loadSampleWhenReady = false
             let clock = CityClock(tz: city.timeZone)

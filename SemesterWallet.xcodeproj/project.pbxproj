@@ -19,6 +19,7 @@
 		4DA58208717968A4E9469FF5 /* Taste.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FCCC9F9B112866D4BCD83BE /* Taste.swift */; };
 		581C152BF40449B5F20BC4A4 /* Recommender.swift in Sources */ = {isa = PBXBuildFile; fileRef = A749AE070D7704B184C191B2 /* Recommender.swift */; };
 		34D37C323818C15DDB8997FA /* DayPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1714DC9E21A5AC5096E0AB34 /* DayPlanner.swift */; };
+		D22F002FBA5DBDB459AFF25D /* Signals.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5BEA00451D6C025784CDDF /* Signals.swift */; };
 		6F9CCC6C580C52CCC165AA6E /* Share.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A2F44B71F237CA0A02D92BC /* Share.swift */; };
 		816169E852D605D360EFF798 /* Stores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 649E17CFA65220FD016FA836 /* Stores.swift */; };
 		84A5C35F1CDC16402ABCCEB9 /* PlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55578C1ECA57D4A3B939496D /* PlanView.swift */; };
@@ -61,6 +62,7 @@
 		A4E566D533C2168AFBF1A2FA /* Time.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Time.swift; sourceTree = "<group>"; };
 		A749AE070D7704B184C191B2 /* Recommender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recommender.swift; sourceTree = "<group>"; };
 		1714DC9E21A5AC5096E0AB34 /* DayPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayPlanner.swift; sourceTree = "<group>"; };
+		BC5BEA00451D6C025784CDDF /* Signals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Signals.swift; sourceTree = "<group>"; };
 		BA23D2D10FFAA8AC63FECA77 /* PlaceDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceDetailView.swift; sourceTree = "<group>"; };
 		C5BB70E88B7EC8F858520A3B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		CA1275BEF577F50E3FB68EB8 /* TripsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripsView.swift; sourceTree = "<group>"; };
@@ -98,6 +100,7 @@
 				15B33144CB22987D54D67C95 /* Models.swift */,
 				04955BCBABFEF207AA302270 /* Money.swift */,
 				1714DC9E21A5AC5096E0AB34 /* DayPlanner.swift */,
+				BC5BEA00451D6C025784CDDF /* Signals.swift */,
 				A749AE070D7704B184C191B2 /* Recommender.swift */,
 				76D1160FC7187FE924EAA40A /* SampleData.swift */,
 				419F7B8676BC35E7712B3CBD /* SemesterWalletApp.swift */,
@@ -216,6 +219,7 @@
 				1BBFA71234E17E58C1FE6778 /* RecapView.swift in Sources */,
 				581C152BF40449B5F20BC4A4 /* Recommender.swift in Sources */,
 				34D37C323818C15DDB8997FA /* DayPlanner.swift in Sources */,
+				D22F002FBA5DBDB459AFF25D /* Signals.swift in Sources */,
 				9A91A9A7705BE9878E4F3405 /* SampleData.swift in Sources */,
 				49B7B23252499C60586EFCF8 /* SemesterWalletApp.swift in Sources */,
 				15602F7D7C0220C9B903A8A1 /* SettingsView.swift in Sources */,

@@ -37,6 +37,12 @@
 	<array>
 		<string>comgooglemaps</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Semester Wallet uses your location to notice the places you spend time at, so its suggestions learn what you like. It stays on this phone.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Allow "Always" so Semester Wallet can notice the cafés, restaurants and bars you spend time at, even when the app is closed, and learn from them. Nothing leaves this phone.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Semester Wallet reads your calendar so Plan my day can work around your classes and plans. Events are never stored or sent anywhere.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

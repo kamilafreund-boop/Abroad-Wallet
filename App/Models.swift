@@ -361,6 +361,10 @@ struct Settings: Codable, Hashable {
     var reminders = false
     var appearance: Appearance = .system
     var onboarded = false
+    /// Opt-in: learn from places the phone notices you spend time at. Optional so older data loads.
+    var learnFromPlaces: Bool?
+    /// Opt-in: plan days around the events in the phone's calendar.
+    var useCalendar: Bool?
 }
 
 struct AppData: Codable {
@@ -385,6 +389,8 @@ struct AppData: Codable {
     var hasSample = false
     /// What the user finished, swapped or removed from planned days; the recommender learns from it.
     var planFeedback: [PlanFeedback]?
+    /// Stops the phone noticed (only when "Learn from where I go" is on).
+    var detectedVisits: [DetectedVisit]?
 }
 
 // MARK: - Firsts

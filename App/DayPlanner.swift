@@ -93,6 +93,12 @@ struct LearnedHabits {
             if m < 5 * 60 { m += 1440 }   // a club at 01:00 belongs to the night before
             if let s = slot(for: v.category, kind: v.kind, minute: m) { times[s, default: []].append(m) }
         }
+        for d in data.detectedVisits ?? [] where d.cityId == cityId && d.notMe != true {
+            guard let c = d.category, let k = d.kind else { continue }
+            var m = CityClock(tz: tz, now: d.arrival).minuteOfDay
+            if m < 5 * 60 { m += 1440 }
+            if let s = slot(for: c, kind: k, minute: m) { times[s, default: []].append(m) }
+        }
         for f in data.planFeedback ?? [] where f.cityId == cityId && f.outcome == .done {
             let s = f.slot.flatMap(DaySlot.init(rawValue:)) ?? slot(for: f.category, kind: f.kind, minute: f.minute)
             if let s { times[s, default: []].append(f.minute) }
@@ -299,6 +305,11 @@ struct DayPlanner {
                     avoid: Set<String>, avoidCategories: Set<PlaceCategory> = [], vary: Bool = false) -> [(Place, Double)] {
         let wd = weekday(day)
         let saved = Set(data.saved.filter { $0.cityId == city.id }.map(\.placeId))
+        // places the phone noticed you going back to: your regular café, your usual bar
+        var noticed: [String: Int] = [:]
+        for d in data.detectedVisits ?? [] where d.cityId == city.id && d.notMe != true {
+            if let id = d.placeId { noticed[id, default: 0] += 1 }
+        }
         let skip = blocked.union(avoid)
         let reach = slot == .late || slot == .sunset ? 45 : (slot == .night ? 30 : 25)
         var pool: [Place] = []
@@ -315,6 +326,7 @@ struct DayPlanner {
             if saved.contains(p.id) { s += 0.12 }
             if (slot == .breakfast || slot == .pause) && rec.data.visits.contains(where: { $0.placeId == p.id && $0.rating == .loved }) { s += 0.05 }
             if slot == .lunch && p.price >= 3 { s -= 0.08 }
+            if let n = noticed[p.id], n >= 2, slot == .breakfast || slot == .pause || slot == .night { s += min(0.1, 0.03 * Double(n)) }
             if Self.isOpen(p, weekday: wd, minute: minute + 15) == true { s += 0.03 }
             if vary { s += Double.random(in: 0...0.07) }
             return (p, s)
@@ -324,6 +336,8 @@ struct DayPlanner {
 
     private func reason(_ p: Place, slot: DaySlot) -> String {
         if data.saved.contains(where: { $0.placeId == p.id }) { return "It's on your Want list." }
+        let times = (data.detectedVisits ?? []).filter { $0.placeId == p.id && $0.notMe != true }.count
+        if times >= 2 { return "You keep going back here." }
         return rec.reason(p, mode: .everyday, context: .forYou)
     }
 

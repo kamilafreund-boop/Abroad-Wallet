@@ -30,6 +30,7 @@ struct PlanView: View {
                 dayStrip(ctx, day: day)
                 timeline(ctx, day: day)
                 Hairline()
+                if day == ctx.clock.todayKey { noticedCard(ctx) }
                 if day == ctx.clock.todayKey { tonight(ctx); Hairline() }
                 if day == ctx.clock.todayKey && showCheckIn(ctx) { checkIn(ctx); Hairline() }
                 if day >= ctx.clock.todayKey { fullDay(ctx, day: day); Hairline() }
@@ -450,6 +451,7 @@ struct PlanView: View {
         store.data.plan.removeAll { $0.day == day && $0.fullDay == true }
         var busy: [(Int, Int)] = store.data.plan.filter { $0.day == day }.map { ($0.start, $0.end) }
         busy += store.data.events.filter { $0.day == day }.map { ($0.start, $0.end ?? $0.start + 90) }
+        busy += Signals.shared.busy(day: day, clock: ctx.clock)
         let from: Int? = day == ctx.clock.todayKey ? ctx.clock.minuteOfDay : nil
         let stops = planner.plan(day: day, pace: dayPace, nightOut: nightOut, from: from, busy: busy, vary: vary)
         store.data.plan.append(contentsOf: stops.map { st in
@@ -536,7 +538,64 @@ struct PlanView: View {
                 Text("Tap ··· on a stop in the timeline to swap it, mark it done or remove it.")
                     .font(.caption).foregroundStyle(Theme.inkSoft)
             }
+            let calendarCount = Signals.shared.busy(day: day, clock: ctx.clock).count
+            if calendarCount > 0 {
+                Label(calendarCount == 1 ? "Working around 1 thing in your calendar." : "Working around \(calendarCount) things in your calendar.", systemImage: "calendar")
+                    .font(.caption).foregroundStyle(Theme.inkSoft)
+            }
+            smarterPrompt
             Text(learningLine(ctx)).font(.caption).foregroundStyle(Theme.brass).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// Asks once whether it may learn from location and plan around the calendar.
+    @ViewBuilder
+    private var smarterPrompt: some View {
+        let s = store.data.settings
+        if s.learnFromPlaces == nil || s.useCalendar == nil {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Make it smarter").font(.system(.subheadline, weight: .semibold)).foregroundStyle(Theme.ink)
+                Text("Let it notice the places you spend time at, so suggestions learn without you logging anything, and plan around what's in your calendar. Both stay on this phone.")
+                    .font(.caption).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
+                FlowLayout(spacing: 8) {
+                    if s.learnFromPlaces == nil {
+                        Chip(title: "Use my location", icon: "location", selected: false) { Signals.shared.turnOnPlaces(store: store) }
+                    }
+                    if s.useCalendar == nil {
+                        Chip(title: "Use my calendar", icon: "calendar", selected: false) { Task { await Signals.shared.turnOnCalendar(store: store) } }
+                    }
+                    Chip(title: "Not now", selected: false) {
+                        if store.data.settings.learnFromPlaces == nil { store.data.settings.learnFromPlaces = false }
+                        if store.data.settings.useCalendar == nil { store.data.settings.useCalendar = false }
+                    }
+                }
+            }
+            .padding(12)
+            .background(RoundedRectangle(cornerRadius: 6).strokeBorder(Theme.rule, lineWidth: 0.75))
+        }
+    }
+
+    // MARK: Noticed: "How was it?"
+
+    @ViewBuilder
+    private func noticedCard(_ ctx: Ctx) -> some View {
+        if let city = ctx.city, let v = store.visitToAsk(cityId: city.id), let pid = v.placeId, let place = cities.places[pid] {
+            let key = ctx.clock.dayKey(v.arrival)
+            let when = key == ctx.clock.todayKey ? "today" : (key == ctx.clock.addDays(-1, toKey: ctx.clock.todayKey) ? "yesterday" : "on " + ctx.clock.dayTitle(key))
+            SectionBlock(kicker: "Noticed", title: "How was \(place.name)?") {
+                Text("You spent about \(v.minutes) minutes there \(when). A quick rating sharpens what it suggests.")
+                    .font(.subheadline).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
+                FlowLayout(spacing: 8) {
+                    ForEach(Rating.allCases, id: \.self) { r in
+                        Chip(title: r.title, icon: r.icon, selected: false) {
+                            store.recordVisit(place, cityId: city.id, rating: r, date: v.arrival, areaCount: city.areas.count)
+                            store.markDetected(v.id, notMe: false)
+                        }
+                    }
+                    Chip(title: "Wasn't me", selected: false) { store.markDetected(v.id, notMe: true) }
+                }
+            }
+            Hairline()
         }
     }
 
