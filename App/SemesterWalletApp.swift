@@ -107,7 +107,6 @@ struct RootView: View {
                         switch tab.wrappedValue {
                         case .plan: PlanView()
                         case .discover: DiscoverView()
-                        case .lists: ListsView()
                         case .money: MoneyView()
                         }
                     }

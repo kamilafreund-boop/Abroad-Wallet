@@ -4,6 +4,7 @@ struct PlanView: View {
     @Environment(AppStore.self) private var store
     @Environment(CityStore.self) private var cities
     @Environment(\.openPlace) private var openPlace
+    @State private var showMore = false
     @State private var selectedDay: String?
     @State private var showAdd = false
     @State private var memoryDraft: JournalDraft?
@@ -28,20 +29,41 @@ struct PlanView: View {
                         .padding(.bottom, -8) // the drawing fades out at its foot; let "Today" sit closer
                 }
                 dayStrip(ctx, day: day)
+                if day == ctx.clock.todayKey { DailyPickCard(); Hairline() }
                 timeline(ctx, day: day)
                 Hairline()
+                // things that only show up when they're relevant
                 if day == ctx.clock.todayKey { noticedCard(ctx) }
-                if day == ctx.clock.todayKey { tonight(ctx); Hairline() }
                 if day == ctx.clock.todayKey && showCheckIn(ctx) { checkIn(ctx); Hairline() }
                 if day >= ctx.clock.todayKey { fullDay(ctx, day: day); Hairline() }
-                slowDay(ctx)
-                Hairline()
-                SideQuestsSection()
-                Hairline()
-                season(ctx)
-                Hairline()
-                weekends(ctx)
-                OSMCredit().padding(.horizontal, 20).padding(.bottom, 24)
+                if day == ctx.clock.todayKey { StreakStrip(); Hairline() }
+                // everything else waits behind one button, so Today stays calm
+                Button {
+                    withAnimation(.calm) { showMore.toggle() }
+                } label: {
+                    HStack {
+                        Text(showMore ? "Fewer ideas" : "More ideas for this week")
+                            .font(.system(.body, weight: .medium))
+                        Spacer()
+                        Image(systemName: showMore ? "chevron.up" : "chevron.down").font(.footnote)
+                    }
+                    .foregroundStyle(Theme.ink)
+                    .padding(.horizontal, 20)
+                    .frame(minHeight: 52)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(showMore ? "Hides extra ideas" : "Shows what's on now, a slow day, the season and weekends left")
+                if showMore {
+                    Hairline()
+                    if day == ctx.clock.todayKey { tonight(ctx); Hairline() }
+                    slowDay(ctx)
+                    Hairline()
+                    season(ctx)
+                    Hairline()
+                    weekends(ctx)
+                }
+                OSMCredit().padding(.horizontal, 20).padding(.vertical, 24)
             }
         }
         .scrollIndicators(.hidden)

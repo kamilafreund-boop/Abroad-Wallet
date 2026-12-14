@@ -70,13 +70,12 @@ struct TopBar: View {
 // MARK: - Tab bar, in thumb reach
 
 enum AppTab: String, CaseIterable, Identifiable {
-    case plan, discover, lists, money
+    case plan, discover, money
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .plan: return "Plan"
-        case .discover: return "Discover"
-        case .lists: return "Lists"
+        case .plan: return "Today"
+        case .discover: return "Explore"
         case .money: return "Money"
         }
     }
@@ -103,9 +102,10 @@ struct TabBar: View {
                                 .scaledToFit()
                                 .frame(width: 22, height: 22)
                                 .accessibilityHidden(true)
-                            Text(t.title).font(.system(size: 10.5, weight: on ? .semibold : .regular)).tracking(0.3)
+                            Text(t.title).font(.system(.caption, weight: on ? .semibold : .regular)).tracking(0.3)
+                                .lineLimit(1).minimumScaleFactor(0.8)
                         }
-                        .foregroundStyle(on ? Theme.ink : Theme.inkFaint)
+                        .foregroundStyle(on ? Theme.ink : Theme.inkSoft)
                         .frame(maxWidth: .infinity, minHeight: 52)
                         .contentShape(Rectangle())
                     }
