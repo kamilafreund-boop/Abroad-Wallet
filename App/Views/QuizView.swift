@@ -32,7 +32,7 @@ struct QuizView: View {
                     Button("Skip") { advance() }.buttonStyle(QuietButtonStyle(tint: Theme.inkSoft)).padding(.trailing, 12)
                 }
                 .padding(.horizontal, 8)
-                GeometryReader { g in Rectangle().fill(Theme.brassFill).frame(width: g.size.width * CGFloat(q + 1) / CGFloat(count), height: 1.5) }
+                GeometryReader { g in Rectangle().fill(Theme.accentFill).frame(width: g.size.width * CGFloat(q + 1) / CGFloat(count), height: 1.5) }
                     .frame(height: 1.5).background(Theme.rule)
             }
             ScrollView {
@@ -97,7 +97,7 @@ struct QuizView: View {
 
     private var intro: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Kicker("Taste quiz", color: Theme.brass)
+            Kicker("Taste quiz", color: Theme.accent)
             Text("Fifteen quick questions about how you actually spend your time.")
                 .font(.system(size: 32, design: .serif)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
             Text("About three minutes. Pick more than one answer where it fits; the more honest you are, the better your first suggestions. After that the app learns from what you rate, save, skip, finish and spend. All of it stays on this phone.")
@@ -124,7 +124,7 @@ struct QuizView: View {
         Button(action: action) {
             HStack(spacing: 14) {
                 Image(systemName: selected ? (multi ? "checkmark.square.fill" : "largecircle.fill.circle") : (multi ? "square" : "circle"))
-                    .font(.system(size: 20)).foregroundStyle(selected ? Theme.brass : Theme.ruleStrong)
+                    .font(.system(size: 20)).foregroundStyle(selected ? Theme.accent : Theme.ruleStrong)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.body).foregroundStyle(Theme.ink)
                     if let detail { Text(detail).font(.caption).foregroundStyle(Theme.inkSoft) }
@@ -184,7 +184,7 @@ struct QuizView: View {
                     Text("Favours places mapped as wheelchair accessible.").font(.caption).foregroundStyle(Theme.inkSoft)
                 }
             }
-            .tint(Theme.brassFill)
+            .tint(Theme.accentFill)
             .frame(minHeight: 60)
             Button { advance() } label: { Text("See my profile").frame(maxWidth: .infinity) }
                 .buttonStyle(InkButtonStyle()).padding(.top, 20)
@@ -203,7 +203,7 @@ struct QuizView: View {
 
     private func result(_ currency: String) -> some View {
         VStack(alignment: .leading, spacing: 18) {
-            Kicker("Your profile", color: Theme.brass)
+            Kicker("Your profile", color: Theme.accent)
             Text(p.summary(currency: currency)).font(.system(size: 30, design: .serif)).foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             Text(details).font(.subheadline).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)

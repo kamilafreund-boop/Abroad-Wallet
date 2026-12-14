@@ -1,10 +1,11 @@
 import SwiftUI
 import UIKit
 
-// Quietly editorial: warm paper in light mode, deep ink in dark mode, brass and oxblood
-// accents, hairline rules instead of borders, a serif for headings and numbers (New York)
-// and a grotesk for body text (SF Pro). Both palettes are designed, not inverted, and
-// every text colour below meets WCAG AA on its background.
+// Crisp and editorial: white paper and navy-black ink in light mode, deep navy in dark mode,
+// Klein Blue for accents, a rose wash with rose text for warm highlights, hairline rules
+// instead of borders, a serif for headings and numbers (New York) and a grotesk for body
+// text (SF Pro). Both palettes are designed, not inverted, and every text colour below
+// meets WCAG AA on its background.
 
 extension UIColor {
     convenience init(hex: UInt32, alpha: CGFloat = 1) {
@@ -22,21 +23,20 @@ extension Color {
 }
 
 enum Theme {
-    static let paper = Color.dynamic(0xF4EFE6, 0x14161B)
-    static let paperRaised = Color.dynamic(0xECE5D7, 0x1B1E24)
-    static let paperSunk = Color.dynamic(0xE6DECE, 0x0F1115)
-    static let ink = Color.dynamic(0x1D1B18, 0xECE5D8)
-    static let inkSoft = Color.dynamic(0x5A5348, 0xA9A194)
-    static let inkFaint = Color.dynamic(0x6F685B, 0x8F887B)
-    static let rule = Color.dynamic(0xD3C9B7, 0x30343C)
-    static let ruleStrong = Color.dynamic(0xB9AD97, 0x454A54)
-    static let brass = Color.dynamic(0x7A5A22, 0xC9A45C)
-    static let brassFill = Color.dynamic(0xB08A45, 0xB8954F)
-    static let brassWash = Color.dynamic(0xEADFC6, 0x2A2619)
-    static let oxblood = Color.dynamic(0x7C2D2D, 0xD98080)
-    static let oxbloodWash = Color.dynamic(0xF0DCD6, 0x33201F)
+    static let paper = Color.dynamic(0xFFFFFF, 0x0A0F1E)          // background
+    static let paperRaised = Color.dynamic(0xF4F5F7, 0x121A2E)    // sections
+    static let paperSunk = Color.dynamic(0xECEEF2, 0x070B16)
+    static let ink = Color.dynamic(0x0B1533, 0xEEF0F6)            // text (navy-black)
+    static let inkSoft = Color.dynamic(0x5B6275, 0xA3AABC)        // secondary text
+    static let inkFaint = Color.dynamic(0x656C80, 0x8D94A8)
+    static let rule = Color.dynamic(0xE3E6EC, 0x222A40)           // lines
+    static let ruleStrong = Color.dynamic(0xC5CBD6, 0x39425C)
+    static let accent = Color.dynamic(0x002FA7, 0x8EA6FF)         // Klein Blue
+    static let accentFill = Color.dynamic(0x002FA7, 0x5B7CFF)
+    static let roseWash = Color.dynamic(0xF6E3E1, 0x3A2229)
+    static let rose = Color.dynamic(0x8A3446, 0xF0A9B6)           // rose text; also warnings
     static let positive = Color.dynamic(0x3B6532, 0x93C287)
-    static let onAccent = Color.dynamic(0xFBF8F2, 0x14161B)
+    static let onAccent = Color.dynamic(0xFFFFFF, 0x0A0F1E)
 }
 
 // MARK: - Type
@@ -175,6 +175,7 @@ struct CategoryTile: View {
 struct InkButtonStyle: ButtonStyle {
     var filled = true
     var tint: Color = Theme.ink
+    @Environment(\.isEnabled) private var isEnabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(.subheadline, weight: .semibold))
@@ -188,13 +189,13 @@ struct InkButtonStyle: ButtonStyle {
                     RoundedRectangle(cornerRadius: 2, style: .continuous).strokeBorder(tint.opacity(0.85), lineWidth: 1)
                 }
             }
-            .opacity(configuration.isPressed ? 0.75 : 1)
+            .opacity(!isEnabled ? 0.4 : configuration.isPressed ? 0.75 : 1)
             .contentShape(Rectangle())
     }
 }
 
 struct QuietButtonStyle: ButtonStyle {
-    var tint: Color = Theme.brass
+    var tint: Color = Theme.accent
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(.subheadline, weight: .medium))
@@ -236,7 +237,7 @@ struct Chip: View {
 struct Badge: View {
     let text: String
     var icon: String? = nil
-    var tint: Color = Theme.brass
+    var tint: Color = Theme.accent
     var body: some View {
         HStack(spacing: 3) {
             if let icon { Image(systemName: icon).font(.system(size: 9, weight: .semibold)) }

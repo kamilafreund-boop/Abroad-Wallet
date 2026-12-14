@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct SemesterWalletApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var store = AppStore()
     @State private var cities = CityStore()
     @Environment(\.scenePhase) private var scenePhase
@@ -17,13 +18,14 @@ struct SemesterWalletApp: App {
                 .environment(store)
                 .environment(cities)
                 .preferredColorScheme(store.data.settings.appearance.scheme)
-                .tint(Theme.brass)
+                .tint(Theme.accent)
                 .onOpenURL { url in
                     if let p = SharePayload.decode(url) { store.pendingShare = p }
                 }
                 .task { Signals.shared.connect(store: store) }
                 .task { await Deals.refreshIfNeeded() }
                 .task { await Sync.shared.connect(store: store) }
+                .task { await Groups.shared.connect(store: store) }
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
@@ -34,6 +36,7 @@ struct SemesterWalletApp: App {
             case .active:
                 Task { await Reminders.refresh(store: store, ctx: Ctx(store, cities)) }
                 Task { await Sync.shared.sync() }
+                Task { await Groups.shared.syncIfUsed() }
                 if let city = cities.city { Signals.shared.resolve(city: city) }
             @unknown default: break
             }
@@ -99,7 +102,7 @@ struct RootView: View {
     private var main: some View {
         let ctx = Ctx(store, cities)
         return VStack(spacing: 0) {
-            TopBar(ctx: ctx, onMoney: { tab.wrappedValue = .money }, onSettings: { showSettings = true }, onConvert: { showConverter = true })
+            TopBar(ctx: ctx, onMoney: { tab.wrappedValue = .money }, onYou: { showSettings = true }, onConvert: { showConverter = true })
             if store.data.hasSample {
                 SampleBanner { confirmClear = true }
             }
@@ -111,6 +114,7 @@ struct RootView: View {
                         switch tab.wrappedValue {
                         case .plan: PlanView()
                         case .discover: DiscoverView()
+                        case .groups: GroupsTab()
                         case .money: MoneyView()
                         }
                     }
@@ -140,7 +144,8 @@ struct RootView: View {
                 .environment(\.openPlace, OpenPlaceAction { opened = PlaceRef(place: $0) })
                 .presentationDragIndicator(.visible)
         }
-        .sheet(isPresented: $showSettings) { SettingsView() }
+        .sheet(isPresented: $showSettings) { YouView() }
+        .sheet(item: Binding(get: { Groups.shared.presented }, set: { Groups.shared.presented = $0 })) { GroupSheet(zone: $0.zone) }
         .sheet(isPresented: $showConverter) { ConverterSheet().presentationDetents([.medium, .large]) }
         .sheet(item: Binding(get: { store.pendingShare }, set: { store.pendingShare = $0 })) { p in
             ImportedShareView(payload: p)

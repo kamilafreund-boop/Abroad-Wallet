@@ -70,7 +70,7 @@ struct SettingsView: View {
                                     .font(.caption).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
                             }
                         }
-                        .tint(Theme.brassFill)
+                        .tint(Theme.accentFill)
                         .padding(.vertical, 8)
                     }
                     group("Smarter suggestions") {
@@ -83,7 +83,7 @@ struct SettingsView: View {
                                     .font(.caption).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
                             }
                         }
-                        .tint(Theme.brassFill)
+                        .tint(Theme.accentFill)
                         .padding(.vertical, 8)
                         if store.data.settings.learnFromPlaces == true && !Signals.shared.visitsActive {
                             Button {
@@ -105,7 +105,7 @@ struct SettingsView: View {
                                     .font(.caption).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
                             }
                         }
-                        .tint(Theme.brassFill)
+                        .tint(Theme.accentFill)
                         .padding(.vertical, 8)
                         if (store.data.detectedVisits ?? []).isEmpty == false {
                             Button("Forget the places it noticed") { store.data.detectedVisits = [] }
@@ -117,15 +117,15 @@ struct SettingsView: View {
                     group("Data") { DataExportRows() }
                     group("Privacy") {
                         Text(GoogleAuth.isConfigured
-                             ? "Everything you enter lives on this phone: no analytics, no tracking, and no account unless you sign in. Signed in with Apple or Google, your semester also syncs through your own iCloud, encrypted on the phone so only your devices can read it. Google only learns that you signed in, and nothing comes to us. Location is used only when you tap Show where I am on Explore's map or turn on Learn from where I go, and calendar only if you turn it on; what they show stays on this phone, even when you sync. Apart from signing in, iCloud sync, a once-a-day check for the newest student deals and the street map on Explore's Map, which Apple Maps draws for the area on screen, the app makes no network requests; every city's place data ships inside it, so the rest works offline. Links out, such as Google Maps, open only when you tap them."
-                             : "Everything you enter lives on this phone: no analytics, no tracking, and no account unless you sign in. Signed in, your semester also syncs through your own iCloud, encrypted on the phone so only your devices can read it; nothing comes to us. Location is used only when you tap Show where I am on Explore's map or turn on Learn from where I go, and calendar only if you turn it on; what they show stays on this phone, even when you sync. Apart from iCloud sync, a once-a-day check for the newest student deals and the street map on Explore's Map, which Apple Maps draws for the area on screen, the app makes no network requests; every city's place data ships inside it, so the rest works offline. Links out, such as Google Maps, open only when you tap them.")
+                             ? "Everything you enter lives on this phone: no analytics, no tracking, and no account unless you sign in. Signed in with Apple or Google, your semester also syncs through your own iCloud, encrypted on the phone so only your devices can read it. Google only learns that you signed in, and nothing comes to us. If you make or join a group, your profile and what you add to it go to the people in that group through iCloud, encrypted so only they can read it; anyone with its invite link can join. Inviting from Contacts uses Apple's contact picker, so the app sees only the people you pick, just to address the message you send, and keeps nothing. Location is used only when you tap Show where I am on Explore's map or turn on Learn from where I go, and calendar only if you turn it on; what they show stays on this phone, even when you sync. Apart from signing in, iCloud sync and groups, a once-a-day check for the newest student deals and the street map on Explore's Map, which Apple Maps draws for the area on screen, the app makes no network requests; every city's place data ships inside it, so the rest works offline. Links out, such as Google Maps, open only when you tap them."
+                             : "Everything you enter lives on this phone: no analytics, no tracking, and no account unless you sign in. Signed in, your semester also syncs through your own iCloud, encrypted on the phone so only your devices can read it; nothing comes to us. If you make or join a group, your profile and what you add to it go to the people in that group through iCloud, encrypted so only they can read it; anyone with its invite link can join. Inviting from Contacts uses Apple's contact picker, so the app sees only the people you pick, just to address the message you send, and keeps nothing. Location is used only when you tap Show where I am on Explore's map or turn on Learn from where I go, and calendar only if you turn it on; what they show stays on this phone, even when you sync. Apart from iCloud sync and groups, a once-a-day check for the newest student deals and the street map on Explore's Map, which Apple Maps draws for the area on screen, the app makes no network requests; every city's place data ships inside it, so the rest works offline. Links out, such as Google Maps, open only when you tap them.")
                             .font(.footnote).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
                             .padding(.vertical, 8)
                     }
                     group("Credits") {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Place data © OpenStreetMap contributors, available under the Open Database Licence (ODbL).")
-                            Link("openstreetmap.org/copyright", destination: URL(string: "https://www.openstreetmap.org/copyright")!).foregroundStyle(Theme.brass)
+                            Link("openstreetmap.org/copyright", destination: URL(string: "https://www.openstreetmap.org/copyright")!).foregroundStyle(Theme.accent)
                             Text("Prices are estimates from typical costs per kind of place, scaled per city, never listed prices. Currency conversions use approximate reference rates (\(cities.index?.fxDate ?? "")) unless you set your own.")
                             Text("Data built \(ctx.city?.built ?? cities.index?.built ?? "").")
                         }
@@ -209,12 +209,12 @@ struct DataExportRows: View {
                 button("Start with my own (clear the sample)", icon: "sparkles") { confirmClear = true }
             }
             Hairline()
-            button("Erase everything", icon: "trash", tint: Theme.oxblood) { confirmErase = true }
+            button("Erase everything", icon: "trash", tint: Theme.rose) { confirmErase = true }
             Text(Sync.shared.isSignedIn
                  ? "A backup includes your journal photos. iCloud keeps a copy too while you're signed in."
                  : "A backup includes your journal photos, so a lost phone doesn't mean a lost semester. Keep it somewhere safe; unless you sign in to sync, it's the only copy outside this phone.")
                 .font(.caption).foregroundStyle(Theme.inkSoft).padding(.vertical, 8)
-            if let error { Text(error).font(.caption).foregroundStyle(Theme.oxblood) }
+            if let error { Text(error).font(.caption).foregroundStyle(Theme.rose) }
         }
         .sheet(item: $shareURL) { ActivityView(items: [$0.url]).presentationDetents([.medium, .large]) }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
@@ -249,8 +249,8 @@ struct DataExportRows: View {
             }
         } message: {
             Text(Sync.shared.isSignedIn
-                 ? "This deletes your budget, expenses, lists, journal and photos here and in iCloud, and signs you out. It can't be undone unless you have a backup."
-                 : "This deletes your budget, expenses, lists, journal and photos. It can't be undone unless you have a backup.")
+                 ? "This deletes your budget, expenses, lists, journal, photos and profile here and in iCloud, and signs you out. It can't be undone unless you have a backup. Groups you're in stay until you leave them."
+                 : "This deletes your budget, expenses, lists, journal, photos and profile. It can't be undone unless you have a backup. Groups you're in stay until you leave them.")
         }
     }
 

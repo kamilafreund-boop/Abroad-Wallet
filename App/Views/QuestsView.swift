@@ -24,7 +24,7 @@ struct SideQuestsSection: View {
                         HStack(alignment: .top, spacing: 12) {
                             Image(systemName: q.done ? "checkmark.circle.fill" : q.icon)
                                 .font(.system(size: 18))
-                                .foregroundStyle(q.done ? Theme.brass : Theme.inkSoft)
+                                .foregroundStyle(q.done ? Theme.accent : Theme.inkSoft)
                                 .frame(width: 26)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(q.title).font(.serif(.body, weight: .medium)).foregroundStyle(q.done ? Theme.inkSoft : Theme.ink)
@@ -65,10 +65,10 @@ struct SideQuestsSection: View {
     private func streakPill(_ icon: String, _ text: String, on: Bool) -> some View {
         Label(text, systemImage: icon)
             .font(.caption)
-            .foregroundStyle(on ? Theme.brass : Theme.inkSoft)
+            .foregroundStyle(on ? Theme.rose : Theme.inkSoft)
             .padding(.horizontal, 10)
             .frame(minHeight: 28)
-            .background(Capsule().fill(on ? Theme.brassWash : Color.clear))
+            .background(Capsule().fill(on ? Theme.roseWash : Color.clear))
             .overlay(Capsule().strokeBorder(on ? Color.clear : Theme.rule, lineWidth: 0.75))
     }
 
@@ -121,8 +121,8 @@ struct BingoSheet: View {
                                     .foregroundStyle(sq.done ? Theme.onAccent : Theme.ink)
                                     .padding(4)
                                     .frame(maxWidth: .infinity, minHeight: 64)
-                                    .background(RoundedRectangle(cornerRadius: 6).fill(sq.done ? Theme.brassFill : Theme.paperRaised))
-                                    .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(sq.manual ? Theme.brass : Color.clear, lineWidth: 1))
+                                    .background(RoundedRectangle(cornerRadius: 6).fill(sq.done ? Theme.accentFill : Theme.paperRaised))
+                                    .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(sq.manual ? Theme.accent : Color.clear, lineWidth: 1))
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel(sq.title)
@@ -135,9 +135,9 @@ struct BingoSheet: View {
                                 VStack(spacing: 6) {
                                     Image(systemName: b.icon)
                                         .font(.system(size: 22))
-                                        .foregroundStyle(b.earned ? Theme.brass : Theme.ruleStrong)
+                                        .foregroundStyle(b.earned ? Theme.rose : Theme.ruleStrong)
                                         .frame(width: 52, height: 52)
-                                        .background(Circle().fill(b.earned ? Theme.brassWash : Theme.paperSunk))
+                                        .background(Circle().fill(b.earned ? Theme.roseWash : Theme.paperSunk))
                                     Text(b.title).font(.caption.weight(.semibold)).foregroundStyle(b.earned ? Theme.ink : Theme.inkSoft)
                                         .multilineTextAlignment(.center)
                                     Text(b.detail).font(.caption2).foregroundStyle(Theme.inkSoft).multilineTextAlignment(.center)
@@ -183,7 +183,7 @@ struct StreakStrip: View {
                     HStack(alignment: .center, spacing: 12) {
                         Image(systemName: s.exploreWeeks > 0 ? "flame.fill" : "flame")
                             .font(.system(size: 26))
-                            .foregroundStyle(s.exploreWeeks > 0 ? Theme.brass : Theme.inkSoft)
+                            .foregroundStyle(s.exploreWeeks > 0 ? Theme.accent : Theme.inkSoft)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(title(s)).font(.serif(.title3)).foregroundStyle(Theme.ink)
                             Text(detail(s)).font(.footnote).foregroundStyle(Theme.inkSoft)
@@ -225,10 +225,10 @@ struct StreakStrip: View {
     private func pill(_ icon: String, _ text: String, on: Bool) -> some View {
         Label(text, systemImage: icon)
             .font(.caption)
-            .foregroundStyle(on ? Theme.brass : Theme.inkSoft)
+            .foregroundStyle(on ? Theme.rose : Theme.inkSoft)
             .padding(.horizontal, 10)
             .frame(minHeight: 28)
-            .background(Capsule().fill(on ? Theme.brassWash : Color.clear))
+            .background(Capsule().fill(on ? Theme.roseWash : Color.clear))
             .overlay(Capsule().strokeBorder(on ? Color.clear : Theme.rule, lineWidth: 0.75))
     }
 }
@@ -294,7 +294,7 @@ struct DailyPickCard: View {
             HStack(spacing: 14) {
                 Image(systemName: "envelope.fill")
                     .font(.system(size: 28))
-                    .foregroundStyle(Theme.brass)
+                    .foregroundStyle(Theme.rose)
                     .frame(width: 44)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Something new for today").font(.serif(.title3)).foregroundStyle(Theme.ink)
@@ -306,7 +306,7 @@ struct DailyPickCard: View {
             }
             .padding(16)
             .frame(maxWidth: .infinity, minHeight: 88, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 14).fill(Theme.brassWash))
+            .background(RoundedRectangle(cornerRadius: 14).fill(Theme.roseWash))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

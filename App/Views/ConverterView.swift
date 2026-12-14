@@ -65,7 +65,7 @@ struct ConverterSheet: View {
                         Text(MoneyFormat.string(amount * r, code: to, exact: true))
                             .font(.serif(.largeTitle, weight: .medium))
                             .monospacedDigit()
-                            .foregroundStyle(Theme.brass)
+                            .foregroundStyle(Theme.accent)
                             .lineLimit(1)
                             .minimumScaleFactor(0.5)
                         Spacer()

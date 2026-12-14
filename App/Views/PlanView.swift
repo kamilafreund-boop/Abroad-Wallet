@@ -15,6 +15,7 @@ struct PlanView: View {
     @State private var showAllFirsts = false
     @State private var dayPace: DayPace = .full
     @State private var nightOut = true
+    @State private var openGroup: GroupRef?
 
     var body: some View {
         let ctx = Ctx(store, cities)
@@ -71,6 +72,7 @@ struct PlanView: View {
         .sheet(isPresented: $showAdd) { AddPlanSheet(day: day).presentationDetents([.large]) }
         .sheet(item: $memoryDraft) { JournalEditor(draft: $0) }
         .sheet(isPresented: $showTrips) { TripsView() }
+        .sheet(item: $openGroup) { GroupSheet(zone: $0.zone) }
     }
 
     // MARK: Day strip (this week)
@@ -78,7 +80,7 @@ struct PlanView: View {
     private func dayStrip(_ ctx: Ctx, day: String) -> some View {
         let start = ctx.clock.weekStart(ctx.clock.now)
         let keys = (0..<7).map { ctx.clock.dayKey(ctx.clock.addDays($0, to: start)) }
-        let planned = Set(store.data.plan.map(\.day))
+        let planned = Set(store.data.plan.map(\.day)).union(Groups.shared.groups.flatMap { $0.plans.filter { $0.cityId == nil || $0.cityId == ctx.city?.id }.map(\.day) })
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 3) {
@@ -99,10 +101,10 @@ struct PlanView: View {
                         VStack(spacing: 4) {
                             Text(ctx.clock.format(d, "EEEEE")).font(.caption2).foregroundStyle(Theme.inkSoft)
                             Text(ctx.clock.format(d, "d")).font(.serif(.body, weight: on ? .semibold : .regular)).monospacedDigit()
-                                .foregroundStyle(on ? Theme.paper : (k == ctx.clock.todayKey ? Theme.brass : Theme.ink))
+                                .foregroundStyle(on ? Theme.paper : (k == ctx.clock.todayKey ? Theme.accent : Theme.ink))
                                 .frame(width: 32, height: 32)
                                 .background(Circle().fill(on ? Theme.ink : Color.clear))
-                            Circle().fill(planned.contains(k) ? Theme.brassFill : Color.clear).frame(width: 4, height: 4)
+                            Circle().fill(planned.contains(k) ? Theme.accentFill : Color.clear).frame(width: 4, height: 4)
                         }
                         .frame(maxWidth: .infinity, minHeight: 60)
                         .contentShape(Rectangle())
@@ -121,12 +123,14 @@ struct PlanView: View {
 
     private enum Entry: Identifiable {
         case item(PlanItem)
+        case group(GroupPlan, zone: String, name: String)
         case event(ProgramEvent)
         case sunset(Int, Place?)
         case free(Int, Int)
         var id: String {
             switch self {
             case .item(let i): return i.id.uuidString
+            case .group(let p, let zone, _): return "group-\(zone)-\(p.id)"
             case .event(let e): return e.id.uuidString
             case .sunset(let m, _): return "sunset\(m)"
             case .free(let a, let b): return "free\(a)-\(b)"
@@ -135,6 +139,7 @@ struct PlanView: View {
         var start: Int {
             switch self {
             case .item(let i): return i.start
+            case .group(let p, _, _): return p.start
             case .event(let e): return e.start
             case .sunset(let m, _): return m
             case .free(let a, _): return a
@@ -154,6 +159,12 @@ struct PlanView: View {
     private func entries(_ ctx: Ctx, day: String) -> [Entry] {
         var out: [Entry] = store.data.plan.filter { $0.day == day }.map { .item($0) }
         out += store.data.events.filter { $0.day == day }.map { .event($0) }
+        // plans made with friends in a group show up for everyone in it
+        for g in Groups.shared.sorted {
+            for p in g.plans where p.day == day && (p.cityId == nil || p.cityId == ctx.city?.id) {
+                out.append(.group(p, zone: g.zone, name: g.name))
+            }
+        }
         if let city = ctx.city, let date = ctx.clock.date(fromKey: day), day >= ctx.clock.todayKey,
            case .time(let t) = Sun.sunset(on: date.addingTimeInterval(12 * 3600), lat: city.centerLat, lon: city.centerLon, tz: city.timeZone) {
             out.append(.sunset(CityClock(tz: city.timeZone, now: t).minuteOfDay, sunsetSpot(ctx)))
@@ -162,6 +173,7 @@ struct PlanView: View {
         let busy = out.compactMap { e -> (Int, Int)? in
             switch e {
             case .item(let i): return (i.start, i.end)
+            case .group(let p, _, _): return (p.start, p.end)
             case .event(let ev): return (ev.start, ev.end ?? ev.start + 90)
             default: return nil
             }
@@ -252,6 +264,36 @@ struct PlanView: View {
             .contentShape(Rectangle())
             .onTapGesture { if let place { openPlace(place) } }
             .padding(.vertical, 8)
+        case .group(let p, let zone, let name):
+            let place = p.placeId.flatMap { cities.places[$0] }
+            let by = Groups.shared.group(zone)?.name(of: p.by, me: Groups.shared.me) ?? "Someone"
+            HStack(alignment: .top, spacing: 10) {
+                if let place { CategoryTile(category: place.category, size: 30) }
+                else {
+                    Image(systemName: p.wander ? "figure.walk" : "person.2")
+                        .font(.system(size: 13)).foregroundStyle(Theme.inkSoft).frame(width: 30, height: 30)
+                        .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Theme.rule, lineWidth: 0.5))
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(p.wander ? "Wander · \(p.areaName ?? "somewhere new")" : p.title)
+                        .font(.serif(.body, weight: .medium)).foregroundStyle(Theme.ink)
+                    Text("\(hhmm(p.start))–\(hhmm(p.end)) · with \(name) · added by \(by == "You" ? "you" : by)")
+                        .font(.footnote).foregroundStyle(Theme.accent)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                Menu {
+                    if let place { Button("Open place") { openPlace(place) } }
+                    Button("Open \(name)") { openGroup = GroupRef(zone: zone) }
+                    Button("Remove from the group's plan", role: .destructive) { Groups.shared.removePlan(p.id, from: zone) }
+                } label: {
+                    Image(systemName: "ellipsis").foregroundStyle(Theme.inkSoft).frame(width: 40, height: 40)
+                }
+                .accessibilityLabel("Options for \(p.title)")
+            }
+            .contentShape(Rectangle())
+            .onTapGesture { if let place { openPlace(place) } else { openGroup = GroupRef(zone: zone) } }
+            .padding(.vertical, 8)
         case .event(let ev):
             VStack(alignment: .leading, spacing: 2) {
                 Text(ev.title).font(.serif(.body, weight: .medium)).foregroundStyle(Theme.ink)
@@ -263,7 +305,7 @@ struct PlanView: View {
             Button { if let spot { openPlace(spot) } } label: {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
-                        Image(systemName: "sun.horizon").foregroundStyle(Theme.brass)
+                        Image(systemName: "sun.horizon").foregroundStyle(Theme.accent)
                         Text("Sunset \(hhmm(m))").font(.serif(.body, weight: .medium)).foregroundStyle(Theme.ink)
                     }
                     if let spot {
@@ -576,7 +618,7 @@ struct PlanView: View {
                     .font(.caption).foregroundStyle(Theme.inkSoft)
             }
             smarterPrompt
-            Text(learningLine(ctx)).font(.caption).foregroundStyle(Theme.brass).fixedSize(horizontal: false, vertical: true)
+            Text(learningLine(ctx)).font(.caption).foregroundStyle(Theme.accent).fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -699,7 +741,7 @@ struct PlanView: View {
                         } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
-                                    .font(.system(size: 20)).foregroundStyle(isDone ? Theme.brass : Theme.ruleStrong)
+                                    .font(.system(size: 20)).foregroundStyle(isDone ? Theme.accent : Theme.ruleStrong)
                                 Text(f.title).font(.subheadline).foregroundStyle(isDone ? Theme.inkSoft : Theme.ink)
                                 Spacer()
                             }
@@ -780,19 +822,45 @@ struct JournalDraft: Identifiable {
 
 struct AddPlanSheet: View {
     let day: String
+    /// Opened from a group: it plans for that group, on a day picked here.
+    let group: String?
     @Environment(AppStore.self) private var store
     @Environment(CityStore.self) private var cities
     @Environment(\.dismiss) private var dismiss
+    @State private var target: String?
+    @State private var pickedDay: String
     @State private var mode = 0
     @State private var time = Calendar.current.date(bySettingHour: 19, minute: 0, second: 0, of: Date()) ?? Date()
     @State private var title = ""
     @State private var area = 0
     @State private var query = ""
 
+    init(day: String, group: String? = nil) {
+        self.day = day
+        self.group = group
+        _target = State(initialValue: group)
+        _pickedDay = State(initialValue: day)
+    }
+
     var body: some View {
         let ctx = Ctx(store, cities)
         VStack(alignment: .leading, spacing: 0) {
-            SheetHeader(kicker: ctx.clock.dayTitle(day), title: "Add to the day") { dismiss() }
+            SheetHeader(kicker: group == nil ? ctx.clock.dayTitle(day) : Groups.shared.group(group ?? "")?.name ?? "Group",
+                        title: group == nil ? "Add to the day" : "Plan something together") { dismiss() }
+            if group != nil {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach((0..<21).map { ctx.clock.addDays($0, toKey: ctx.clock.todayKey) }, id: \.self) { k in
+                            let d = ctx.clock.date(fromKey: k) ?? Date()
+                            Chip(title: k == ctx.clock.todayKey ? "Today" : ctx.clock.format(d, "EEEd"), selected: pickedDay == k) { pickedDay = k }
+                        }
+                    }
+                    .padding(.horizontal, 20)
+                }
+                .padding(.top, 12)
+            } else {
+                PlanTargetPicker(target: $target).padding(.horizontal, 20)
+            }
             Picker("What", selection: $mode) {
                 Text("Saved").tag(0)
                 Text("Any place").tag(3)
@@ -808,7 +876,9 @@ struct AddPlanSheet: View {
                 VStack(alignment: .leading, spacing: 0) {
                     switch mode {
                     case 0:
-                        let saved = store.data.saved.filter { $0.cityId == store.cityId }.compactMap { cities.places[$0.placeId] }
+                        let listed = target.flatMap { Groups.shared.group($0) }?.places.filter { $0.cityId == store.cityId }.map(\.placeId) ?? []
+                        let mine = store.data.saved.filter { $0.cityId == store.cityId }.map(\.placeId)
+                        let saved = (listed + mine.filter { !listed.contains($0) }).compactMap { cities.places[$0] }
                         if saved.isEmpty { EmptyNote(title: "Nothing saved yet.", detail: "Save places from Discover and they'll show up here.") }
                         ForEach(saved) { p in
                             Button { add(.place, title: p.name, place: p) } label: { PlaceRow(place: p, ctx: ctx) }.buttonStyle(.plain)
@@ -874,6 +944,14 @@ struct AddPlanSheet: View {
     private func add(_ kind: PlanKind, title: String, place: Place? = nil, areaName: String? = nil) {
         let c = Calendar.current.dateComponents([.hour, .minute], from: time)
         let start = (c.hour ?? 19) * 60 + (c.minute ?? 0)
+        if let target, let me = Groups.shared.me {
+            Groups.shared.addPlan(GroupPlan(day: pickedDay, start: start, end: start + (kind == .wander ? 150 : 90), title: title, placeId: place?.id,
+                                            areaName: areaName ?? place.flatMap { cities.city?.areaName($0.area) }, cityId: store.cityId,
+                                            wander: kind == .wander, by: me), to: target)
+            if group == nil { store.moment = Moment(kicker: "Groups", title: "Added to \(Groups.shared.group(target)?.name ?? "the group")'s plan.") }
+            dismiss()
+            return
+        }
         store.addPlan(PlanItem(day: day, start: start, end: start + (kind == .wander ? 150 : 90), kind: kind, title: title, placeId: place?.id,
                                areaName: areaName ?? place.flatMap { cities.city?.areaName($0.area) }))
         dismiss()

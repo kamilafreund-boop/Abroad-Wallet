@@ -5,7 +5,7 @@ import SwiftUI
 struct TopBar: View {
     let ctx: Ctx
     var onMoney: () -> Void
-    var onSettings: () -> Void
+    var onYou: () -> Void
     var onConvert: (() -> Void)? = nil
 
     var body: some View {
@@ -31,7 +31,7 @@ struct TopBar: View {
                     Text(ctx.leftLabel)
                         .font(.serif(.title3, weight: .medium))
                         .monospacedDigit()
-                        .foregroundStyle(ctx.budget.left < 0 ? Theme.oxblood : Theme.ink)
+                        .foregroundStyle(ctx.budget.left < 0 ? Theme.rose : Theme.ink)
                     Text(ctx.budget.left < 0 ? "over this week" : "left this week")
                         .font(.caption2)
                         .foregroundStyle(Theme.inkSoft)
@@ -50,14 +50,13 @@ struct TopBar: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("Currency converter")
             }
-            Button(action: onSettings) {
-                Image(systemName: "slider.horizontal.3")
-                    .font(.system(size: 17, weight: .regular))
-                    .foregroundStyle(Theme.inkSoft)
+            Button(action: onYou) {
+                let me = ctx.store.data.me
+                Avatar(name: me?.name ?? "", photo: me?.photo, size: 30)
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Settings")
+            .accessibilityLabel("You: profile, groups and settings")
         }
         .padding(.leading, 20)
         .padding(.trailing, 8)
@@ -70,12 +69,13 @@ struct TopBar: View {
 // MARK: - Tab bar, in thumb reach
 
 enum AppTab: String, CaseIterable, Identifiable {
-    case plan, discover, money
+    case plan, discover, groups, money
     var id: String { rawValue }
     var title: String {
         switch self {
         case .plan: return "Plan"
         case .discover: return "Explore"
+        case .groups: return "Groups"
         case .money: return "Money"
         }
     }
@@ -95,7 +95,7 @@ struct TabBar: View {
                         tab = t
                     } label: {
                         VStack(spacing: 4) {
-                            Rectangle().fill(on ? Theme.brassFill : Color.clear).frame(width: 18, height: 1.5)
+                            Rectangle().fill(on ? Theme.accentFill : Color.clear).frame(width: 18, height: 1.5)
                             Image(t.icon)
                                 .resizable()
                                 .renderingMode(.template)
@@ -129,7 +129,7 @@ struct PlaceRow: View {
     var reason: String? = nil
     var match: Int? = nil
     var extra: String? = nil
-    var extraTint: Color = Theme.brass
+    var extraTint: Color = Theme.accent
     var group = false
 
     var body: some View {
@@ -156,7 +156,7 @@ struct PlaceRow: View {
                     if let match {
                         Text("\(match)%")
                             .font(.system(.caption, design: .serif).monospacedDigit())
-                            .foregroundStyle(Theme.brass)
+                            .foregroundStyle(Theme.accent)
                             .accessibilityLabel("\(match) percent match")
                     }
                 }
@@ -171,7 +171,7 @@ struct PlaceRow: View {
                 if let label = place.buzzLabel {
                     Label(label, systemImage: place.viral ? "sparkles" : "graduationcap")
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(Theme.brass)
+                        .foregroundStyle(Theme.accent)
                 }
                 if let reason {
                     Text(reason)
@@ -208,7 +208,7 @@ struct PlaceRow: View {
         let saved = ctx.store.isSaved(place.id)
         if place.wellKnown || spot || saved || extra != nil {
             HStack(spacing: 6) {
-                if spot { Badge(text: "Your spot", icon: "star.fill", tint: Theme.brass) }
+                if spot { Badge(text: "Your spot", icon: "star.fill", tint: Theme.accent) }
                 if place.wellKnown { Badge(text: "Well known", tint: Theme.inkSoft) }
                 if saved { Badge(text: "Saved", icon: "bookmark.fill", tint: Theme.inkSoft) }
                 if let extra { Badge(text: extra, tint: extraTint) }
@@ -227,8 +227,8 @@ struct ProgressDots: View {
         HStack(spacing: 4) {
             ForEach(0..<total, id: \.self) { i in
                 Circle()
-                    .fill(i < filled ? Theme.brassFill : Color.clear)
-                    .overlay(Circle().strokeBorder(i < filled ? Theme.brassFill : Theme.ruleStrong, lineWidth: 1))
+                    .fill(i < filled ? Theme.accentFill : Color.clear)
+                    .overlay(Circle().strokeBorder(i < filled ? Theme.accentFill : Theme.ruleStrong, lineWidth: 1))
                     .frame(width: 8, height: 8)
             }
         }
@@ -284,9 +284,9 @@ struct MomentBanner: View {
     let moment: Moment
     var body: some View {
         HStack(spacing: 12) {
-            Rectangle().fill(Theme.brassFill).frame(width: 2)
+            Rectangle().fill(Theme.accentFill).frame(width: 2)
             VStack(alignment: .leading, spacing: 2) {
-                Kicker(moment.kicker, color: Theme.brass)
+                Kicker(moment.kicker, color: Theme.accent)
                 Text(moment.title).font(.serif(.body)).foregroundStyle(Theme.ink)
             }
             Spacer()
@@ -305,7 +305,7 @@ struct SampleBanner: View {
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 1) {
-                Kicker("Sample semester", color: Theme.brass)
+                Kicker("Sample semester", color: Theme.rose)
                 Text("Make-believe, to show how it fits together")
                     .font(.caption)
                     .foregroundStyle(Theme.inkSoft)
@@ -315,16 +315,16 @@ struct SampleBanner: View {
             Button(action: onClear) {
                 Text("Start with my own")
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Theme.brass)
+                    .foregroundStyle(Theme.rose)
                     .padding(.horizontal, 10)
                     .frame(minHeight: 44)
-                    .overlay(Rectangle().strokeBorder(Theme.brass, lineWidth: 0.75).padding(.vertical, 6))
+                    .overlay(Rectangle().strokeBorder(Theme.rose, lineWidth: 0.75).padding(.vertical, 6))
             }
             .buttonStyle(.plain)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 4)
-        .background(Theme.brassWash)
+        .background(Theme.roseWash)
         .overlay(alignment: .bottom) { Hairline() }
     }
 }
@@ -336,15 +336,15 @@ struct PlaceholderArt: View {
     var body: some View {
         Canvas { ctx, size in
             let w = size.width, h = size.height
-            let paper = Color.dynamic(0xE9E0CF, 0x23262D)
-            let ink = Color.dynamic(0x6E6658, 0x8E877B)
-            let brass = Color.dynamic(0xC2A066, 0xB08F55)
-            let soft = Color.dynamic(0xD8CCB6, 0x2E323A)
+            let paper = Color.dynamic(0xEEF0F5, 0x1A2134)
+            let ink = Color.dynamic(0x5B6275, 0x8D94A8)
+            let sun = Color.dynamic(0xE2A9A3, 0xB9707E)
+            let soft = Color.dynamic(0xDDE1E9, 0x262E45)
             ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(paper))
             switch variant % 4 {
             case 0: // sun going down over rooftops
                 let horizon = h * 0.68
-                ctx.fill(Path(ellipseIn: CGRect(x: w * 0.56, y: horizon - h * 0.30, width: h * 0.34, height: h * 0.34)), with: .color(brass.opacity(0.85)))
+                ctx.fill(Path(ellipseIn: CGRect(x: w * 0.56, y: horizon - h * 0.30, width: h * 0.34, height: h * 0.34)), with: .color(sun.opacity(0.85)))
                 var roofs = Path()
                 roofs.move(to: CGPoint(x: 0, y: h))
                 let xs: [CGFloat] = [0, 0.08, 0.16, 0.22, 0.3, 0.38, 0.46, 0.52, 0.6, 0.7, 0.78, 0.86, 0.94, 1]
@@ -368,7 +368,7 @@ struct PlaceholderArt: View {
                     let a = Double(k) * .pi / 2 + .pi / 4
                     let c = CGPoint(x: w / 2 + cos(a) * h * 0.2, y: h / 2 + sin(a) * h * 0.2)
                     ctx.stroke(Path(ellipseIn: CGRect(x: c.x - 9, y: c.y - 9, width: 18, height: 18)), with: .color(ink.opacity(0.7)), lineWidth: 0.8)
-                    ctx.fill(Path(ellipseIn: CGRect(x: c.x - 5, y: c.y - 5, width: 10, height: 10)), with: .color(brass.opacity(0.8)))
+                    ctx.fill(Path(ellipseIn: CGRect(x: c.x - 5, y: c.y - 5, width: 10, height: 10)), with: .color(sun.opacity(0.8)))
                 }
             case 2: // arches
                 let n = 5
@@ -380,11 +380,11 @@ struct PlaceholderArt: View {
                     p.addLine(to: CGPoint(x: x, y: h * 0.45))
                     p.addArc(center: CGPoint(x: x + aw / 2, y: h * 0.45), radius: aw / 2, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
                     p.addLine(to: CGPoint(x: x + aw, y: h * 0.85))
-                    ctx.fill(p, with: .color(i == 2 ? brass.opacity(0.5) : soft))
+                    ctx.fill(p, with: .color(i == 2 ? sun.opacity(0.5) : soft))
                     ctx.stroke(p, with: .color(ink.opacity(0.6)), lineWidth: 0.8)
                 }
             default: // sea and a low sun
-                ctx.fill(Path(ellipseIn: CGRect(x: w * 0.4, y: h * 0.22, width: h * 0.26, height: h * 0.26)), with: .color(brass.opacity(0.85)))
+                ctx.fill(Path(ellipseIn: CGRect(x: w * 0.4, y: h * 0.22, width: h * 0.26, height: h * 0.26)), with: .color(sun.opacity(0.85)))
                 for i in 0..<6 {
                     var line = Path()
                     let y = h * (0.55 + CGFloat(i) * 0.07)

@@ -6,11 +6,11 @@ import UIKit
 // paper-and-ink look. They read the snapshot the app writes to the shared app group.
 
 private enum Ink {
-    static let paper = Color(light: 0xF4EFE6, dark: 0x14161B)
-    static let ink = Color(light: 0x1D1B18, dark: 0xECE5D8)
-    static let soft = Color(light: 0x5A5348, dark: 0xA9A194)
-    static let brass = Color(light: 0x7A5A22, dark: 0xC9A45C)
-    static let oxblood = Color(light: 0x7C2D2D, dark: 0xD98080)
+    static let paper = Color(light: 0xFFFFFF, dark: 0x0A0F1E)
+    static let ink = Color(light: 0x0B1533, dark: 0xEEF0F6)
+    static let soft = Color(light: 0x5B6275, dark: 0xA3AABC)
+    static let accent = Color(light: 0x002FA7, dark: 0x8EA6FF)
+    static let rose = Color(light: 0x8A3446, dark: 0xF0A9B6)
     static let positive = Color(light: 0x3B6532, dark: 0x93C287)
 }
 
@@ -82,7 +82,7 @@ struct TodayWidgetView: View {
             Text(s.left)
                 .font(.system(.title, design: .serif).weight(.medium))
                 .monospacedDigit()
-                .foregroundStyle(s.over ? Ink.oxblood : Ink.ink)
+                .foregroundStyle(s.over ? Ink.rose : Ink.ink)
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
             Text(s.leftCaption).font(.caption2).foregroundStyle(Ink.soft)
@@ -91,7 +91,7 @@ struct TodayWidgetView: View {
 
     private var small: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(s.city.uppercased()).font(.system(size: 10, weight: .semibold)).tracking(0.8).foregroundStyle(Ink.brass)
+            Text(s.city.uppercased()).font(.system(size: 10, weight: .semibold)).tracking(0.8).foregroundStyle(Ink.accent)
             money
             Spacer(minLength: 0)
             if let first = s.items.first {
@@ -109,7 +109,7 @@ struct TodayWidgetView: View {
     private var medium: some View {
         HStack(alignment: .top, spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
-                Text(s.city.uppercased()).font(.system(size: 10, weight: .semibold)).tracking(0.8).foregroundStyle(Ink.brass)
+                Text(s.city.uppercased()).font(.system(size: 10, weight: .semibold)).tracking(0.8).foregroundStyle(Ink.accent)
                 money
                 Spacer(minLength: 0)
                 if let tip = s.freeTip {

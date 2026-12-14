@@ -280,7 +280,7 @@ struct TripsView: View {
                 Kicker("Ways to make it fit")
                 ForEach(Array(r.savings.prefix(3))) { tip in
                     HStack(alignment: .firstTextBaseline) {
-                        Image(systemName: "arrow.down.right").font(.footnote).foregroundStyle(Theme.brass)
+                        Image(systemName: "arrow.down.right").font(.footnote).foregroundStyle(Theme.accent)
                         Text(tip.text).font(.subheadline).foregroundStyle(Theme.ink)
                         Spacer()
                         Text("saves ~\(ctx.money(tip.saves))").font(.footnote.monospacedDigit()).foregroundStyle(Theme.inkSoft)
@@ -448,7 +448,7 @@ struct TripCard: View {
             HStack(spacing: 14) {
                 Image(systemName: "suitcase.rolling")
                     .font(.system(size: 24))
-                    .foregroundStyle(Theme.brass)
+                    .foregroundStyle(Theme.accent)
                     .frame(width: 40)
                 VStack(alignment: .leading, spacing: 2) {
                     Kicker(next == nil ? "Trips" : "Next trip")

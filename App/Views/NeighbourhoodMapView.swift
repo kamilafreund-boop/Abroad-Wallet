@@ -260,7 +260,7 @@ struct NeighbourhoodMapView: View {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(n.name).font(.system(.title3, design: .serif, weight: .medium)).foregroundStyle(Theme.ink)
                     .lineLimit(1).minimumScaleFactor(0.8)
-                if n.id == here { Badge(text: "You're here", tint: Theme.brass) }
+                if n.id == here { Badge(text: "You're here", tint: Theme.accent) }
             }
             .padding(.trailing, 34)
             HStack(spacing: 6) {
@@ -282,7 +282,7 @@ struct NeighbourhoodMapView: View {
                             .foregroundStyle(Theme.onAccent)
                             .padding(.horizontal, 12)
                             .frame(minHeight: 34)
-                            .background(Capsule().fill(Theme.brass))
+                            .background(Capsule().fill(Theme.accent))
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("See all \(n.places.count) places in \(n.name)")
@@ -397,7 +397,7 @@ struct NeighbourhoodMapView: View {
                                 VStack(alignment: .leading, spacing: 3) {
                                     HStack(spacing: 6) {
                                         Text(n.name).font(.system(.body, design: .serif, weight: .medium)).foregroundStyle(Theme.ink)
-                                        if n.id == here { Badge(text: "You're here", tint: Theme.brass) }
+                                        if n.id == here { Badge(text: "You're here", tint: Theme.accent) }
                                         if explored.contains(n.id) { Image(systemName: "checkmark").font(.caption2.weight(.bold)).foregroundStyle(Theme.positive) }
                                     }
                                     Text(sentence(n)).font(.footnote).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)

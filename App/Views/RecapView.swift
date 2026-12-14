@@ -20,7 +20,7 @@ struct RecapView: View {
                 Spacer()
                 if let rendered {
                     ShareLink(item: rendered, preview: SharePreview("My semester in \(ctx.city?.name ?? "")", image: rendered)) {
-                        Label("Share", systemImage: "square.and.arrow.up").font(.subheadline.weight(.medium)).foregroundStyle(Theme.brass).frame(minHeight: 44)
+                        Label("Share", systemImage: "square.and.arrow.up").font(.subheadline.weight(.medium)).foregroundStyle(Theme.accent).frame(minHeight: 44)
                     }
                 }
             }
@@ -86,7 +86,7 @@ struct RecapCard: View {
                 if spots.isEmpty { Text("Still finding them.").font(.serif(.body)).foregroundStyle(Theme.inkSoft) }
                 ForEach(Array(spots.enumerated()), id: \.offset) { i, n in
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text("\(i + 1)").font(.serif(.footnote)).foregroundStyle(Theme.brass)
+                        Text("\(i + 1)").font(.serif(.footnote)).foregroundStyle(Theme.accent)
                         Text(n).font(.serif(.title3)).foregroundStyle(Theme.ink).lineLimit(1)
                     }
                 }
@@ -99,7 +99,7 @@ struct RecapCard: View {
             }
             HStack(spacing: 4) {
                 ForEach(Firsts.all) { f in
-                    Rectangle().fill(store.data.firsts[f.id] != nil ? Theme.brassFill : Theme.rule).frame(height: 3)
+                    Rectangle().fill(store.data.firsts[f.id] != nil ? Theme.accentFill : Theme.rule).frame(height: 3)
                 }
             }
             .padding(.top, 6)

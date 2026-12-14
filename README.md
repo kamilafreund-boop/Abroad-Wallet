@@ -31,6 +31,7 @@ xcodegen generate
 | **Plan** | City, "Week N of M · K weekends left", money left this week. Today's timeline in the city's own time zone with sunset, a slow-day builder, wander blocks, Tonight suggestions within today's money, an evening check-in, Firsts and "Before you leave". |
 | **Discover** | For you (match score plus a "Because…" line for every pick), Everyday vs Treat yourself, Browse with category chips, price filters, an area picker and a map, The scene, Going out (best known first, with sub-filters and nightlife areas), Events, and accent-insensitive search that understands kinds of place and offers to switch city. |
 | **Lists** | Been (Loved, Fine or Meh; three good visits make it ★ Your spot), Want, Journal, Explored (neighbourhood map) and the My semester recap. |
+| **Groups** | Your groups (with what you owe or are owed in each), New group, and a group's page: Plans, Costs, Places and People, with Invite from Contacts or by link. |
 | **Money** | Setup, fast logging by category, pace and breakdown, a treat jar, honest rollover, CSV export, and JSON backup and restore. |
 
 Student favourites (spots that keep coming up with students abroad and on TikTok and Instagram, with why people love them) feed suggestions and Plan my day. There's also a 15-question taste quiz (many questions take up to three answers) with a short profile, an on-device recommender that
@@ -47,7 +48,7 @@ pick a home base in the part you're living in.
 ### Privacy
 
 - No analytics or tracking, and no account unless you sign in. Apart from signing in, iCloud
-  sync, a once-a-day download of `PlaceData/deals.json` from this repo (a plain request that
+  sync and groups, a once-a-day download of `PlaceData/deals.json` from this repo (a plain request that
   sends nothing about the person) and the street map under Explore › Map (Apple Maps, for the
   area on screen) the app makes no network calls. Place data is bundled with the app, so the
   rest works offline.
@@ -55,6 +56,12 @@ pick a home base in the part you're living in.
   "Learn from where I go", and it stays on the phone.
 - Your data is one JSON file in the app's Application Support folder (`semester.json`). You
   can export it as a backup and restore it from Settings.
+- A profile (name, photo, university, home) is optional and only goes to people in a group
+  you make or join. What you add to a group goes to everyone in it, through iCloud, in
+  encrypted fields; anyone with a group's invite link can join it.
+- Inviting from Contacts uses Apple's contact picker, which runs outside the app: there's no
+  Contacts permission, the app only gets the people you pick, uses their number or email to
+  address the message you send, and keeps nothing.
 
 ### Accounts and sync
 
@@ -92,9 +99,68 @@ Cloud Console:
 
 Then set `GOOGLE_CLIENT_ID` in `project.yml` and the project, or pass it to `xcodebuild`.
 
-Before a TestFlight or App Store build, also deploy the CloudKit schema to production in
-CloudKit Console (debug builds use the development environment), and enable iCloud and Sign
+Before a TestFlight or App Store build, also deploy the CloudKit schema (including the
+`GroupItem` record type) to production in CloudKit Console (debug builds use the development environment), and enable iCloud and Sign
 in with Apple for the App ID.
+
+### Profile and groups
+
+Groups have their own tab, **Groups**: your groups, New group, and how friends see you. Tap
+your picture in the top bar for **You**: your profile and Settings. A profile
+is a name, an optional photo (cropped to a 320 px square), a university and where you're from.
+It's kept with the semester, so it syncs and is backed up with it.
+
+A group (a flat, a course, a weekend away) has four parts:
+
+- **Plans**: stops anyone adds for a day. They show in everyone's Plan timeline in a blue
+  line ("with Porto weekend · added by Sam") and count as busy time. From a place's page,
+  "My week" can put a place on a group's week instead of your own.
+- **Costs**: who paid what and who it's split between (equally). Balances work out who owes
+  whom in as few payments as it takes; "Settle up" or "Mark paid" records the payment. Your
+  share can also go into your own budget as an expense. Money › Who owes who lists what's
+  open across groups.
+- **Places**: a shared list anyone adds to from a place's page, with a vote each; the most
+  wanted come first.
+- **People**: everyone's profile. The maker can rename or delete the group; others can leave.
+
+Groups need iCloud but not an app account. Each group is its own CloudKit zone in the maker's
+private database, shared with a zone-wide `CKShare` (anyone with the link can join and add).
+Members see it in their shared database. Everything is one record type, `GroupItem`, with the
+kind and a JSON body in encrypted fields, so a change touches one small record (`Groups.swift`):
+`info`, `member-<user>`, `plan-<id>`, `cost-<id>`, `place-<placeId>`, `vote-<placeId>-<user>`.
+Groups work offline first: changes are saved on the phone (`groups.json`) and pushed on the
+next sync, which runs when the app opens, after a change and on pull to refresh. There are no
+push updates yet, so friends' changes show up the next time you open the app or pull down.
+
+**Invite** on a group's page offers two ways in. *From Contacts* opens Apple's contact picker
+(pick several at once); the app then opens a Messages draft to them with the invite link (a
+contact's mobile number first, then any number, then an email), or Mail when Messages isn't set
+up, or the share sheet when neither is. *Share the invite link* goes straight to the share
+sheet. Without iCloud, Invite is greyed out and the note under it says why.
+
+Invite links open the app through `CKSharingSupported` and the scene delegate in
+`Groups.swift`. Trying it end to end needs two iPhones signed in to different Apple IDs.
+
+### Colours
+
+`Theme.swift` holds both palettes; every text colour meets WCAG AA on its background.
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Background (`paper`) | `#FFFFFF` | `#0A0F1E` |
+| Sections (`paperRaised`) | `#F4F5F7` | `#121A2E` |
+| Lines (`rule`) | `#E3E6EC` | `#222A40` |
+| Text, navy-black (`ink`) | `#0B1533` | `#EEF0F6` |
+| Secondary text (`inkSoft`) | `#5B6275` | `#A3AABC` |
+| Klein Blue accent (`accent`) | `#002FA7` | `#8EA6FF` |
+| Rose wash (`roseWash`) | `#F6E3E1` | `#3A2229` |
+| Rose text, also warnings (`rose`) | `#8A3446` | `#F0A9B6` |
+
+Klein Blue is for links, selection and the group line in the timeline. The rose wash with rose
+text marks warm highlights (the sample-semester banner, today's pick, badges, avatars). Place
+categories keep their own colour and icon each, so the list stays easy to scan. The dark
+values are lifted versions of the same hues so they read on navy. The widgets use the same
+palette.
 
 ### Budget method
 
@@ -124,6 +190,7 @@ App/
   ICloudStore.swift         a signed-in semester in the person's iCloud (CloudKit)
   GoogleAuth.swift          Sign in with Google (OAuth + PKCE, no SDK)
   JSONMerge.swift           three-way merge of two phones' semesters
+  Groups.swift              profile, groups (CloudKit sharing), balances, invite links
   Neighbourhoods.swift      neighbourhood shapes and vibes, worked out on the phone
   Budget.swift              weeks, pace, rollover, treat jar
   Recommender.swift         scoring, time-of-day fit, "Because…" reasons
@@ -135,9 +202,10 @@ App/
   Share.swift               share links, reminders
   Theme.swift               colours, type, hairlines (light and dark)
   Views/                    one file per tab, plus place card, quiz, onboarding, settings, maps
-                            (NeighbourhoodMapView.swift is Explore › Map)
+                            (NeighbourhoodMapView.swift is Explore › Map, GroupsView.swift is
+                            the Groups tab, You, the profile editor and a group's page)
   Assets.xcassets/Art       pen-and-ink drawings (city covers, welcome, empty journal)
-  Assets.xcassets/TabIcons  the four tab icons (vector SVG)
+  Assets.xcassets/TabIcons  the tab icons (vector SVG)
 PlaceData/                  bundled city JSON (built by the pipeline below)
 pipeline/                   offline OpenStreetMap pipeline (Node 22)
 pipeline/art/inkify.swift   turns a generated drawing into tintable line art
@@ -236,19 +304,23 @@ node pipeline/build.mjs --partial         # also build cities still downloading,
     are mostly the parishes abolished in 2012 (Encarnação, Mártires, Socorro), so Bairro Alto,
     Chiado, Baixa, Príncipe Real, Intendente, Arroios, Alcântara and Belém instead. Each point
     was checked against the places mapped around it.
-  - `areaRename`, a mapped name visitors don't use (Lisbon's Santa Justa is Rossio, Santos-o-Velho
-    is Santos), or null to drop one that another name already covers.
-  - The app keeps a visit's neighbourhood by its place and the home base by where it is, so a
-    rebuild that renames or renumbers a city's neighbourhoods doesn't move them.
   - `areaNamesEn`, English names where visitors use them: Malta's Sliema and Saint Julian's,
     not Tas-Sliema and San Ġiljan.
-  - `areaRename`, for single names: Patong, not Pa Tong; Valletta for its districts; Vieil
-    Antibes and Essaouira Medina where "Vieille Ville" and "Medina" wouldn't say which town;
-    Tromsdalen, not "Tromsdalen - Romssavággi". A rename to `null` drops a name.
+  - `areaRename`, for single names: Patong, not Pa Tong; Lisbon's Santa Justa is Rossio and
+    Santos-o-Velho is Santos; Valletta for its districts; Vieil Antibes and Essaouira Medina
+    where "Vieille Ville" and "Medina" wouldn't say which town; Tromsdalen, not
+    "Tromsdalen - Romssavággi". A rename to `null` drops a name, such as one another name
+    already covers.
 
   Thai "community" markers (a few streets each), stations and resorts aren't used as
   neighbourhoods, and a piece of a mapped neighbourhood ("The New North - South part") joins
   the whole.
+
+  The app keeps a visit's neighbourhood by its place and the home base by where it is, so a
+  rebuild that renames or renumbers a city's neighbourhoods doesn't move them. A home base
+  saved before then points at the old list by number, and a planned wander keeps its
+  neighbourhood's name, so `AreasBefore` in `App/Neighbourhoods.swift` keeps Lisbon's list
+  from before its names changed and the app finds where each one is now.
 - After building, rebuild the app so the new `PlaceData/` is bundled.
 
 ### Current coverage

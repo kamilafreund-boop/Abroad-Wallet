@@ -194,7 +194,7 @@ struct DiscoverView: View {
                         VStack(spacing: 6) {
                             Text(s.title).font(.system(.subheadline, weight: on ? .semibold : .regular))
                                 .foregroundStyle(on ? Theme.ink : Theme.inkSoft)
-                            Rectangle().fill(on ? Theme.brassFill : Color.clear).frame(height: 1.5)
+                            Rectangle().fill(on ? Theme.accentFill : Color.clear).frame(height: 1.5)
                         }
                         .frame(minHeight: 44)
                         .fixedSize()
@@ -214,7 +214,7 @@ struct DiscoverView: View {
                         }
                         .font(.system(.subheadline, weight: DiscoverSegment.more.contains(segment) ? .semibold : .regular))
                         .foregroundStyle(DiscoverSegment.more.contains(segment) ? Theme.ink : Theme.inkSoft)
-                        Rectangle().fill(DiscoverSegment.more.contains(segment) ? Theme.brassFill : Color.clear).frame(height: 1.5)
+                        Rectangle().fill(DiscoverSegment.more.contains(segment) ? Theme.accentFill : Color.clear).frame(height: 1.5)
                     }
                     .frame(minHeight: 44)
                     .fixedSize()
@@ -249,7 +249,7 @@ struct DiscoverView: View {
             }
             if !r.understood.isEmpty {
                 Text("Showing " + r.understood.joined(separator: " · "))
-                    .font(.caption).foregroundStyle(Theme.brass).padding(.top, 12)
+                    .font(.caption).foregroundStyle(Theme.accent).padding(.top, 12)
             }
             if r.places.isEmpty && r.otherCity == nil {
                 EmptyNote(title: "Nothing matches “\(query)”.", detail: "Try a kind of place, like rooftop, jazz, brunch, vintage or free.")
@@ -291,7 +291,7 @@ struct DiscoverView: View {
             ForEach(recs) { r in
                 Button { openPlace(r.place) } label: {
                     PlaceRow(place: r.place, ctx: ctx, reason: r.reason, match: r.match,
-                             extra: treatExtra(r), extraTint: r.jarCovers ? Theme.positive : Theme.brass, group: group)
+                             extra: treatExtra(r), extraTint: r.jarCovers ? Theme.positive : Theme.accent, group: group)
                 }
                 .buttonStyle(.plain)
                 .contextMenu {
@@ -499,7 +499,7 @@ struct DiscoverView: View {
                         HStack(spacing: 8) {
                             ForEach(city.nightlife, id: \.self) { i in
                                 if let n = city.areaName(i) {
-                                    Chip(title: n, icon: "moon.stars", selected: nightArea == i, tint: Theme.brass) { nightArea = nightArea == i ? nil : i; limit = 60 }
+                                    Chip(title: n, icon: "moon.stars", selected: nightArea == i, tint: Theme.accent) { nightArea = nightArea == i ? nil : i; limit = 60 }
                                 }
                             }
                         }

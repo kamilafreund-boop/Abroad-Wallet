@@ -173,12 +173,19 @@ final class AppStore {
             }
             d.detectedVisits = list
         }
+        func nearest(_ y: Double, _ x: Double) -> Int? {
+            city.areas.indices.min { Geo.metres(y, x, city.areas[$0].y, city.areas[$0].x) < Geo.metres(y, x, city.areas[$1].y, city.areas[$1].x) }
+        }
+        let before = AreasBefore.list(city.id)
         if d.settings.cityId == city.id, let h = d.settings.homeArea {
+            if d.settings.homeAt?.count != 2, let before, before.indices.contains(h) {
+                // saved by its number in the city's old list: that's where it was
+                d.settings.homeAt = [before[h].y, before[h].x]
+                changed = true
+            }
             if let at = d.settings.homeAt, at.count == 2 {
-                let nearest = city.areas.indices.min {
-                    Geo.metres(at[0], at[1], city.areas[$0].y, city.areas[$0].x) < Geo.metres(at[0], at[1], city.areas[$1].y, city.areas[$1].x)
-                }
-                if nearest != h { d.settings.homeArea = nearest; changed = true }
+                let n = nearest(at[0], at[1])
+                if n != h { d.settings.homeArea = n; changed = true }
             } else if city.areas.indices.contains(h) {
                 // saved before the app remembered where: from now on it does
                 d.settings.homeAt = [city.areas[h].y, city.areas[h].x]
@@ -186,6 +193,21 @@ final class AppStore {
             } else {
                 d.settings.homeArea = nil
                 changed = true
+            }
+        }
+        // planned stops keep their neighbourhood's name: a place's follows the place, and a wander in a
+        // neighbourhood that has since been renamed or merged moves to the one that's there now
+        if d.settings.cityId == city.id {
+            let names = Set(city.areas.map(\.n))
+            for i in d.plan.indices {
+                guard let n = d.plan[i].areaName else { continue }
+                var now: String?
+                if let pid = d.plan[i].placeId, let a = areaOf[pid] {
+                    now = city.areaName(a)
+                } else if !names.contains(n), let old = before?.first(where: { $0.n == n }), let j = nearest(old.y, old.x) {
+                    now = city.areas[j].n
+                }
+                if let now, now != n { d.plan[i].areaName = now; changed = true }
             }
         }
         if changed { data = d }

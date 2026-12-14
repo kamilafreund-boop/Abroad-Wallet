@@ -28,7 +28,7 @@ struct OnboardingView: View {
                 }
                 .padding(.horizontal, 8)
                 GeometryReader { g in
-                    Rectangle().fill(Theme.brassFill).frame(width: g.size.width * CGFloat(step) / 3, height: 1.5)
+                    Rectangle().fill(Theme.accentFill).frame(width: g.size.width * CGFloat(step) / 3, height: 1.5)
                 }
                 .frame(height: 1.5)
                 .background(Theme.rule)
@@ -58,7 +58,7 @@ struct OnboardingView: View {
             InkArt(name: "art-welcome")
                 .frame(maxWidth: .infinity, maxHeight: 230, alignment: .leading)
                 .padding(.bottom, 20)
-            Kicker("Semester Wallet", color: Theme.brass)
+            Kicker("Semester Wallet", color: Theme.accent)
             Text("Make the most of your semester, not just your money.")
                 .font(.system(size: 38, weight: .regular, design: .serif))
                 .foregroundStyle(Theme.ink)
@@ -95,7 +95,7 @@ struct OnboardingView: View {
                     Image(systemName: icon).font(.system(size: 16))
                 }
             }
-            .foregroundStyle(Theme.brass).frame(width: 22).accessibilityHidden(true)
+            .foregroundStyle(Theme.accent).frame(width: 22).accessibilityHidden(true)
             Text(text).font(.subheadline).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -381,7 +381,7 @@ struct CityPicker: View {
             }
             Spacer(minLength: 8)
             if selected == m.id {
-                Image(systemName: "checkmark").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.brass)
+                Image(systemName: "checkmark").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.accent)
             }
         }
         .padding(.horizontal, 14)
@@ -519,7 +519,7 @@ private struct RestoreSheet: View {
                         .font(.subheadline).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
                     Button("Set up a semester") { dismiss() }.buttonStyle(InkButtonStyle())
                 } else if case .problem(let message) = sync.status {
-                    Text(message).font(.subheadline).foregroundStyle(Theme.oxblood).fixedSize(horizontal: false, vertical: true)
+                    Text(message).font(.subheadline).foregroundStyle(Theme.rose).fixedSize(horizontal: false, vertical: true)
                     Button("Try again") { Task { await sync.sync() } }.buttonStyle(QuietButtonStyle())
                 }
                 Spacer()

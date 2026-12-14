@@ -431,6 +431,8 @@ struct AppData: Codable {
     var quests: QuestState?
     /// Today's pick, once revealed: day key (yyyy-MM-dd) → place id. Optional so older saved data still loads.
     var dailyPicks: [String: String]?
+    /// Your profile: what people in your groups see. Optional so older saved data still loads.
+    var me: MyProfile?
 }
 
 // MARK: - Firsts
@@ -512,7 +514,7 @@ extension KeyedDecodingContainer {
 extension AppData {
     enum CodingKeys: String, CodingKey {
         case version, settings, profile, expenses, visits, saved, skipped, plan, journal, jar, firsts, sampleFirsts,
-             events, checkins, dismissed, fixes, trips, cityRequests, hasSample, planFeedback, detectedVisits, quests, dailyPicks
+             events, checkins, dismissed, fixes, trips, cityRequests, hasSample, planFeedback, detectedVisits, quests, dailyPicks, me
     }
 
     /// Field by field, so a part that no longer reads (from an older or newer version of the app)
@@ -543,6 +545,7 @@ extension AppData {
         detectedVisits = c.list(DetectedVisit.self, .detectedVisits)
         quests = c.soft(QuestState.self, .quests)
         dailyPicks = c.soft([String: String].self, .dailyPicks)
+        me = c.soft(MyProfile.self, .me)
     }
 }
 

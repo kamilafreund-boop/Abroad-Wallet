@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9F09167FCAF6B3D785B44974 /* GroupsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0578BA3130B979FA7E4E7DF6 /* GroupsView.swift */; };
+		7C65F9C8237A8878C79185D6 /* Groups.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E40138157F9B5F668FC525F /* Groups.swift */; };
 		052F15B9B815F1A8DAAB3A3B /* Deals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 248129B117563AD8DA5FFDC6 /* Deals.swift */; };
 		0AFC90E55FC82A10487552AF /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5251A56613001C4D51D355C0 /* WidgetSnapshot.swift */; };
 		0F67D624E9BB5938A2B88822 /* PlaceData in Resources */ = {isa = PBXBuildFile; fileRef = 67C12F45E635AA77E0A7A618 /* PlaceData */; };
@@ -78,6 +80,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0578BA3130B979FA7E4E7DF6 /* GroupsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupsView.swift; sourceTree = "<group>"; };
+		9E40138157F9B5F668FC525F /* Groups.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Groups.swift; sourceTree = "<group>"; };
 		03CA386B28C0354CDE5A1669 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		04955BCBABFEF207AA302270 /* Money.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Money.swift; sourceTree = "<group>"; };
 		0497E2FA3D9141A486C5B156 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -148,6 +152,7 @@
 				F1A765B5D279FF7E2BBDF3E6 /* Components.swift */,
 				6745FD6480F6071F0E33D42B /* DiscoverView.swift */,
 				E944A6B10202DEA2EE58BC4C /* NeighbourhoodMapView.swift */,
+				0578BA3130B979FA7E4E7DF6 /* GroupsView.swift */,
 				1BA58DFCE68636147E62E417 /* ListsView.swift */,
 				EDDA9D8001F93B5F3F2931F0 /* MapViews.swift */,
 				A4AFA6853371233F17830C5B /* MoneyView.swift */,
@@ -175,6 +180,7 @@
 				87EF5517501010E3E95B98A5 /* Context.swift */,
 				03CA386B28C0354CDE5A1669 /* Info.plist */,
 				15B33144CB22987D54D67C95 /* Models.swift */,
+				9E40138157F9B5F668FC525F /* Groups.swift */,
 				04955BCBABFEF207AA302270 /* Money.swift */,
 				1714DC9E21A5AC5096E0AB34 /* DayPlanner.swift */,
 				BC5BEA00451D6C025784CDDF /* Signals.swift */,
@@ -340,9 +346,11 @@
 				E1765BA47BD931726B843FC1 /* Context.swift in Sources */,
 				409E5BAA2576ACCE2C0BD65C /* DiscoverView.swift in Sources */,
 				66FCC9B8080F46B82D16A3F1 /* NeighbourhoodMapView.swift in Sources */,
+				9F09167FCAF6B3D785B44974 /* GroupsView.swift in Sources */,
 				3C3D85CD8BD77D9A13515EA8 /* ListsView.swift in Sources */,
 				30AA1E128F765504462E4413 /* MapViews.swift in Sources */,
 				EC5BFBDDFB1757B4359065BB /* Models.swift in Sources */,
+				7C65F9C8237A8878C79185D6 /* Groups.swift in Sources */,
 				CDC99BBC56D54B63148EFAD3 /* Money.swift in Sources */,
 				8A41AC8B8BE2920EE4601739 /* MoneyView.swift in Sources */,
 				9F7283E38689A8DE201F9B42 /* OnboardingView.swift in Sources */,

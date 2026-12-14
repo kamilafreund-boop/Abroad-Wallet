@@ -74,7 +74,7 @@ struct PlaceDetailView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     OSMCredit()
                     Link("View on OpenStreetMap", destination: URL(string: "https://www.openstreetmap.org/\(place.osmPath)")!)
-                        .font(.caption).foregroundStyle(Theme.brass).frame(minHeight: 32)
+                        .font(.caption).foregroundStyle(Theme.accent).frame(minHeight: 32)
                 }
                 .padding(.horizontal, 20).padding(.bottom, 30)
             }
@@ -185,7 +185,7 @@ struct PlaceDetailView: View {
                 HStack(spacing: 10) {
                     ProgressDots(filled: good)
                     Text(good >= 3 ? "★ Your spot" : "\(3 - good) more good visit\(3 - good == 1 ? "" : "s") to make it yours")
-                        .font(.subheadline).foregroundStyle(good >= 3 ? Theme.brass : Theme.ink)
+                        .font(.subheadline).foregroundStyle(good >= 3 ? Theme.accent : Theme.ink)
                 }
                 ForEach(visits.prefix(5)) { v in
                     HStack {
@@ -207,6 +207,21 @@ struct PlaceDetailView: View {
             Hairline()
             row("Log what I spent", icon: "plus.circle") { showLog = true }
             Hairline()
+            if !Groups.shared.groups.isEmpty {
+                Menu {
+                    ForEach(Groups.shared.sorted) { g in
+                        let listed = Groups.shared.isListed(place.id, in: g.zone)
+                        Button {
+                            if listed { Groups.shared.removePlace(place.id, from: g.zone) } else { Groups.shared.addPlace(place, cityId: store.cityId, to: g.zone) }
+                            store.moment = Moment(kicker: g.name, title: listed ? "Taken off the group's list." : "\(place.name) is on the group's list.")
+                        } label: { Label(g.name, systemImage: listed ? "checkmark" : "person.2") }
+                    }
+                } label: {
+                    HStack { Image(systemName: "person.2").frame(width: 24); Text("Add to a group's list"); Spacer() }
+                        .font(.subheadline).foregroundStyle(Theme.ink).frame(minHeight: 48).contentShape(Rectangle())
+                }
+                Hairline()
+            }
             row("Save a memory here", icon: "text.book.closed") { showMemory = true }
             Hairline()
             ShareLink(item: SharePayload.list(ctx: ctx, name: place.name, places: [place]).shareText) {
@@ -269,7 +284,7 @@ struct IWentSheet: View {
                     }
                 }
                 DatePicker("When", selection: $date, in: ...Date(), displayedComponents: [.date])
-                Toggle(isOn: $logSpend) { Text("Log what I spent") }.tint(Theme.brassFill)
+                Toggle(isOn: $logSpend) { Text("Log what I spent") }.tint(Theme.accentFill)
                 if logSpend {
                     HStack {
                         Text(ctx.currency).font(.subheadline).foregroundStyle(Theme.inkSoft)
@@ -280,7 +295,7 @@ struct IWentSheet: View {
                     Text("Pre-filled with the estimate (\(ctx.money.localString(place.spend))). Change it to what you really paid.")
                         .font(.caption).foregroundStyle(Theme.inkSoft)
                 }
-                Toggle(isOn: $addMemory) { Text("Add a memory") }.tint(Theme.brassFill)
+                Toggle(isOn: $addMemory) { Text("Add a memory") }.tint(Theme.accentFill)
                 Button {
                     guard let rating else { return }
                     store.recordVisit(place, cityId: store.cityId, rating: rating, date: date, areaCount: ctx.city?.areas.count ?? 0)
@@ -317,6 +332,7 @@ struct AddToWeekSheet: View {
     @Environment(CityStore.self) private var cities
     @Environment(\.dismiss) private var dismiss
     @State private var day: String = ""
+    @State private var target: String?
     @State private var slot = 3
 
     private let slots: [(String, Int)] = [("Morning", 10 * 60), ("Lunch", 13 * 60 + 30), ("Afternoon", 16 * 60), ("Evening", 20 * 60 + 30), ("Late", 23 * 60 + 30)]
@@ -327,6 +343,7 @@ struct AddToWeekSheet: View {
         VStack(alignment: .leading, spacing: 0) {
             SheetHeader(kicker: "+ My week", title: place.name) { dismiss() }
             VStack(alignment: .leading, spacing: 16) {
+                PlanTargetPicker(target: $target)
                 Kicker("Which day")
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
@@ -347,17 +364,25 @@ struct AddToWeekSheet: View {
                 }
                 Button {
                     let s = slots[slot].1
-                    store.addPlan(PlanItem(day: day.isEmpty ? ctx.clock.todayKey : day, start: s, end: s + 90, kind: .place, title: place.name, placeId: place.id, areaName: ctx.areaName(place)))
-                    store.moment = Moment(kicker: "+ My week", title: "\(place.name) is on your plan.")
+                    let d = day.isEmpty ? ctx.clock.todayKey : day
+                    if let target, let me = Groups.shared.me {
+                        Groups.shared.addPlan(GroupPlan(day: d, start: s, end: s + 90, title: place.name, placeId: place.id, areaName: ctx.areaName(place),
+                                                        cityId: store.cityId, by: me), to: target)
+                        store.moment = Moment(kicker: "+ Our week", title: "\(place.name) is on \(Groups.shared.group(target)?.name ?? "the group")'s plan.")
+                    } else {
+                        store.addPlan(PlanItem(day: d, start: s, end: s + 90, kind: .place, title: place.name, placeId: place.id, areaName: ctx.areaName(place)))
+                        store.moment = Moment(kicker: "+ My week", title: "\(place.name) is on your plan.")
+                    }
                     dismiss()
-                } label: { Text("Add to my week").frame(maxWidth: .infinity) }
+                } label: { Text(target == nil ? "Add to my week" : "Add to the group's week").frame(maxWidth: .infinity) }
                 .buttonStyle(InkButtonStyle())
             }
             .padding(20)
             Spacer()
         }
         .paperBackground()
-        .presentationDetents([.medium])
+        // The group picker adds a row, which no longer fits a half-height sheet on a small phone.
+        .presentationDetents(Groups.shared.groups.isEmpty ? [.medium] : [.large])
         .onAppear {
             if day.isEmpty { day = ctx.clock.todayKey }
             switch place.category {

@@ -34,6 +34,7 @@ struct MoneyView: View {
                     semester(ctx, b)
                     Hairline()
                 }
+                GroupMoneyCard()
                 currencyRow(ctx)
                 Hairline()
                 VStack(alignment: .leading, spacing: 0) {
@@ -79,7 +80,7 @@ struct MoneyView: View {
                 Text(ctx.money(abs(b.left)))
                     .font(.system(size: 52, weight: .regular, design: .serif))
                     .monospacedDigit()
-                    .foregroundStyle(b.left < 0 ? Theme.oxblood : Theme.ink)
+                    .foregroundStyle(b.left < 0 ? Theme.rose : Theme.ink)
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
                 Text(b.left < 0 ? "over this week" : "left this week").font(.subheadline).foregroundStyle(Theme.inkSoft)
@@ -92,7 +93,7 @@ struct MoneyView: View {
                 Text(paceLine(ctx, b))
             }
             .font(.footnote)
-            .foregroundStyle(b.pace.isWarning ? Theme.oxblood : Theme.inkSoft)
+            .foregroundStyle(b.pace.isWarning ? Theme.rose : Theme.inkSoft)
         }
         .padding(20)
     }
@@ -121,8 +122,8 @@ struct MoneyView: View {
             let expected = min(1, b.expectedByNow / total)
             ZStack(alignment: .leading) {
                 Rectangle().fill(Theme.rule).frame(height: 3)
-                Rectangle().fill(b.pace.isWarning ? Theme.oxblood : Theme.ink).frame(width: w * spent, height: 3)
-                Rectangle().fill(Theme.brassFill).frame(width: 1.5, height: 12).offset(x: w * expected - 0.75)
+                Rectangle().fill(b.pace.isWarning ? Theme.rose : Theme.ink).frame(width: w * spent, height: 3)
+                Rectangle().fill(Theme.accentFill).frame(width: 1.5, height: 12).offset(x: w * expected - 0.75)
             }
             .frame(height: 12)
         }
@@ -135,7 +136,7 @@ struct MoneyView: View {
 
     private func leftover(_ ctx: Ctx, _ b: BudgetSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Kicker("Last week", color: Theme.brass)
+            Kicker("Last week", color: Theme.accent)
             Text("You came in \(ctx.money(b.lastWeekLeftover)) under.").font(.serif(.title3)).foregroundStyle(Theme.ink)
             Text("Move it into the treat jar for something memorable, or leave it in the pot and it's spread across the weeks ahead.")
                 .font(.footnote).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
@@ -149,7 +150,7 @@ struct MoneyView: View {
             }
         }
         .padding(20)
-        .background(Theme.brassWash.opacity(0.5))
+        .background(Theme.roseWash.opacity(0.5))
     }
 
     // MARK: Breakdown
@@ -188,7 +189,7 @@ struct MoneyView: View {
             VStack(spacing: 0) {
                 ForEach(Array(list)) { e in
                     HStack(spacing: 12) {
-                        Image(systemName: e.fromJar ? "gift" : e.category.icon).font(.footnote).foregroundStyle(e.fromJar ? Theme.brass : Theme.inkSoft).frame(width: 22)
+                        Image(systemName: e.fromJar ? "gift" : e.category.icon).font(.footnote).foregroundStyle(e.fromJar ? Theme.accent : Theme.inkSoft).frame(width: 22)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(e.placeName ?? (e.note.isEmpty ? e.category.title : e.note)).font(.subheadline).foregroundStyle(Theme.ink).lineLimit(1)
                             // the category only goes on the second line when the first line isn't already it
@@ -230,7 +231,7 @@ struct MoneyView: View {
                     GeometryReader { g in
                         ZStack(alignment: .leading) {
                             Rectangle().fill(Theme.rule).frame(height: 3)
-                            Rectangle().fill(Theme.brassFill).frame(width: g.size.width * progress, height: 3)
+                            Rectangle().fill(Theme.accentFill).frame(width: g.size.width * progress, height: 3)
                         }
                     }
                     .frame(height: 3)
@@ -238,8 +239,8 @@ struct MoneyView: View {
                 }
             }
             HStack {
-                Button("Spend from the jar") { showTreat = true }.buttonStyle(InkButtonStyle(filled: false, tint: Theme.brass))
-                    .disabled(b.jarBalance <= 0).opacity(b.jarBalance <= 0 ? 0.5 : 1)
+                Button("Spend from the jar") { showTreat = true }.buttonStyle(InkButtonStyle(filled: false, tint: Theme.accent))
+                    .disabled(b.jarBalance <= 0)
                 Button(goal > 0 ? "Change goal" : "Set a goal") { showJarGoal = true }.buttonStyle(QuietButtonStyle())
             }
             let deposits = store.data.jar.deposits.filter { $0.amount > 0 }.sorted { $0.date > $1.date }.prefix(4)
@@ -325,7 +326,7 @@ struct MoneyView: View {
                             .font(.caption).foregroundStyle(Theme.inkSoft)
                     }
                 }
-                .tint(Theme.brassFill)
+                .tint(Theme.accentFill)
             } else {
                 Text("Amounts are in \(ctx.money.local).").font(.footnote).foregroundStyle(Theme.inkSoft)
             }
@@ -407,7 +408,7 @@ struct LogExpenseSheet: View {
                                 Text("Jar: \(ctx.money(ctx.budget.jarBalance)). Doesn't touch this week's figure.").font(.caption).foregroundStyle(Theme.inkSoft)
                             }
                         }
-                        .tint(Theme.brassFill)
+                        .tint(Theme.accentFill)
                     }
                     Button {
                         guard var a = parseAmount(amount), a > 0 else { return }

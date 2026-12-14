@@ -32,7 +32,7 @@ struct ListsView: View {
                 Button { segmentRaw = s.rawValue } label: {
                     VStack(spacing: 6) {
                         Text(s.title).font(.system(.subheadline, weight: on ? .semibold : .regular)).foregroundStyle(on ? Theme.ink : Theme.inkSoft)
-                        Rectangle().fill(on ? Theme.brassFill : Color.clear).frame(height: 1.5)
+                        Rectangle().fill(on ? Theme.accentFill : Color.clear).frame(height: 1.5)
                     }
                     .frame(minHeight: 44).fixedSize()
                 }
@@ -56,7 +56,7 @@ struct ListsView: View {
                 .layoutPriority(1)
                 Spacer(minLength: 12)
                 Button { showRecap = true } label: {
-                    Text("My semester").font(.footnote.weight(.semibold)).foregroundStyle(Theme.brass).lineLimit(1).fixedSize().frame(minHeight: 44)
+                    Text("My semester").font(.footnote.weight(.semibold)).foregroundStyle(Theme.accent).lineLimit(1).fixedSize().frame(minHeight: 44)
                 }
                 .buttonStyle(.plain)
             }
@@ -104,7 +104,7 @@ struct ListsView: View {
                             VStack(alignment: .leading, spacing: 3) {
                                 HStack(spacing: 6) {
                                     Text(last.placeName).font(.serif(.headline, weight: .semibold)).foregroundStyle(Theme.ink)
-                                    if good >= 3 { Image(systemName: "star.fill").font(.caption).foregroundStyle(Theme.brass).accessibilityLabel("Your spot") }
+                                    if good >= 3 { Image(systemName: "star.fill").font(.caption).foregroundStyle(Theme.accent).accessibilityLabel("Your spot") }
                                 }
                                 let visits = byPlace[last.placeId]?.count ?? 1
                                 Text("\(visits) visit\(visits == 1 ? "" : "s") · last \(ctx.clock.format(last.date, "dMMM"))\(place.flatMap { ctx.areaName($0) }.map { " · \($0)" } ?? "")")
@@ -136,7 +136,7 @@ struct ListsView: View {
                 Text("\(saved.count) saved").font(.footnote).foregroundStyle(Theme.inkSoft)
                 Spacer()
                 ShareLink(item: SharePayload.list(ctx: ctx, name: "Places I want to go in \(ctx.city?.name ?? "")", places: saved.compactMap { cities.places[$0.placeId] }).shareText) {
-                    Label("Share list", systemImage: "square.and.arrow.up").font(.footnote).foregroundStyle(Theme.brass).frame(minHeight: 44)
+                    Label("Share list", systemImage: "square.and.arrow.up").font(.footnote).foregroundStyle(Theme.accent).frame(minHeight: 44)
                 }
             }
             .padding(.horizontal, 20)
@@ -179,7 +179,7 @@ struct ListsView: View {
                     Kicker([ctx.clock.format(e.date, "EEEdMMMM"), e.placeName].compactMap { $0 }.joined(separator: " · "))
                     Spacer()
                     Button { toggleFavourite(e) } label: {
-                        Image(systemName: e.favourite ? "star.fill" : "star").foregroundStyle(e.favourite ? Theme.brass : Theme.inkFaint).frame(width: 40, height: 40)
+                        Image(systemName: e.favourite ? "star.fill" : "star").foregroundStyle(e.favourite ? Theme.accent : Theme.inkFaint).frame(width: 40, height: 40)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(e.favourite ? "Remove from favourite lines" : "Mark as a favourite line")
@@ -187,7 +187,7 @@ struct ListsView: View {
                 Text("“\(e.line)”").font(.serif(.title3)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
                 if !e.with.isEmpty { Text("With \(e.with)").font(.footnote).foregroundStyle(Theme.inkSoft) }
                 if let f = e.firstId, let first = Firsts.all.first(where: { $0.id == f }) {
-                    Badge(text: first.title, icon: "sparkle", tint: Theme.brass)
+                    Badge(text: first.title, icon: "sparkle", tint: Theme.accent)
                 }
             }
             .padding(20)
@@ -220,7 +220,7 @@ struct ListsView: View {
                 if let next {
                     let walk = Geo.walkMinutes(Geo.metres(home.lat, home.lon, next.element.y, next.element.x))
                     VStack(alignment: .leading, spacing: 6) {
-                        Kicker("Next to explore", color: Theme.brass)
+                        Kicker("Next to explore", color: Theme.accent)
                         Text(next.element.n).font(.serif(.title2)).foregroundStyle(Theme.ink)
                         Text("\(Geo.walkLabel(walk)) from \(ctx.homeName) · \(next.element.c) places on the map").font(.footnote).foregroundStyle(Theme.inkSoft)
                         Button {

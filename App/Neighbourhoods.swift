@@ -62,7 +62,7 @@ enum Vibe: String, CaseIterable, Identifiable {
         case .culture: return PlaceCategory.culture.color
         case .green: return PlaceCategory.outdoors.color
         case .shopping: return PlaceCategory.shops.color
-        case .mixed: return Theme.brassFill
+        case .mixed: return Theme.accentFill
         case .local: return Theme.inkFaint
         }
     }
@@ -285,4 +285,32 @@ struct NeighbourhoodMap {
         }
         return out
     }
+}
+
+// MARK: - Neighbourhood lists from before
+
+/// A city's neighbourhoods as they were before the app saved where a home base is (14 Dec 2026), for
+/// cities whose list has changed since. Older saved data points at these by number (the home base) or by
+/// name (wanders), so this is how it finds the neighbourhood that's there now.
+enum AreasBefore {
+    static func list(_ cityId: String) -> [(n: String, y: Double, x: Double)]? { byCity[cityId] }
+
+    private static let byCity: [String: [(n: String, y: Double, x: Double)]] = [
+        // Lisbon before it took the names students use (Bairro Alto, Chiado, Baixa…)
+        "lisbon": [
+            ("Encarnação", 38.71058, -9.14366), ("Anjos", 38.72451, -9.13492), ("Areeiro", 38.74138, -9.13218),
+            ("Saldanha", 38.73392, -9.14484), ("Restelo", 38.70195, -9.21310), ("Santa Maria Maior", 38.71224, -9.13574),
+            ("Campo Pequeno", 38.74085, -9.14717), ("Mercês", 38.71340, -9.15079), ("Santa Justa", 38.71472, -9.14029),
+            ("São Paulo", 38.70687, -9.14675), ("Cais do Sodré", 38.70568, -9.14355), ("Santos-o-Velho", 38.70732, -9.15738),
+            ("Santo Amaro", 38.70245, -9.18296), ("São José", 38.71863, -9.14310), ("Alfama", 38.71177, -9.12838),
+            ("Santa Catarina", 38.71174, -9.14759), ("São Bento", 38.71103, -9.15316),
+            ("São Sebastião da Pedreira", 38.73015, -9.15214), ("Mártires", 38.70895, -9.14007), ("Graça", 38.71827, -9.12949),
+            ("Sé", 38.70954, -9.13286), ("Almada Velha", 38.68290, -9.15849), ("Campolide", 38.72789, -9.16461),
+            ("Socorro", 38.71688, -9.13397), ("Rato", 38.72011, -9.15484), ("Santo Condestável", 38.71880, -9.16978),
+            ("Coração de Jesus", 38.72358, -9.14621), ("Prazeres", 38.70632, -9.16845),
+            ("São Vicente de Fora", 38.71617, -9.12602), ("Santo António", 38.72206, -9.15143),
+            ("Santa Isabel", 38.71919, -9.16104), ("Lapa", 38.71307, -9.16012), ("Pedrouços", 38.69565, -9.22098),
+            ("São João", 38.72759, -9.11769), ("Cacilhas", 38.68726, -9.14820), ("Pena", 38.72178, -9.13995)
+        ],
+    ]
 }

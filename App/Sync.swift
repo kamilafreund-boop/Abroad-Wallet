@@ -464,7 +464,7 @@ struct AppleSignInButton: View {
             .id(scheme) // the style is fixed when the button is made
             .frame(height: 48)
             if let error {
-                Text(error).font(.caption).foregroundStyle(Theme.oxblood).fixedSize(horizontal: false, vertical: true)
+                Text(error).font(.caption).foregroundStyle(Theme.rose).fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -495,7 +495,7 @@ struct GoogleSignInButton: View {
                 .buttonStyle(.plain)
                 .disabled(working)
                 if let error {
-                    Text(error).font(.caption).foregroundStyle(Theme.oxblood).fixedSize(horizontal: false, vertical: true)
+                    Text(error).font(.caption).foregroundStyle(Theme.rose).fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
@@ -535,7 +535,7 @@ struct AccountRows: View {
                         Text(account.name.map { "Signed in with \(account.provider.label) as \($0)" } ?? "Signed in with \(account.provider.label)")
                         TimelineView(.periodic(from: .now, by: 30)) { _ in
                             Text(statusLine)
-                                .font(.caption).foregroundStyle(isProblem ? Theme.oxblood : Theme.inkSoft)
+                                .font(.caption).foregroundStyle(isProblem ? Theme.rose : Theme.inkSoft)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -548,7 +548,7 @@ struct AccountRows: View {
                 Hairline()
                 button("Sign out", icon: "rectangle.portrait.and.arrow.right") { confirmSignOut = true }
                 Hairline()
-                button("Delete account", icon: "person.crop.circle.badge.xmark", tint: Theme.oxblood) { confirmDelete = true }
+                button("Delete account", icon: "person.crop.circle.badge.xmark", tint: Theme.rose) { confirmDelete = true }
             } else {
                 if let notice = sync.notice {
                     Text(notice).font(.caption).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true).padding(.top, 8)

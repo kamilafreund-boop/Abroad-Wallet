@@ -77,7 +77,7 @@ struct CityMapView: View {
                     for i in order {
                         let a = city.areas[i]
                         let pt = proj.point(a.y, a.x)
-                        let text = ctx.resolve(Text(a.n).font(.system(size: 9, weight: .medium)).foregroundColor(explored.contains(i) ? Theme.brass : Theme.inkFaint))
+                        let text = ctx.resolve(Text(a.n).font(.system(size: 9, weight: .medium)).foregroundColor(explored.contains(i) ? Theme.accent : Theme.inkFaint))
                         let sz = text.measure(in: CGSize(width: 160, height: 20))
                         let box = CGRect(x: pt.x - sz.width / 2 - 2, y: pt.y - sz.height / 2 - 1, width: sz.width + 4, height: sz.height + 2)
                         guard bounds.contains(box), !taken.contains(where: { $0.intersects(box) }) else { continue }
@@ -140,7 +140,7 @@ struct ExploredMapView: View {
                     let r = CGFloat(5 + 9 * sqrt(Double(a.c) / maxC))
                     let rect = CGRect(x: pt.x - r, y: pt.y - r, width: r * 2, height: r * 2)
                     if explored.contains(i) {
-                        ctx.fill(Path(ellipseIn: rect), with: .color(Theme.brassFill))
+                        ctx.fill(Path(ellipseIn: rect), with: .color(Theme.accentFill))
                     } else {
                         ctx.stroke(Path(ellipseIn: rect), with: .color(i == highlight ? Theme.ink : Theme.ruleStrong), style: StrokeStyle(lineWidth: i == highlight ? 1.5 : 0.8, dash: i == highlight ? [] : [2, 2]))
                     }
