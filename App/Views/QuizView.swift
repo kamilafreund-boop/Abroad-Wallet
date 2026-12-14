@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// About ten questions, under two minutes. Designed to reveal real habits, not just preferences.
+/// Fifteen questions, about three minutes. Designed to reveal real habits, not just preferences;
+/// many take up to three answers, because most people are more than one thing.
 struct QuizView: View {
     var isOnboarding = false
     var onDone: (() -> Void)? = nil
@@ -13,7 +14,7 @@ struct QuizView: View {
     @State private var answered: Set<Int> = []
     @State private var retaking = false
 
-    private let count = 10
+    private let count = 15
 
     var body: some View {
         let currency = cities.entry(store.cityId)?.currency ?? "EUR"
@@ -38,16 +39,21 @@ struct QuizView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     switch q {
                     case -1: intro
-                    case 0: multi("Your best weeks have a lot of…", hint: "Pick up to two", options: BestWeek.allCases, title: { $0.title }, detail: { $0.detail }, selection: $p.bestWeeks)
+                    case 0: multi("Your best weeks have a lot of…", hint: "Pick up to three", options: BestWeek.allCases, title: { $0.title }, detail: { $0.detail }, selection: $p.bestWeeks)
                     case 1: single("Who are you usually out with?", options: Company.allCases, title: { $0.title }, value: p.company) { p.company = $0 }
-                    case 2: single("How many nights a week do you go out?", options: [0, 1, 2, 3], title: { ["Rarely, if ever", "One", "Two", "Three or more"][$0] }, value: p.nightsOut) { p.nightsOut = $0 }
-                    case 3: single("A free morning is for…", options: Morning.allCases, title: { $0.title }, value: p.morning) { p.morning = $0 }
-                    case 4: single("A free afternoon is for…", options: Afternoon.allCases, title: { $0.title }, value: p.afternoon) { p.afternoon = $0 }
-                    case 5: single("When you eat out, you go for…", options: Eating.allCases, title: { $0.title }, value: p.eating) { p.eating = $0 }
-                    case 6: single("What does dinner out usually cost you?", options: [1, 2, 3, 4], title: { priceLabel($0, eur: [12, 25, 45, 80], code: currency, scale: cost) }, value: p.dinnerLevel) { p.dinnerLevel = $0 }
-                    case 7: single("And a night out, all in?", options: [1, 2, 3, 4], title: { priceLabel($0, eur: [15, 35, 60, 100], code: currency, scale: cost) }, value: p.nightLevel) { p.nightLevel = $0 }
-                    case 8: multi("What do you want more of?", hint: "Pick up to two", options: WantMore.allCases, title: { $0.title }, detail: { _ in nil }, selection: $p.wantMore)
-                    case 9: needs
+                    case 2: single("How many nights a week do you go out?", options: [0, 1, 2, 3, 4], title: { ["Rarely, if ever", "One", "Two", "Three", "Four or more"][$0] }, value: p.nightsOut) { p.nightsOut = $0 }
+                    case 3: multi("When you do go out, it's for…", hint: "Pick up to three", options: BarVibe.allCases, title: { $0.title }, detail: { _ in nil }, selection: list(\.barVibes))
+                    case 4: single("On a free day, you're up…", options: WakeTime.allCases, title: { $0.title }, value: p.wake) { p.wake = $0 }
+                    case 5: multi("A free morning is for…", hint: "Pick up to three", options: Morning.allCases, title: { $0.title }, detail: { _ in nil }, selection: firstOf(\.mornings, primary: \.morning))
+                    case 6: multi("A free afternoon is for…", hint: "Pick up to three", options: Afternoon.allCases, title: { $0.title }, detail: { _ in nil }, selection: firstOf(\.afternoons, primary: \.afternoon))
+                    case 7: multi("When you eat out, you go for…", hint: "Pick up to three", options: Eating.allCases, title: { $0.title }, detail: { _ in nil }, selection: firstOf(\.eatings, primary: \.eating))
+                    case 8: multi("Food you'd cross town for", hint: "Pick up to three", options: Cuisine.allCases, title: { $0.title }, detail: { _ in nil }, selection: list(\.cuisines))
+                    case 9: single("What does dinner out usually cost you?", options: [1, 2, 3, 4], title: { priceLabel($0, eur: [12, 25, 45, 80], code: currency, scale: cost) }, value: p.dinnerLevel) { p.dinnerLevel = $0 }
+                    case 10: single("And a night out, all in?", options: [1, 2, 3, 4], title: { priceLabel($0, eur: [15, 35, 60, 100], code: currency, scale: cost) }, value: p.nightLevel) { p.nightLevel = $0 }
+                    case 11: single("How do you get around?", options: Getting.allCases, title: { $0.title }, value: p.getting) { p.getting = $0 }
+                    case 12: single("Tourist spots?", options: Touristy.allCases, title: { $0.title }, value: p.touristy) { p.touristy = $0 }
+                    case 13: multi("What do you want more of?", hint: "Pick up to three", options: WantMore.allCases, title: { $0.title }, detail: { _ in nil }, selection: $p.wantMore)
+                    case 14: needs
                     default: result(currency)
                     }
                 }
@@ -62,6 +68,20 @@ struct QuizView: View {
     }
 
     private func advance() { withAnimation(nil) { q += 1 } }
+
+    /// A binding to one of the profile's optional lists (empty when never answered).
+    private func list<T>(_ path: WritableKeyPath<TasteProfile, [T]?>) -> Binding<[T]> {
+        Binding(get: { p[keyPath: path] ?? [] }, set: { p[keyPath: path] = $0 })
+    }
+
+    /// A multi-answer list whose first pick also becomes the single answer older code reads.
+    private func firstOf<T>(_ path: WritableKeyPath<TasteProfile, [T]?>, primary: WritableKeyPath<TasteProfile, T>) -> Binding<[T]> {
+        Binding(get: { p[keyPath: path] ?? (retaking ? [p[keyPath: primary]] : []) },
+                set: { new in
+                    p[keyPath: path] = new
+                    if let first = new.first { p[keyPath: primary] = first }
+                })
+    }
 
     private func priceLabel(_ level: Int, eur: [Double], code: String, scale: Double) -> String {
         let tier = MoneyFormat.tierTitle(level, code: code)
@@ -78,9 +98,9 @@ struct QuizView: View {
     private var intro: some View {
         VStack(alignment: .leading, spacing: 18) {
             Kicker("Taste quiz", color: Theme.brass)
-            Text("Ten quick questions about how you actually spend your time.")
+            Text("Fifteen quick questions about how you actually spend your time.")
                 .font(.system(size: 32, design: .serif)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
-            Text("Under two minutes. Your answers set the starting point; after that the app learns from what you rate, save, skip and spend. All of it stays on this phone.")
+            Text("About three minutes. Pick more than one answer where it fits; the more honest you are, the better your first suggestions. After that the app learns from what you rate, save, skip, finish and spend. All of it stays on this phone.")
                 .font(.subheadline).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
             Button { q = 0 } label: { Text("Start the quiz").frame(maxWidth: .infinity) }
                 .buttonStyle(InkButtonStyle())
@@ -118,7 +138,7 @@ struct QuizView: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
-    private func single<T: Hashable>(_ text: String, options: [T], title: @escaping (T) -> String, value: T, set: @escaping (T) -> Void) -> some View {
+    private func single<T: Hashable>(_ text: String, options: [T], title: @escaping (T) -> String, value: T?, set: @escaping (T) -> Void) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             question(text)
             ForEach(options, id: \.self) { o in
@@ -132,7 +152,7 @@ struct QuizView: View {
         }
     }
 
-    private func multi<T: Hashable>(_ text: String, hint: String, options: [T], title: @escaping (T) -> String, detail: @escaping (T) -> String?, selection: Binding<[T]>) -> some View {
+    private func multi<T: Hashable>(_ text: String, hint: String, options: [T], title: @escaping (T) -> String, detail: @escaping (T) -> String?, selection: Binding<[T]>, max: Int = 3) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             question(text, hint: hint)
             ForEach(options, id: \.self) { o in
@@ -141,7 +161,7 @@ struct QuizView: View {
                     if on { selection.wrappedValue.removeAll { $0 == o } }
                     else {
                         selection.wrappedValue.append(o)
-                        if selection.wrappedValue.count > 2 { selection.wrappedValue.removeFirst() }
+                        if selection.wrappedValue.count > max { selection.wrappedValue.removeFirst() }
                     }
                 }
                 Hairline()
@@ -171,12 +191,23 @@ struct QuizView: View {
         }
     }
 
+    /// A second line for the profile card built from the newer answers.
+    private var details: String {
+        var bits: [String] = []
+        if let v = p.barVibes, !v.isEmpty { bits.append("Nights: " + v.prefix(2).map { $0.title.lowercased() }.joined(separator: ", ")) }
+        if let c = p.cuisines, !c.isEmpty { bits.append("Food: " + c.prefix(2).map { $0.title.lowercased() }.joined(separator: ", ")) }
+        if let w = p.wake { bits.append("Up \(w.title.lowercased())") }
+        if let t = p.touristy, t != .mix { bits.append(t == .avoid ? "Off the tourist trail" : "Loves the classics") }
+        return bits.joined(separator: " · ")
+    }
+
     private func result(_ currency: String) -> some View {
         VStack(alignment: .leading, spacing: 18) {
             Kicker("Your profile", color: Theme.brass)
             Text(p.summary(currency: currency)).font(.system(size: 30, design: .serif)).foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("This is just the starting point. Every rating, save, skip and expense makes the suggestions better, all on this phone. You can retake the quiz any time from Discover.")
+            Text(details).font(.subheadline).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+            Text("This is just the starting point. Every rating, save, skip, finished plan and expense makes the suggestions better, all on this phone. You can retake the quiz any time from Settings.")
                 .font(.subheadline).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
             Button {
                 store.data.profile = p
