@@ -5,8 +5,8 @@
   "bars": ["Rathaus Brauerei", "Roadhouse", "Seebad Luzern"],
   "rooftops": ["The Penthouse"],
   "beach": [],
-  "food": ["Wirtshaus Galliker", "Old Swiss House", "Zunfthaus zu Pfistern", "Wirtshaus Taube"],
+  "food": ["Wirtshaus Galliker|Galliker", "Old Swiss House", "Zunfthaus zu Pfistern|Pfistern", "Wirtshaus Taube"],
   "brunch": [],
-  "coffee": ["Confiserie Bachmann", "Café Heini"],
-  "live": ["KKL Luzern", "Schüür", "Jazzkantine", "Sedel", "Treibhaus"]
+  "coffee": ["Confiserie Bachmann|Bachmann", "Café Heini"],
+  "live": ["KKL Luzern", "Schüür|Konzerthaus Schüür", "Jazzkantine", "Sedel|Musikzentrum Sedel", "Treibhaus|Jugendhaus Treibhaus"]
 }

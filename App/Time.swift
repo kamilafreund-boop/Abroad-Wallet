@@ -212,6 +212,13 @@ enum Geo {
 
     static func walkLabel(_ minutes: Int) -> String {
         if minutes <= 50 { return "\(minutes) min walk" }
+        // regions and islands (Thailand, Sicily) span hundreds of kilometres: past about 18 km a
+        // distance reads better than "≈ 3332 min by transit"
+        if minutes > 300 {
+            let km = Double(minutes) * 80 / 1.3 / 1000
+            let shown = km >= 100 ? Int((km / 10).rounded()) * 10 : Int(km.rounded())
+            return "≈ \(shown) km away"
+        }
         let transit = max(10, Int((Double(minutes) * 0.35).rounded()))
         return "≈ \(transit) min by transit"
     }

@@ -1,6 +1,6 @@
 # Place data coverage report
 
-Built 2026-12-13. Data © OpenStreetMap contributors (ODbL).
+Built 2026-12-14. Data © OpenStreetMap contributors (ODbL).
 
 | City | Places | Bars | Clubs & music | Well known matched | Areas | Where people go out | Hours parsed |
 |---|---:|---:|---:|---:|---:|---|---:|
@@ -48,10 +48,31 @@ Built 2026-12-13. Data © OpenStreetMap contributors (ODbL).
 | Copenhagen | 2026 | 450 | 54 | 51/56 | 32 | Indre By, Vestervold, Kødbyen, Nørrevold, Humleby | 79% |
 | Stockholm | 1850 | 275 | 30 | 44/56 | 36 | Södermalm, Norrmalm, Gamla stan, Zinkensdamm | 83% |
 | Athens | 1929 | 335 | 72 | 29/49 | 36 | Psiri, Gkazi, Exarcheia, Plaka, Akadimia | 82% |
+| Mykonos | 174 | 22 | 6 | 14/31 | 18 | Plintri, Yialos, Mykonos | 93% |
+| Hvar | 167 | 18 | 3 | 10/15 | 5 | Hvar, Borić | 93% |
+| Malta | 840 | 133 | 7 | 21/25 | 17 | Saint Julian's, Valletta, Sliema | 87% |
+| Iceland | 535 | 62 | 13 | 34/43 | 18 | Miðbær, Þingholt, Skuggahverfi | 83% |
+| Tromsø | 189 | 21 | 3 | 11/15 | 11 | Nordbyen, Nerstranda, Vervet | 85% |
+| Interlaken | 244 | 26 | 5 | 10/13 | 14 | Spielmatte, Interlaken, Spielhölzli, Auf der Fuhren | 82% |
+| Chamonix | 156 | 36 | 0 | 8/15 | 5 | Chamonix-Mont-Blanc, Les Favrands, Les Pècles | 86% |
+| Lucerne | 527 | 71 | 10 | 13/16 | 16 | Neustadt, Kleinstadt, Altstadt | 67% |
+| South of France | 1235 | 270 | 25 | 34/49 | 36 | Vieux Nice, Cannes, Le Port | 87% |
+| Albania | 1061 | 280 | 16 | 8/13 | 36 | Libri Universitar, Tregu Çam, Ish Merkata | 96% |
+| Morocco | 794 | 54 | 11 | 24/30 | 25 | Guéliz, L'Hivernage, Mouassine | 93% |
+| Tel Aviv | 1289 | 153 | 20 | 32/47 | 36 | Florentin, Lev Tel Aviv, Old North, Kerem HaTeimanim, Neve Sha'anan | 86% |
+| Cape Town | 845 | 77 | 16 | 40/50 | 24 | City Centre, De Waterkant, V&A Waterfront | 93% |
 | Tokyo | 2081 | 450 | 81 | 38/59 | 36 | Kabukichō, Udagawachō, Dōgenzaka, Roppongi, Shibuya | 81% |
+| Kyoto | 1016 | 186 | 7 | 28/44 | 14 | Sanjō, Karasuma, Nishiki, Pontochō, Nijō | 82% |
+| Thailand | 2050 | 450 | 121 | 48/66 | 36 | Patong, Tha Phae Gate, Ruam Rudi, Nimman, Old City | 92% |
+| Bali | 903 | 166 | 21 | 46/53 | 17 | Seminyak, Kerobokan Kelod, Pererenan, Ubud, Legian | 98% |
 | Sydney | 1956 | 450 | 32 | 44/60 | 36 | Wynyard, Koreatown, Darlinghurst | 86% |
+| Melbourne | 1928 | 450 | 27 | 46/61 | 34 | Fitzroy, Melbourne CBD, East End Theatre District, Greek Precinct, Collingwood | 84% |
+| Perth | 1034 | 179 | 27 | 34/53 | 15 | Northbridge, Fremantle, Perth Cultural Centre, Perth CBD | 79% |
+| Byron Bay | 142 | 14 | 2 | 13/21 | 1 | Byron Bay | 100% |
+| Cairns | 268 | 19 | 2 | 14/19 | 8 | Cairns City, Cairns North | 83% |
+| Queenstown | 274 | 40 | 2 | 29/35 | 6 | Queenstown, Wānaka, Arrowtown | 91% |
 
-Not yet fetched: Greek Islands, Mykonos, Dubrovnik, Hvar, Malta, Iceland, Tromsø, Interlaken, Zermatt, Chamonix, Lucerne, South of France, Albania, Morocco, Tel Aviv, Cape Town, Kyoto, Thailand, Bali, Melbourne, Perth, Byron Bay, Cairns, Queenstown.
+Not yet fetched: Greek Islands, Dubrovnik, Zermatt.
 
 ## Curated names not found
 
@@ -145,9 +166,51 @@ Check these by hand, or add them to OpenStreetMap.
 
 **Athens**: Six d.o.g.s (clubs), Baba Au Rum (bars), Gin Joint (bars), Booze Cooperativa (bars), Hoxton (bars), GB Roof Garden (rooftops), Akanthus (beach), Bolivar Beach Bar (beach), Balux (beach), Astir Beach (beach), Yabanaki (beach), Lukumades (food), Seychelles (food), Taf Coffee (coffee), Mind the Cup (coffee), Little Tree Books & Coffee (coffee), Half Note Jazz Club (live), Fuzz Club (live), Kyttaro Live (live), Gazarte (live)
 
+**Mykonos**: Lio (clubs), Bonbonniere (clubs), Galleraki (bars), Katerina's Bar (bars), Scarpa (bars), 180° Sunset Bar (bars), Pierro's (bars), Queen of Mykonos (bars), SantAnna (beach), Alemagou (beach), Principote (beach), Kalua (beach), Solymar (beach), Kiki's Tavern (food), Fokos Taverna (food), Sea Satin Market (food), Gioras Wood Bakery (food)
+
+**Hvar**: Pink Champagne (clubs), Carpe Diem Beach (beach), Falko Beach (beach), Laganini Lounge Bar & Fish House (beach), Zlatna Školjka (food)
+
+**Malta**: Gianpula Village (clubs), Ryan's Irish Pub (bars), Twenty Two (rooftops), Coffee Circus Lab (coffee)
+
+**Iceland**: Austur (clubs), b5 (clubs, too generic), Bankastræti Club (clubs), Session Craft Bar (bars), Loftið (bars), Bergsson Mathús (brunch), Café Paris (brunch, too generic), Stofan Café (coffee), Kex Hostel (live)
+
+**Tromsø**: Driv (clubs), Kaos (clubs), Raketten (bars), Skibsbroen (rooftops)
+
+**Interlaken**: Balmers Club (clubs), 3 Tells (bars), Gepsi Bar (bars)
+
+**Chamonix**: MBC (bars), Bar'd Up (bars), Monkey Bar (bars), Wild Wallabies (bars), Le Cap Horn (food), La Crèmerie du Glacier (food), Les Vieilles Luges (food)
+
+**Lucerne**: Rok Klub (clubs), Seebad Luzern (bars), KKL Luzern (live)
+
+**South of France**: Gotha Club (clubs), Les Caves du Roy (clubs), Le Papagayo (clubs), Le Smarties (bars), Bar du Port (bars, too generic), Blue Gin (rooftops), Club 55 (beach, too generic), Tahiti Beach (beach), Hi Beach (beach), La Siesta (beach), Plage Belles Rives (beach), Le Volume (live), Théâtre Lino Ventura (live), Salle des Étoiles (live), Palais Nikaïa (live)
+
+**Albania**: Folie Terrace (clubs), Destil (bars), Havana Beach Club (beach), Folie Marine (beach), Uka Farm (food)
+
+**Morocco**: Pacha Marrakech (clubs), Bô & Zin (bars), El Fenn (rooftops), Paradis Plage (beach), Plus61 (food), Nur (food)
+
+**Tel Aviv**: The Block (clubs), Radio EPGB (clubs), Lima Lima (clubs), Imperial Craft Cocktail Bar (bars), Concierge (bars), Jasper Johns (bars), Clara (beach), Manta Ray (beach), North Abraxas (food), Shila (food), The Container (food), Nechama Vahetzi (brunch), Zappa (live), Beit Haamudim (live), Ozen Bar (live)
+
+**Cape Town**: Club 31 (clubs, too generic), Fiction (clubs), Harringtons (clubs), Outrage of Modesty (bars), Beerhouse (bars), Woodstock Brewery (bars), The Willaston Bar (rooftops), Grand Daddy (rooftops), La Med (beach), V&A Food Market (food)
+
 **Tokyo**: Sound Museum Vision (clubs), Atom Tokyo (clubs), Zero Tokyo (clubs), Warp Shinjuku (clubs), V2 Tokyo (clubs), Oath (clubs), Spread (clubs), Gen Yamamoto (bars), Star Bar Ginza (bars), Zoetrope (bars), Shibuya Sky (rooftops), Sushi Dai (food), Tonkatsu Maisen (food), Koffee Mameya (coffee), About Life Coffee Brewers (coffee), Chatei Hatou (coffee), Liquidroom (live), Shinjuku Loft (live), Shimokitazawa Shelter (live), Shibuya Club Quattro (live), Billboard Live Tokyo (live)
 
+**Kyoto**: World Kyoto (clubs), Bar Finlandia (bars), Kyoto Brewing Company (bars), Kyoto Beer Lab (bars), Tadg's Irish Pub (bars), Shinpuku Saikan (food), Kichi Kichi (food), Kyoto Ramen Koji (food), Kikunoi (food), Smart Coffee (brunch), Okaffe Kyoto (coffee), Elephant Factory Coffee (coffee), Rokuyosha (coffee), Salon de thé François (coffee), Jittoku (live), Urbanguild (live)
+
+**Thailand**: Studio Lam (clubs), Havana Social (bars), Backstage Cocktail Bar (bars), Mellow Mountain (bars), Mahanakhon Bangkok SkyBar (rooftops), Catch Beach Club (beach), Kudo Beach Club (beach), Amsterdam Bar (beach, too generic), Or Tor Kor Market (food), Chatuchak Weekend Market (food), Wattana Panich (food), Gaggan (food), Le Du (food, too generic), Featherstone (brunch), Rustic & Blue (brunch), Ink & Lion Café (coffee), Adhere the 13th Blues Bar (live), Jazz Happens! (live)
+
+**Bali**: Savaya (clubs), Red Ruby (clubs), Lacalita (bars), Atlas Beach Club (beach), Sundays Beach Club (beach), Mozaic (food), Betelnut Café (brunch)
+
 **Sydney**: Kit & Kaboodle (clubs), Stonewall Hotel (clubs), Maybe Sammy (bars), Shady Pines Saloon (bars), Uncle Ming's (bars), Archie Rose (bars), Henry Deane (rooftops), The Rook (rooftops), Bucket List (beach), North Bondi RSL (beach), Bondi Beach Public Bar (beach), Coogee Pavilion (beach), Three Blue Ducks (brunch), Bread & Circus (brunch), Venue 505 (live), Foundry616 (live)
+
+**Melbourne**: Revolver Upstairs (clubs), Brown Alley (clubs), Ferdydurke (clubs), Hugs & Kisses (clubs), Love Machine (clubs), Lucky Coq (clubs), Ms Collins (clubs), Bar Margaux (bars), Romeo Lane (bars), Mountain Goat Brewery (bars), Campari House (rooftops), The Emerson (rooftops), Brother Baba Budan (coffee), Northcote Social Club (live), Bird's Basement (live)
+
+**Perth**: Pleasure Club (clubs), Hip-E Club (clubs), Alabama Song (bars), Lalla Rookh (bars), Wolf Lane (bars), Helvetica (bars), The Flour Factory (bars), Varnish on King (bars), Hula Bula Bar (bars), Bob's Bar (rooftops), Bib & Tucker (beach), Petition Kitchen (food), Hummus Club (food), Kakulas Bros (food), Telegram Coffee (coffee), Five Senses Coffee (coffee), La Veen Coffee (coffee), Mojo's (live), Lyric's Underground (live)
+
+**Byron Bay**: Cheeky Monkey's (clubs), Lala Land (clubs), Railway Friendly Bar (bars), St Elmo (bars), Byron Bay Brewery (bars), Beach Hotel (beach), Rae's on Wategos (beach), Three Blue Ducks (food)
+
+**Cairns**: Gilligan's (clubs), Shenannigans (bars), Prawn Star (food), Flying Monkey Café (coffee), Tanks Arts Centre (live)
+
+**Queenstown**: Vinyl Underground (clubs), Rhino's Ski Shack (bars), Blue Door Bar (bars), Rhyme x Reason Brewery (bars), Cardrona Hotel (bars), Federal Diner (brunch)
 
 ## Prefix matches (review)
 
@@ -227,6 +290,42 @@ Check these by hand, or add them to OpenStreetMap.
 
 **Athens**: A for Athens → A for Athens rooftop bar
 
+**Mykonos**: Cavo Paradiso → Cavo Paradiso Club Mykonos; Caprice → Caprice of Mykonos
+
+**Hvar**: Carpe Diem → Carpe Diem BEACH; Hula-Hula Beach Bar → Hula Hula Bar
+
+**Malta**: Trabuxu Wine Bar → Trabuxù; Gugar → Ġugar Hangout & Bar; Yard 32 → Yard 32 Gin & Tapas Bar; Black Gold Saloon → Black Gold Saloon Malta; Medasia Playa → Medasia; Crystal Palace → Crystal Palace Bar (Is-Serkin)
+
+**Iceland**: Ölstofa Kormáks og Skjaldar → Ölstofa
+
+**Tromsø**: Mathallen Tromsø → Mathallen
+
+**Interlaken**: Hüsi Bierhaus → Hüsi
+
+**Lucerne**: Jazzkantine → Jazzkantine zum Graben
+
+**South of France**: Jimmy'z → Jimmy’z Monte-Carlo; Café de Paris Monte-Carlo → Café de Paris
+
+**Albania**: Hemingway Bar → Hemingway Bar Tirana
+
+**Morocco**: Theatro Marrakech → TheatrO; Le Baromètre → Baromètre Marrakech
+
+**Tel Aviv**: Gagarin → Gagarin Tel Aviv; Paris Texas → Paris Texas Burger
+
+**Cape Town**: Truth Coffee → Truth Coffee Roasting; Origin Coffee Roasting → Origin; Deluxe Coffeeworks → Deluxe; Bean There Coffee → Bean There
+
 **Tokyo**: Two Rooms → Two Rooms Bar & Grill; Bear Pond Espresso → Bear Pond
 
+**Kyoto**: Sake Bar Yoramu → Sake bar; Weekenders Coffee → Weekenders Coffee Tominokoji
+
+**Thailand**: Illuzion → Illuzion Phuket; Choppers Bar → Choppers Bar and Grill; Fishbowl Beach Bar → Fishbowl; Khao Soi Mae Sai → Khao Soi; Kaizen Coffee Co. → Kaizen; Akha Ama Coffee → Akha Ama
+
+**Bali**: Luigi's Hot Pizza → Luigis; Mama San → Mama San Bali; Warung Made → Warung; Nasi Ayam Kedewatan Ibu Mangku → Nasi Ayam Kedewatan Ibu Mangku - Kerobokan Kelod; Sisterfields → Sisterfields - Seminyak; Hungry Bird Coffee Roaster → Hungry Bird
+
 **Sydney**: Frankie's Pizza by the Slice → Frankie's; Manly Wharf Bar → Manly Wharf Hotel; The Lansdowne → Lansdowne Hotel
+
+**Melbourne**: Section 8 → Section 8 Container Bar; Bomba → Bomba Rooftop; Paris Cat Jazz Club → The Paris Cat
+
+**Perth**: Lucky Shag → The Lucky Shag Water; Indiana → Indiana Tea House; Lucky Chan's Laundry + Noodle Bar → Lucky Chan's; Pixel Coffee Brewers → Pixel
+
+**Queenstown**: Cowboys → Cowboy's Queenstown; Smiths Craft Beer House → Smiths Craft Beer Pub; Provisions → Provisions of Arrowtown

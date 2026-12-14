@@ -5,8 +5,8 @@
   "bars": ["Atlas Beer Café", "Pub on Wharf", "Bardeaux", "Little Blackwood", "Smiths Craft Beer House", "Rhino's Ski Shack", "Below Zero Ice Bar", "Eichardt's Bar", "Perky's Floating Bar", "Pog Mahones", "Winnie's", "The Fork and Tap", "Blue Door Bar", "Rhyme x Reason Brewery", "Cardrona Hotel"],
   "rooftops": [],
   "beach": [],
-  "food": ["Fergburger", "Fergbaker", "Devil Burger", "Botswana Butchery", "Flame Bar & Grill", "Rata", "Public Kitchen & Bar", "Blue Kanu", "Kika", "Francesca's Italian Kitchen", "Big Fig"],
-  "brunch": ["Bespoke Kitchen", "Vudu Café", "Yonder", "Federal Diner", "Kai Whaka Pai", "Provisions"],
+  "food": ["Fergburger", "Fergbaker", "Devil Burger", "Botswana Butchery", "Flame Bar & Grill", "Rata|Rata Dining", "Public Kitchen & Bar", "Blue Kanu", "Kika", "Francesca's Italian Kitchen", "Big Fig"],
+  "brunch": ["Bespoke Kitchen", "Vudu Café", "Yonder", "Federal Diner", "Kai Whaka Pai|Kai Whakapai Eatery & Craft Beer Bar", "Provisions"],
   "coffee": [],
   "live": []
 }

@@ -5,7 +5,7 @@
   "bars": ["Hüsi Bierhaus", "3 Tells", "Brasserie 17", "Horner Pub", "Avocado Bar", "Gepsi Bar"],
   "rooftops": [],
   "beach": [],
-  "food": ["Restaurant Bebbis", "Café Schuh", "Barry's"],
+  "food": ["Restaurant Bebbis", "Café Schuh|Grand Café Restaurant Schuh", "Barry's"],
   "brunch": [],
   "coffee": ["Airtime Café", "Café 3692"],
   "live": ["Goldener Anker"]

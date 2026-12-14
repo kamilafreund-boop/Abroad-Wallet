@@ -5,8 +5,8 @@
   "bars": ["Bar Rocking Chair", "L'Escamoteur", "Bee's Knees", "Bar K6", "Bar Finlandia", "Sake Bar Yoramu", "Kyoto Brewing Company", "Beer Komachi", "Kyoto Beer Lab", "Tadg's Irish Pub"],
   "rooftops": ["K36"],
   "beach": [],
-  "food": ["Nishiki Market", "Honke Owariya", "Menbaka Fire Ramen", "Gogyo", "Honke Daiichi-Asahi", "Shinpuku Saikan", "Yamamoto Menzou", "Kichi Kichi", "Gion Duck Noodles", "Okutan", "Shigetsu", "Arashiyama Yoshimura", "Katsukura", "Kyoto Ramen Koji", "Hyotei", "Kikunoi"],
+  "food": ["Nishiki Market", "Honke Owariya", "Menbaka Fire Ramen|めん馬鹿一代", "Gogyo|Kyoto Gogyo", "Honke Daiichi-Asahi", "Shinpuku Saikan", "Yamamoto Menzou", "Kichi Kichi", "Gion Duck Noodles", "Okutan|奥丹 南禅寺 (豆腐料理)", "Shigetsu", "Arashiyama Yoshimura|よしむら", "Katsukura", "Kyoto Ramen Koji", "Hyotei", "Kikunoi"],
   "brunch": ["Inoda Coffee", "Smart Coffee", "Café Bibliotic Hello!"],
-  "coffee": ["Weekenders Coffee", "Kurasu", "Walden Woods Kyoto", "Okaffe Kyoto", "Elephant Factory Coffee", "Vermillion Café", "Kaikado Café", "Rokuyosha", "Salon de thé François"],
+  "coffee": ["Weekenders Coffee", "Kurasu", "Walden Woods Kyoto|ウォールデンウッズ", "Okaffe Kyoto", "Elephant Factory Coffee", "Vermillion Café", "Kaikado Café", "Rokuyosha", "Salon de thé François"],
   "live": ["Jittoku", "Urbanguild", "Kyoto Muse", "Jazz Spot Yamatoya"]
 }

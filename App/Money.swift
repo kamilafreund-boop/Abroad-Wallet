@@ -30,6 +30,8 @@ struct MoneyFormat {
         f.numberStyle = .currency
         f.currencyCode = code
         f.locale = locale(for: code)
+        // en_GB writes "THB 350"; Thai prices read "฿350", which matches the "฿฿" price level
+        if code == "THB" { f.currencySymbol = "฿" }
         let big = abs(value) >= 1000 || zeroDecimal.contains(code)
         let hasCents = abs(value - value.rounded()) > 0.004
         if exact && hasCents && !zeroDecimal.contains(code) {

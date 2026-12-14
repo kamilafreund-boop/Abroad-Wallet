@@ -2677,5 +2677,1214 @@
   "disused": 9,
   "dupes": 53,
   "kb": 402
+ },
+ "mykonos": {
+  "name": "Mykonos",
+  "places": 174,
+  "counts": {
+   "coffee": {
+    "available": 19,
+    "kept": 19
+   },
+   "food": {
+    "available": 92,
+    "kept": 92
+   },
+   "sweet": {
+    "available": 12,
+    "kept": 12
+   },
+   "bars": {
+    "available": 22,
+    "kept": 22
+   },
+   "clubs": {
+    "available": 6,
+    "kept": 6
+   },
+   "culture": {
+    "available": 6,
+    "kept": 6
+   },
+   "outdoors": {
+    "available": 16,
+    "kept": 16
+   },
+   "shops": {
+    "available": 1,
+    "kept": 1
+   }
+  },
+  "wellKnown": 14,
+  "curated": 31,
+  "prefix": [
+   "Cavo Paradiso → Cavo Paradiso Club Mykonos",
+   "Caprice → Caprice of Mykonos"
+  ],
+  "areas": 18,
+  "nightlife": [
+   "Plintri",
+   "Yialos",
+   "Mykonos"
+  ],
+  "hours": {
+   "known": 15,
+   "parsed": 14
+  },
+  "disused": 0,
+  "dupes": 11,
+  "kb": 28
+ },
+ "hvar": {
+  "name": "Hvar",
+  "places": 167,
+  "counts": {
+   "coffee": {
+    "available": 21,
+    "kept": 21
+   },
+   "food": {
+    "available": 84,
+    "kept": 84
+   },
+   "sweet": {
+    "available": 17,
+    "kept": 17
+   },
+   "bars": {
+    "available": 18,
+    "kept": 18
+   },
+   "clubs": {
+    "available": 3,
+    "kept": 3
+   },
+   "culture": {
+    "available": 8,
+    "kept": 8
+   },
+   "outdoors": {
+    "available": 15,
+    "kept": 15
+   },
+   "shops": {
+    "available": 1,
+    "kept": 1
+   }
+  },
+  "wellKnown": 10,
+  "curated": 15,
+  "prefix": [
+   "Carpe Diem → Carpe Diem BEACH",
+   "Hula-Hula Beach Bar → Hula Hula Bar"
+  ],
+  "areas": 5,
+  "nightlife": [
+   "Hvar",
+   "Borić"
+  ],
+  "hours": {
+   "known": 44,
+   "parsed": 41
+  },
+  "disused": 2,
+  "dupes": 4,
+  "kb": 29
+ },
+ "malta": {
+  "name": "Malta",
+  "places": 840,
+  "counts": {
+   "coffee": {
+    "available": 141,
+    "kept": 141
+   },
+   "food": {
+    "available": 545,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 53,
+    "kept": 53
+   },
+   "bars": {
+    "available": 133,
+    "kept": 133
+   },
+   "clubs": {
+    "available": 7,
+    "kept": 7
+   },
+   "culture": {
+    "available": 59,
+    "kept": 59
+   },
+   "outdoors": {
+    "available": 54,
+    "kept": 54
+   },
+   "shops": {
+    "available": 13,
+    "kept": 13
+   }
+  },
+  "wellKnown": 21,
+  "curated": 25,
+  "prefix": [
+   "Trabuxu Wine Bar → Trabuxù",
+   "Gugar → Ġugar Hangout & Bar",
+   "Yard 32 → Yard 32 Gin & Tapas Bar",
+   "Black Gold Saloon → Black Gold Saloon Malta",
+   "Medasia Playa → Medasia",
+   "Crystal Palace → Crystal Palace Bar (Is-Serkin)"
+  ],
+  "areas": 17,
+  "nightlife": [
+   "Saint Julian's",
+   "Valletta",
+   "Sliema"
+  ],
+  "hours": {
+   "known": 259,
+   "parsed": 225
+  },
+  "disused": 2,
+  "dupes": 10,
+  "kb": 154
+ },
+ "iceland": {
+  "name": "Iceland",
+  "places": 535,
+  "counts": {
+   "coffee": {
+    "available": 53,
+    "kept": 53
+   },
+   "food": {
+    "available": 261,
+    "kept": 261
+   },
+   "sweet": {
+    "available": 41,
+    "kept": 41
+   },
+   "bars": {
+    "available": 62,
+    "kept": 62
+   },
+   "clubs": {
+    "available": 13,
+    "kept": 13
+   },
+   "culture": {
+    "available": 51,
+    "kept": 51
+   },
+   "outdoors": {
+    "available": 25,
+    "kept": 25
+   },
+   "shops": {
+    "available": 29,
+    "kept": 29
+   }
+  },
+  "wellKnown": 34,
+  "curated": 43,
+  "prefix": [
+   "Ölstofa Kormáks og Skjaldar → Ölstofa"
+  ],
+  "areas": 18,
+  "nightlife": [
+   "Miðbær",
+   "Þingholt",
+   "Skuggahverfi"
+  ],
+  "hours": {
+   "known": 303,
+   "parsed": 252
+  },
+  "disused": 0,
+  "dupes": 6,
+  "kb": 116
+ },
+ "tromso": {
+  "name": "Tromsø",
+  "places": 189,
+  "counts": {
+   "coffee": {
+    "available": 28,
+    "kept": 28
+   },
+   "food": {
+    "available": 86,
+    "kept": 86
+   },
+   "sweet": {
+    "available": 8,
+    "kept": 8
+   },
+   "bars": {
+    "available": 21,
+    "kept": 21
+   },
+   "clubs": {
+    "available": 3,
+    "kept": 3
+   },
+   "culture": {
+    "available": 13,
+    "kept": 13
+   },
+   "outdoors": {
+    "available": 19,
+    "kept": 19
+   },
+   "shops": {
+    "available": 11,
+    "kept": 11
+   }
+  },
+  "wellKnown": 11,
+  "curated": 15,
+  "prefix": [
+   "Mathallen Tromsø → Mathallen"
+  ],
+  "areas": 11,
+  "nightlife": [
+   "Nordbyen",
+   "Nerstranda",
+   "Vervet"
+  ],
+  "hours": {
+   "known": 102,
+   "parsed": 87
+  },
+  "disused": 2,
+  "dupes": 2,
+  "kb": 40
+ },
+ "interlaken": {
+  "name": "Interlaken",
+  "places": 244,
+  "counts": {
+   "coffee": {
+    "available": 22,
+    "kept": 22
+   },
+   "food": {
+    "available": 137,
+    "kept": 137
+   },
+   "sweet": {
+    "available": 22,
+    "kept": 22
+   },
+   "bars": {
+    "available": 26,
+    "kept": 26
+   },
+   "clubs": {
+    "available": 5,
+    "kept": 5
+   },
+   "culture": {
+    "available": 8,
+    "kept": 8
+   },
+   "outdoors": {
+    "available": 14,
+    "kept": 14
+   },
+   "shops": {
+    "available": 10,
+    "kept": 10
+   }
+  },
+  "wellKnown": 10,
+  "curated": 13,
+  "prefix": [
+   "Hüsi Bierhaus → Hüsi"
+  ],
+  "areas": 14,
+  "nightlife": [
+   "Spielmatte",
+   "Interlaken",
+   "Spielhölzli",
+   "Auf der Fuhren"
+  ],
+  "hours": {
+   "known": 84,
+   "parsed": 69
+  },
+  "disused": 0,
+  "dupes": 2,
+  "kb": 45
+ },
+ "chamonix": {
+  "name": "Chamonix",
+  "places": 156,
+  "counts": {
+   "coffee": {
+    "available": 9,
+    "kept": 9
+   },
+   "food": {
+    "available": 86,
+    "kept": 86
+   },
+   "sweet": {
+    "available": 14,
+    "kept": 14
+   },
+   "bars": {
+    "available": 36,
+    "kept": 36
+   },
+   "clubs": {
+    "available": 0,
+    "kept": 0
+   },
+   "culture": {
+    "available": 3,
+    "kept": 3
+   },
+   "outdoors": {
+    "available": 4,
+    "kept": 4
+   },
+   "shops": {
+    "available": 4,
+    "kept": 4
+   }
+  },
+  "wellKnown": 8,
+  "curated": 15,
+  "prefix": [],
+  "areas": 5,
+  "nightlife": [
+   "Chamonix-Mont-Blanc",
+   "Les Favrands",
+   "Les Pècles"
+  ],
+  "hours": {
+   "known": 50,
+   "parsed": 43
+  },
+  "disused": 0,
+  "dupes": 3,
+  "kb": 28
+ },
+ "lucerne": {
+  "name": "Lucerne",
+  "places": 527,
+  "counts": {
+   "coffee": {
+    "available": 60,
+    "kept": 60
+   },
+   "food": {
+    "available": 288,
+    "kept": 220
+   },
+   "sweet": {
+    "available": 53,
+    "kept": 50
+   },
+   "bars": {
+    "available": 71,
+    "kept": 71
+   },
+   "clubs": {
+    "available": 10,
+    "kept": 10
+   },
+   "culture": {
+    "available": 35,
+    "kept": 35
+   },
+   "outdoors": {
+    "available": 37,
+    "kept": 37
+   },
+   "shops": {
+    "available": 44,
+    "kept": 44
+   }
+  },
+  "wellKnown": 13,
+  "curated": 16,
+  "prefix": [
+   "Jazzkantine → Jazzkantine zum Graben"
+  ],
+  "areas": 16,
+  "nightlife": [
+   "Neustadt",
+   "Kleinstadt",
+   "Altstadt"
+  ],
+  "hours": {
+   "known": 334,
+   "parsed": 225
+  },
+  "disused": 3,
+  "dupes": 22,
+  "kb": 114
+ },
+ "south-of-france": {
+  "name": "South of France",
+  "places": 1235,
+  "counts": {
+   "coffee": {
+    "available": 323,
+    "kept": 160
+   },
+   "food": {
+    "available": 1820,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 411,
+    "kept": 80
+   },
+   "bars": {
+    "available": 270,
+    "kept": 270
+   },
+   "clubs": {
+    "available": 25,
+    "kept": 25
+   },
+   "culture": {
+    "available": 118,
+    "kept": 110
+   },
+   "outdoors": {
+    "available": 233,
+    "kept": 110
+   },
+   "shops": {
+    "available": 103,
+    "kept": 100
+   }
+  },
+  "wellKnown": 34,
+  "curated": 49,
+  "prefix": [
+   "Jimmy'z → Jimmy’z Monte-Carlo",
+   "Café de Paris Monte-Carlo → Café de Paris"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Vieux Nice",
+   "Cannes",
+   "Le Port"
+  ],
+  "hours": {
+   "known": 671,
+   "parsed": 581
+  },
+  "disused": 4,
+  "dupes": 49,
+  "kb": 267
+ },
+ "albania": {
+  "name": "Albania",
+  "places": 1061,
+  "counts": {
+   "coffee": {
+    "available": 508,
+    "kept": 160
+   },
+   "food": {
+    "available": 840,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 365,
+    "kept": 80
+   },
+   "bars": {
+    "available": 380,
+    "kept": 280
+   },
+   "clubs": {
+    "available": 16,
+    "kept": 16
+   },
+   "culture": {
+    "available": 36,
+    "kept": 36
+   },
+   "outdoors": {
+    "available": 52,
+    "kept": 52
+   },
+   "shops": {
+    "available": 57,
+    "kept": 57
+   }
+  },
+  "wellKnown": 8,
+  "curated": 13,
+  "prefix": [
+   "Hemingway Bar → Hemingway Bar Tirana"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Libri Universitar",
+   "Tregu Çam",
+   "Ish Merkata"
+  ],
+  "hours": {
+   "known": 281,
+   "parsed": 271
+  },
+  "disused": 0,
+  "dupes": 35,
+  "kb": 188
+ },
+ "morocco": {
+  "name": "Morocco",
+  "places": 794,
+  "counts": {
+   "coffee": {
+    "available": 556,
+    "kept": 160
+   },
+   "food": {
+    "available": 800,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 64,
+    "kept": 64
+   },
+   "bars": {
+    "available": 54,
+    "kept": 54
+   },
+   "clubs": {
+    "available": 11,
+    "kept": 11
+   },
+   "culture": {
+    "available": 42,
+    "kept": 42
+   },
+   "outdoors": {
+    "available": 42,
+    "kept": 42
+   },
+   "shops": {
+    "available": 41,
+    "kept": 41
+   }
+  },
+  "wellKnown": 24,
+  "curated": 30,
+  "prefix": [
+   "Theatro Marrakech → TheatrO",
+   "Le Baromètre → Baromètre Marrakech"
+  ],
+  "areas": 25,
+  "nightlife": [
+   "Guéliz",
+   "L'Hivernage",
+   "Mouassine"
+  ],
+  "hours": {
+   "known": 180,
+   "parsed": 168
+  },
+  "disused": 4,
+  "dupes": 34,
+  "kb": 142
+ },
+ "tel-aviv": {
+  "name": "Tel Aviv",
+  "places": 1289,
+  "counts": {
+   "coffee": {
+    "available": 237,
+    "kept": 237
+   },
+   "food": {
+    "available": 517,
+    "kept": 517
+   },
+   "sweet": {
+    "available": 114,
+    "kept": 114
+   },
+   "bars": {
+    "available": 153,
+    "kept": 153
+   },
+   "clubs": {
+    "available": 20,
+    "kept": 20
+   },
+   "culture": {
+    "available": 61,
+    "kept": 61
+   },
+   "outdoors": {
+    "available": 136,
+    "kept": 136
+   },
+   "shops": {
+    "available": 51,
+    "kept": 51
+   }
+  },
+  "wellKnown": 32,
+  "curated": 47,
+  "prefix": [
+   "Gagarin → Gagarin Tel Aviv",
+   "Paris Texas → Paris Texas Burger"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Florentin",
+   "Lev Tel Aviv",
+   "Old North",
+   "Kerem HaTeimanim",
+   "Neve Sha'anan"
+  ],
+  "hours": {
+   "known": 341,
+   "parsed": 293
+  },
+  "disused": 1,
+  "dupes": 14,
+  "kb": 253
+ },
+ "cape-town": {
+  "name": "Cape Town",
+  "places": 845,
+  "counts": {
+   "coffee": {
+    "available": 134,
+    "kept": 134
+   },
+   "food": {
+    "available": 442,
+    "kept": 442
+   },
+   "sweet": {
+    "available": 32,
+    "kept": 32
+   },
+   "bars": {
+    "available": 77,
+    "kept": 77
+   },
+   "clubs": {
+    "available": 16,
+    "kept": 16
+   },
+   "culture": {
+    "available": 38,
+    "kept": 38
+   },
+   "outdoors": {
+    "available": 88,
+    "kept": 88
+   },
+   "shops": {
+    "available": 18,
+    "kept": 18
+   }
+  },
+  "wellKnown": 40,
+  "curated": 50,
+  "prefix": [
+   "Truth Coffee → Truth Coffee Roasting",
+   "Origin Coffee Roasting → Origin",
+   "Deluxe Coffeeworks → Deluxe",
+   "Bean There Coffee → Bean There"
+  ],
+  "areas": 24,
+  "nightlife": [
+   "City Centre",
+   "De Waterkant",
+   "V&A Waterfront"
+  ],
+  "hours": {
+   "known": 201,
+   "parsed": 186
+  },
+  "disused": 8,
+  "dupes": 6,
+  "kb": 150
+ },
+ "kyoto": {
+  "name": "Kyoto",
+  "places": 1016,
+  "counts": {
+   "coffee": {
+    "available": 380,
+    "kept": 160
+   },
+   "food": {
+    "available": 931,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 163,
+    "kept": 80
+   },
+   "bars": {
+    "available": 186,
+    "kept": 186
+   },
+   "clubs": {
+    "available": 7,
+    "kept": 7
+   },
+   "culture": {
+    "available": 82,
+    "kept": 82
+   },
+   "outdoors": {
+    "available": 83,
+    "kept": 83
+   },
+   "shops": {
+    "available": 38,
+    "kept": 38
+   }
+  },
+  "wellKnown": 28,
+  "curated": 44,
+  "prefix": [
+   "Sake Bar Yoramu → Sake bar",
+   "Weekenders Coffee → Weekenders Coffee Tominokoji"
+  ],
+  "areas": 14,
+  "nightlife": [
+   "Sanjō",
+   "Karasuma",
+   "Nishiki",
+   "Pontochō",
+   "Nijō"
+  ],
+  "hours": {
+   "known": 449,
+   "parsed": 370
+  },
+  "disused": 3,
+  "dupes": 44,
+  "kb": 226
+ },
+ "thailand": {
+  "name": "Thailand",
+  "places": 2050,
+  "counts": {
+   "coffee": {
+    "available": 1353,
+    "kept": 280
+   },
+   "food": {
+    "available": 3356,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 298,
+    "kept": 120
+   },
+   "bars": {
+    "available": 804,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 121,
+    "kept": 121
+   },
+   "culture": {
+    "available": 136,
+    "kept": 136
+   },
+   "outdoors": {
+    "available": 133,
+    "kept": 133
+   },
+   "shops": {
+    "available": 192,
+    "kept": 160
+   }
+  },
+  "wellKnown": 48,
+  "curated": 66,
+  "prefix": [
+   "Illuzion → Illuzion Phuket",
+   "Choppers Bar → Choppers Bar and Grill",
+   "Fishbowl Beach Bar → Fishbowl",
+   "Khao Soi Mae Sai → Khao Soi",
+   "Kaizen Coffee Co. → Kaizen",
+   "Akha Ama Coffee → Akha Ama"
+  ],
+  "areas": 36,
+  "nightlife": [
+   "Patong",
+   "Tha Phae Gate",
+   "Ruam Rudi",
+   "Nimman",
+   "Old City"
+  ],
+  "hours": {
+   "known": 976,
+   "parsed": 896
+  },
+  "disused": 12,
+  "dupes": 86,
+  "kb": 463
+ },
+ "bali": {
+  "name": "Bali",
+  "places": 903,
+  "counts": {
+   "coffee": {
+    "available": 471,
+    "kept": 160
+   },
+   "food": {
+    "available": 1643,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 122,
+    "kept": 80
+   },
+   "bars": {
+    "available": 166,
+    "kept": 166
+   },
+   "clubs": {
+    "available": 21,
+    "kept": 21
+   },
+   "culture": {
+    "available": 27,
+    "kept": 27
+   },
+   "outdoors": {
+    "available": 34,
+    "kept": 34
+   },
+   "shops": {
+    "available": 35,
+    "kept": 35
+   }
+  },
+  "wellKnown": 46,
+  "curated": 53,
+  "prefix": [
+   "Luigi's Hot Pizza → Luigis",
+   "Mama San → Mama San Bali",
+   "Warung Made → Warung",
+   "Nasi Ayam Kedewatan Ibu Mangku → Nasi Ayam Kedewatan Ibu Mangku - Kerobokan Kelod",
+   "Sisterfields → Sisterfields - Seminyak",
+   "Hungry Bird Coffee Roaster → Hungry Bird"
+  ],
+  "areas": 17,
+  "nightlife": [
+   "Seminyak",
+   "Kerobokan Kelod",
+   "Pererenan",
+   "Ubud",
+   "Legian"
+  ],
+  "hours": {
+   "known": 415,
+   "parsed": 407
+  },
+  "disused": 1,
+  "dupes": 68,
+  "kb": 190
+ },
+ "melbourne": {
+  "name": "Melbourne",
+  "places": 1928,
+  "counts": {
+   "coffee": {
+    "available": 865,
+    "kept": 280
+   },
+   "food": {
+    "available": 1801,
+    "kept": 650
+   },
+   "sweet": {
+    "available": 314,
+    "kept": 120
+   },
+   "bars": {
+    "available": 516,
+    "kept": 450
+   },
+   "clubs": {
+    "available": 27,
+    "kept": 27
+   },
+   "culture": {
+    "available": 141,
+    "kept": 141
+   },
+   "outdoors": {
+    "available": 345,
+    "kept": 160
+   },
+   "shops": {
+    "available": 100,
+    "kept": 100
+   }
+  },
+  "wellKnown": 46,
+  "curated": 61,
+  "prefix": [
+   "Section 8 → Section 8 Container Bar",
+   "Bomba → Bomba Rooftop",
+   "Paris Cat Jazz Club → The Paris Cat"
+  ],
+  "areas": 34,
+  "nightlife": [
+   "Fitzroy",
+   "Melbourne CBD",
+   "East End Theatre District",
+   "Greek Precinct",
+   "Collingwood"
+  ],
+  "hours": {
+   "known": 849,
+   "parsed": 710
+  },
+  "disused": 8,
+  "dupes": 36,
+  "kb": 382
+ },
+ "perth": {
+  "name": "Perth",
+  "places": 1034,
+  "counts": {
+   "coffee": {
+    "available": 323,
+    "kept": 160
+   },
+   "food": {
+    "available": 565,
+    "kept": 380
+   },
+   "sweet": {
+    "available": 105,
+    "kept": 80
+   },
+   "bars": {
+    "available": 179,
+    "kept": 179
+   },
+   "clubs": {
+    "available": 27,
+    "kept": 27
+   },
+   "culture": {
+    "available": 50,
+    "kept": 50
+   },
+   "outdoors": {
+    "available": 149,
+    "kept": 110
+   },
+   "shops": {
+    "available": 48,
+    "kept": 48
+   }
+  },
+  "wellKnown": 34,
+  "curated": 53,
+  "prefix": [
+   "Lucky Shag → The Lucky Shag Water",
+   "Indiana → Indiana Tea House",
+   "Lucky Chan's Laundry + Noodle Bar → Lucky Chan's",
+   "Pixel Coffee Brewers → Pixel"
+  ],
+  "areas": 15,
+  "nightlife": [
+   "Northbridge",
+   "Fremantle",
+   "Perth Cultural Centre",
+   "Perth CBD"
+  ],
+  "hours": {
+   "known": 432,
+   "parsed": 343
+  },
+  "disused": 1,
+  "dupes": 13,
+  "kb": 198
+ },
+ "byron-bay": {
+  "name": "Byron Bay",
+  "places": 142,
+  "counts": {
+   "coffee": {
+    "available": 26,
+    "kept": 26
+   },
+   "food": {
+    "available": 57,
+    "kept": 57
+   },
+   "sweet": {
+    "available": 9,
+    "kept": 9
+   },
+   "bars": {
+    "available": 14,
+    "kept": 14
+   },
+   "clubs": {
+    "available": 2,
+    "kept": 2
+   },
+   "culture": {
+    "available": 6,
+    "kept": 6
+   },
+   "outdoors": {
+    "available": 23,
+    "kept": 23
+   },
+   "shops": {
+    "available": 5,
+    "kept": 5
+   }
+  },
+  "wellKnown": 13,
+  "curated": 21,
+  "prefix": [],
+  "areas": 1,
+  "nightlife": [
+   "Byron Bay"
+  ],
+  "hours": {
+   "known": 20,
+   "parsed": 20
+  },
+  "disused": 0,
+  "dupes": 4,
+  "kb": 24
+ },
+ "cairns": {
+  "name": "Cairns",
+  "places": 268,
+  "counts": {
+   "coffee": {
+    "available": 48,
+    "kept": 48
+   },
+   "food": {
+    "available": 138,
+    "kept": 138
+   },
+   "sweet": {
+    "available": 19,
+    "kept": 19
+   },
+   "bars": {
+    "available": 19,
+    "kept": 19
+   },
+   "clubs": {
+    "available": 2,
+    "kept": 2
+   },
+   "culture": {
+    "available": 6,
+    "kept": 6
+   },
+   "outdoors": {
+    "available": 32,
+    "kept": 32
+   },
+   "shops": {
+    "available": 4,
+    "kept": 4
+   }
+  },
+  "wellKnown": 14,
+  "curated": 19,
+  "prefix": [],
+  "areas": 8,
+  "nightlife": [
+   "Cairns City",
+   "Cairns North"
+  ],
+  "hours": {
+   "known": 76,
+   "parsed": 63
+  },
+  "disused": 0,
+  "dupes": 3,
+  "kb": 48
+ },
+ "queenstown": {
+  "name": "Queenstown",
+  "places": 274,
+  "counts": {
+   "coffee": {
+    "available": 33,
+    "kept": 33
+   },
+   "food": {
+    "available": 122,
+    "kept": 122
+   },
+   "sweet": {
+    "available": 16,
+    "kept": 16
+   },
+   "bars": {
+    "available": 40,
+    "kept": 40
+   },
+   "clubs": {
+    "available": 2,
+    "kept": 2
+   },
+   "culture": {
+    "available": 10,
+    "kept": 10
+   },
+   "outdoors": {
+    "available": 46,
+    "kept": 46
+   },
+   "shops": {
+    "available": 5,
+    "kept": 5
+   }
+  },
+  "wellKnown": 29,
+  "curated": 35,
+  "prefix": [
+   "Cowboys → Cowboy's Queenstown",
+   "Smiths Craft Beer House → Smiths Craft Beer Pub",
+   "Provisions → Provisions of Arrowtown"
+  ],
+  "areas": 6,
+  "nightlife": [
+   "Queenstown",
+   "Wānaka",
+   "Arrowtown"
+  ],
+  "hours": {
+   "known": 81,
+   "parsed": 74
+  },
+  "disused": 0,
+  "dupes": 5,
+  "kb": 50
  }
 }

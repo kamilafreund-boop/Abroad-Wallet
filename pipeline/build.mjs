@@ -84,7 +84,7 @@ export function normalize(name) {
 // A name in Greek (or another non-Latin script) is shown in Latin letters: the mapped English name
 // if there is one, else a romanised form; the original goes in the place's "l" field for the card.
 
-const NON_LATIN = /[\u0370-\u03ff\u1f00-\u1fff\u0400-\u04ff\u0590-\u06ff\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
+const NON_LATIN = /[\u0370-\u03ff\u1f00-\u1fff\u0400-\u04ff\u0590-\u06ff\u0750-\u077f\u0e00-\u0e7f\u2d30-\u2d7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\ufb50-\ufdff\ufe70-\ufeff]/;
 const GREEK_PAIRS = { ου: 'ou', αυ: 'av', ευ: 'ev', ηυ: 'iv', γγ: 'ng', γξ: 'nx', γχ: 'nch', θ: 'th', χ: 'ch', ψ: 'ps' };
 const GREEK = { α: 'a', β: 'v', γ: 'g', δ: 'd', ε: 'e', ζ: 'z', η: 'i', ι: 'i', κ: 'k', λ: 'l', μ: 'm', ν: 'n', ξ: 'x', ο: 'o',
   π: 'p', ρ: 'r', σ: 's', ς: 's', τ: 't', υ: 'y', φ: 'f', ω: 'o' };
@@ -128,9 +128,16 @@ export function readableName(tags) {
 export const readable = (s) => !!s && (!NON_LATIN.test(s) || /[A-Za-z\u00c0-\u024f]/.test(s));
 
 // A neighbourhood's name for the app: Tokyo's numbered blocks ("Shibuya 3", "Nishi-Shinjuku 7") are one area.
-function areaName(tags) {
-  const n = readableName(tags)?.trim().replace(/\s+\d+(?:-ch[o\u014d]me)?$/i, '');
+function areaName(tags, city = {}) {
+  // Malta maps "Tas-Sliema" and "San Ġiljan"; visitors know them as Sliema and Saint Julian's
+  const en = city.areaNamesEn && isLatin(tags['name:en']) ? tags['name:en'] : null;
+  let n = (en ?? readableName(tags))?.trim().replace(/\s+\d+(?:-ch[o\u014d]me)?$/i, '').replace(/\s+Ward$/, '');
+  // a rename to null drops a name that isn't a neighbourhood (Patong's "Bangkok Boyz Town" is one alley)
+  if (n && city.areaRename && Object.hasOwn(city.areaRename, n)) n = city.areaRename[n];
+  if (!n) return null;
   if (!readable(n) || /\p{L}\d/u.test(n)) return null; // "Towarowa22" is a venue mapped as a place
+  // Thai "chumchon" are communities of a few streets, and a station or resort is not a neighbourhood
+  if (/^Chumchon\s|\sCommu(nity|\.)$|^Station$|\bResort\b/i.test(n)) return null;
   return n;
 }
 
@@ -551,7 +558,14 @@ function matchCurated(city, candidates, curated, cityNames) {
 
 function deriveAreas(city, placeNodes, places) {
   const levels = new Set(city.areaLevels);
-  let cands = placeNodes.filter((n) => levels.has(n.tags.place)).map((n) => ({ ...n, label: areaName(n.tags) })).filter((n) => n.label);
+  let cands = placeNodes.filter((n) => levels.has(n.tags.place)).map((n) => ({ ...n, label: areaName(n.tags, city) })).filter((n) => n.label);
+  // a city can name its own neighbourhood points where the mapped ones are street blocks (Kyoto) or missing
+  // (Chiang Mai); each is checked against the places mapped around it
+  for (const [label, lat, lon] of city.areaPoints ?? []) cands.push({ tags: { place: 'quarter' }, lat, lon, label });
+  // "The New North - South part" is a piece of "The New North", which is also mapped
+  const stem = (s) => s.replace(/^The\s+/i, '').toLowerCase();
+  const labels = new Set(cands.map((c) => stem(c.label)));
+  cands = cands.filter((c) => !c.label.includes(' - ') || !labels.has(stem(c.label.split(' - ')[0])));
   // de-duplicate identical names (keep the higher-level one)
   const levelRank = { town: 0, village: 1, suburb: 2, quarter: 3, neighbourhood: 4 };
   const seen = new Map();

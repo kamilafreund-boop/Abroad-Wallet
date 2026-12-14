@@ -2065,5 +2065,1032 @@
    "name": "Foundry616",
    "reason": "not found in OSM"
   }
+ ],
+ "mykonos": [
+  {
+   "group": "clubs",
+   "name": "Lio",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Bonbonniere",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Galleraki",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Katerina's Bar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Scarpa",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "180° Sunset Bar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Pierro's",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Queen of Mykonos",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "SantAnna",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Alemagou",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Principote",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Kalua",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Solymar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Kiki's Tavern",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Fokos Taverna",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Sea Satin Market",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Gioras Wood Bakery",
+   "reason": "not found in OSM"
+  }
+ ],
+ "hvar": [
+  {
+   "group": "clubs",
+   "name": "Pink Champagne",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Carpe Diem Beach",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Falko Beach",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Laganini Lounge Bar & Fish House",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Zlatna Školjka",
+   "reason": "not found in OSM"
+  }
+ ],
+ "malta": [
+  {
+   "group": "clubs",
+   "name": "Gianpula Village",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Ryan's Irish Pub",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "rooftops",
+   "name": "Twenty Two",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "coffee",
+   "name": "Coffee Circus Lab",
+   "reason": "not found in OSM"
+  }
+ ],
+ "iceland": [
+  {
+   "group": "clubs",
+   "name": "Austur",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "b5",
+   "reason": "too generic to match safely"
+  },
+  {
+   "group": "clubs",
+   "name": "Bankastræti Club",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Session Craft Bar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Loftið",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "brunch",
+   "name": "Bergsson Mathús",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "brunch",
+   "name": "Café Paris",
+   "reason": "too generic to match safely"
+  },
+  {
+   "group": "coffee",
+   "name": "Stofan Café",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Kex Hostel",
+   "reason": "not found in OSM"
+  }
+ ],
+ "tromso": [
+  {
+   "group": "clubs",
+   "name": "Driv",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Kaos",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Raketten",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "rooftops",
+   "name": "Skibsbroen",
+   "reason": "not found in OSM"
+  }
+ ],
+ "interlaken": [
+  {
+   "group": "clubs",
+   "name": "Balmers Club",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "3 Tells",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Gepsi Bar",
+   "reason": "not found in OSM"
+  }
+ ],
+ "chamonix": [
+  {
+   "group": "bars",
+   "name": "MBC",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Bar'd Up",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Monkey Bar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Wild Wallabies",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Le Cap Horn",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "La Crèmerie du Glacier",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Les Vieilles Luges",
+   "reason": "not found in OSM"
+  }
+ ],
+ "lucerne": [
+  {
+   "group": "clubs",
+   "name": "Rok Klub",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Seebad Luzern",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "KKL Luzern",
+   "reason": "not found in OSM"
+  }
+ ],
+ "south-of-france": [
+  {
+   "group": "clubs",
+   "name": "Gotha Club",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Les Caves du Roy",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Le Papagayo",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Le Smarties",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Bar du Port",
+   "reason": "too generic to match safely"
+  },
+  {
+   "group": "rooftops",
+   "name": "Blue Gin",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Club 55",
+   "reason": "too generic to match safely"
+  },
+  {
+   "group": "beach",
+   "name": "Tahiti Beach",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Hi Beach",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "La Siesta",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Plage Belles Rives",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Le Volume",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Théâtre Lino Ventura",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Salle des Étoiles",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Palais Nikaïa",
+   "reason": "not found in OSM"
+  }
+ ],
+ "albania": [
+  {
+   "group": "clubs",
+   "name": "Folie Terrace",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Destil",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Havana Beach Club",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Folie Marine",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Uka Farm",
+   "reason": "not found in OSM"
+  }
+ ],
+ "morocco": [
+  {
+   "group": "clubs",
+   "name": "Pacha Marrakech",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Bô & Zin",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "rooftops",
+   "name": "El Fenn",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Paradis Plage",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Plus61",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Nur",
+   "reason": "not found in OSM"
+  }
+ ],
+ "tel-aviv": [
+  {
+   "group": "clubs",
+   "name": "The Block",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Radio EPGB",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Lima Lima",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Imperial Craft Cocktail Bar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Concierge",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Jasper Johns",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Clara",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Manta Ray",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "North Abraxas",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Shila",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "The Container",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "brunch",
+   "name": "Nechama Vahetzi",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Zappa",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Beit Haamudim",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Ozen Bar",
+   "reason": "not found in OSM"
+  }
+ ],
+ "cape-town": [
+  {
+   "group": "clubs",
+   "name": "Club 31",
+   "reason": "too generic to match safely"
+  },
+  {
+   "group": "clubs",
+   "name": "Fiction",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Harringtons",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Outrage of Modesty",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Beerhouse",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Woodstock Brewery",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "rooftops",
+   "name": "The Willaston Bar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "rooftops",
+   "name": "Grand Daddy",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "La Med",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "V&A Food Market",
+   "reason": "not found in OSM"
+  }
+ ],
+ "kyoto": [
+  {
+   "group": "clubs",
+   "name": "World Kyoto",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Bar Finlandia",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Kyoto Brewing Company",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Kyoto Beer Lab",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Tadg's Irish Pub",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Shinpuku Saikan",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Kichi Kichi",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Kyoto Ramen Koji",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Kikunoi",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "brunch",
+   "name": "Smart Coffee",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "coffee",
+   "name": "Okaffe Kyoto",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "coffee",
+   "name": "Elephant Factory Coffee",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "coffee",
+   "name": "Rokuyosha",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "coffee",
+   "name": "Salon de thé François",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Jittoku",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Urbanguild",
+   "reason": "not found in OSM"
+  }
+ ],
+ "thailand": [
+  {
+   "group": "clubs",
+   "name": "Studio Lam",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Havana Social",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Backstage Cocktail Bar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Mellow Mountain",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "rooftops",
+   "name": "Mahanakhon Bangkok SkyBar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Catch Beach Club",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Kudo Beach Club",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Amsterdam Bar",
+   "reason": "too generic to match safely"
+  },
+  {
+   "group": "food",
+   "name": "Or Tor Kor Market",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Chatuchak Weekend Market",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Wattana Panich",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Gaggan",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Le Du",
+   "reason": "too generic to match safely"
+  },
+  {
+   "group": "brunch",
+   "name": "Featherstone",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "brunch",
+   "name": "Rustic & Blue",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "coffee",
+   "name": "Ink & Lion Café",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Adhere the 13th Blues Bar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Jazz Happens!",
+   "reason": "not found in OSM"
+  }
+ ],
+ "bali": [
+  {
+   "group": "clubs",
+   "name": "Savaya",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Red Ruby",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Lacalita",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Atlas Beach Club",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Sundays Beach Club",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Mozaic",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "brunch",
+   "name": "Betelnut Café",
+   "reason": "not found in OSM"
+  }
+ ],
+ "melbourne": [
+  {
+   "group": "clubs",
+   "name": "Revolver Upstairs",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Brown Alley",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Ferdydurke",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Hugs & Kisses",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Love Machine",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Lucky Coq",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Ms Collins",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Bar Margaux",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Romeo Lane",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Mountain Goat Brewery",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "rooftops",
+   "name": "Campari House",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "rooftops",
+   "name": "The Emerson",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "coffee",
+   "name": "Brother Baba Budan",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Northcote Social Club",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Bird's Basement",
+   "reason": "not found in OSM"
+  }
+ ],
+ "perth": [
+  {
+   "group": "clubs",
+   "name": "Pleasure Club",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Hip-E Club",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Alabama Song",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Lalla Rookh",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Wolf Lane",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Helvetica",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "The Flour Factory",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Varnish on King",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Hula Bula Bar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "rooftops",
+   "name": "Bob's Bar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Bib & Tucker",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Petition Kitchen",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Hummus Club",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Kakulas Bros",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "coffee",
+   "name": "Telegram Coffee",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "coffee",
+   "name": "Five Senses Coffee",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "coffee",
+   "name": "La Veen Coffee",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Mojo's",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Lyric's Underground",
+   "reason": "not found in OSM"
+  }
+ ],
+ "byron-bay": [
+  {
+   "group": "clubs",
+   "name": "Cheeky Monkey's",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "clubs",
+   "name": "Lala Land",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Railway Friendly Bar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "St Elmo",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Byron Bay Brewery",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Beach Hotel",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "beach",
+   "name": "Rae's on Wategos",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Three Blue Ducks",
+   "reason": "not found in OSM"
+  }
+ ],
+ "cairns": [
+  {
+   "group": "clubs",
+   "name": "Gilligan's",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Shenannigans",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "food",
+   "name": "Prawn Star",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "coffee",
+   "name": "Flying Monkey Café",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "live",
+   "name": "Tanks Arts Centre",
+   "reason": "not found in OSM"
+  }
+ ],
+ "queenstown": [
+  {
+   "group": "clubs",
+   "name": "Vinyl Underground",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Rhino's Ski Shack",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Blue Door Bar",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Rhyme x Reason Brewery",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "bars",
+   "name": "Cardrona Hotel",
+   "reason": "not found in OSM"
+  },
+  {
+   "group": "brunch",
+   "name": "Federal Diner",
+   "reason": "not found in OSM"
+  }
  ]
 }

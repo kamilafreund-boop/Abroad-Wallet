@@ -38,6 +38,12 @@ explains each pick, sample data on first run with "Start with my own", onboardin
 minute, sharing without accounts, opt-in local reminders and a data-quality loop (flag a
 wrong place, then export the notes with OpenStreetMap links).
 
+Walking times are measured from your home base (the centre, or a neighbourhood you pick in
+Settings) as straight-line distance × 1.3 at 80 m a minute, and shown as transit past 50
+minutes. Some "cities" are regions (Thailand runs from Bangkok to Chiang Mai and the islands;
+Sicily, Tuscany): past about 18 km a place shows its distance instead ("≈ 580 km away"), so
+pick a home base in the part you're living in.
+
 ### Privacy
 
 - No accounts, analytics, tracking or network calls. Place data is bundled with the app, so
@@ -63,7 +69,7 @@ Amounts are stored in the city's own currency. Changing city to one with a diffe
 converts the budget, spending, jar, event costs and trip fares at the reference rates in
 `PlaceData/index.json` (`fxPerEur`), and Settings says so in a line ("1 EUR ≈ 390 HUF"). If the
 sample semester is still showing, it's laid out again with the new city's places. Price
-levels use the currency's sign where it has a one-character one (€€, £££, ¥¥); otherwise they're
+levels use the currency's sign where it has a one-character one (€€, £££, ¥¥, ฿฿, ₪₪); otherwise they're
 words: cheap, mid-range, pricey, splurge. Amounts in dollars other than US dollars say whose
 ("A$37"), so a Sydney price never reads like the "≈ $16" home-currency hint beside it.
 
@@ -158,14 +164,29 @@ node pipeline/build.mjs --partial         # also build cities still downloading,
   shows it under the title (what the sign over the door says), search finds either, and
   Google Maps is searched with it. A place left with no readable name (in Tokyo, kanji with
   no romaji mapped) is skipped unless it's on the curated list, where the list's name is used.
-- **Neighbourhood reach**: places are given the nearest neighbourhood within 3.5 km. A city
-  can set a shorter `areaReach` in `pipeline/cities.mjs`; Toledo uses 1.5 km because its old
-  town has no neighbourhood mapped, and no name is better than the suburb across the river.
+- **Neighbourhoods**: places are given the nearest neighbourhood within 3.5 km. A city can
+  tune this in `pipeline/cities.mjs`:
+  - `areaReach`, a shorter reach. Toledo uses 1.5 km because its old town has no neighbourhood
+    mapped, and no name is better than the suburb across the river.
+  - `areaPoints`, its own named points, where the mapped neighbourhoods are street blocks or
+    missing: Kyoto (2,300 blocks such as "Nijuikkencho", so Gion, Pontochō, Kawaramachi and
+    others instead), Chiang Mai (one mapped community, so Old City, Nimman and Night Bazaar),
+    Bangkok's Khao San, Thonglor and Ari, and Perth CBD. Each point was checked against the
+    places mapped around it.
+  - `areaNamesEn`, English names where visitors use them: Malta's Sliema and Saint Julian's,
+    not Tas-Sliema and San Ġiljan.
+  - `areaRename`, for single names: Patong, not Pa Tong; Valletta for its districts; Vieil
+    Antibes and Essaouira Medina where "Vieille Ville" and "Medina" wouldn't say which town;
+    Tromsdalen, not "Tromsdalen - Romssavággi". A rename to `null` drops a name.
+
+  Thai "community" markers (a few streets each), stations and resorts aren't used as
+  neighbourhoods, and a piece of a mapped neighbourhood ("The New North - South part") joins
+  the whole.
 - After building, rebuild the app so the new `PlaceData/` is bundled.
 
 ### Current coverage
 
-46 cities are built and can be picked in the app:
+67 cities are built and can be picked in the app:
 
 | City | Places | Bars | Clubs | Neighbourhoods | Well known matched |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -213,17 +234,40 @@ node pipeline/build.mjs --partial         # also build cities still downloading,
 | Copenhagen | 2,026 | 450 | 54 | 32 | 51 of 56 |
 | Stockholm | 1,850 | 275 | 30 | 36 | 44 of 56 |
 | Athens | 1,929 | 335 | 72 | 36 | 29 of 49 |
+| Mykonos | 174 | 22 | 6 | 18 | 14 of 31 |
+| Hvar | 167 | 18 | 3 | 5 | 10 of 15 |
+| Malta | 840 | 133 | 7 | 17 | 21 of 25 |
+| Iceland | 535 | 62 | 13 | 18 | 34 of 43 |
+| Tromsø | 189 | 21 | 3 | 11 | 11 of 15 |
+| Interlaken | 244 | 26 | 5 | 14 | 10 of 13 |
+| Chamonix | 156 | 36 | 0 | 5 | 8 of 15 |
+| Lucerne | 527 | 71 | 10 | 16 | 13 of 16 |
+| South of France | 1,235 | 270 | 25 | 36 | 34 of 49 |
+| Albania | 1,061 | 280 | 16 | 36 | 8 of 13 |
+| Morocco | 794 | 54 | 11 | 25 | 24 of 30 |
+| Tel Aviv | 1,289 | 153 | 20 | 36 | 32 of 47 |
+| Cape Town | 845 | 77 | 16 | 24 | 40 of 50 |
 | Tokyo | 2,081 | 450 | 81 | 36 | 38 of 59 |
+| Kyoto | 1,016 | 186 | 7 | 14 | 28 of 44 |
+| Thailand | 2,050 | 450 | 121 | 36 | 48 of 66 |
+| Bali | 903 | 166 | 21 | 17 | 46 of 53 |
 | Sydney | 1,956 | 450 | 32 | 36 | 44 of 60 |
+| Melbourne | 1,928 | 450 | 27 | 34 | 46 of 61 |
+| Perth | 1,034 | 179 | 27 | 15 | 34 of 53 |
+| Byron Bay | 142 | 14 | 2 | 1 | 13 of 21 |
+| Cairns | 268 | 19 | 2 | 8 | 14 of 19 |
+| Queenstown | 274 | 40 | 2 | 6 | 29 of 35 |
 
 Most of the unmatched names are places that aren't mapped, are mapped without a `name` tag,
 or are outside the city's download area (many of Athens's, Ibiza's and Marbella's misses are
 beach clubs on the coast; the Dolomites' are mountain huts); `pipeline/reports/unmatched.json`
-lists each one with the closest names found. Small places have few clubs (Venice 3, Amalfi 2):
-that's what's there, not a gap.
+lists each one with the closest names found. Small places have few clubs (Venice 3, Amalfi 2,
+Byron Bay 2, Chamonix none mapped at all): that's what's there, not a gap. Mykonos and Perth
+miss many of their best-known bars and beach clubs because they're on beaches outside the
+download area or not mapped. Byron Bay is one neighbourhood: the town is mapped as a single place.
 
-The other 24 (Greek Islands, Mykonos, Dubrovnik, Hvar and the rest) are set up, with areas, cost multipliers and
-curated lists written, but their data isn't fetched yet. The city picker shows them under
+The other 3 (Greek Islands, Dubrovnik and Zermatt) are set up, with areas, cost multipliers and
+curated lists written, but their data isn't fetched yet: the server kept timing out on them. The city picker shows them under
 "Coming soon". The public Overpass servers are slow at the moment and often answer with
 timeouts (HTTP 504), so a full fetch takes many hours. Run `node pipeline/fetch.mjs` and leave
 it running; you can stop and restart it at any time, then run `node pipeline/build.mjs` and
@@ -242,4 +286,8 @@ rebuild the app.
 - Tokyo: Going out lists Womb, Kamiya Bar and Blue Note Tokyo as Well known, with Kabukichō,
   Udagawachō and Dōgenzaka as the nightlife areas; the Kamiya Bar card shows 神谷バー under
   the title and prices in yen ("≈ ¥2,500 a head"). Sydney shows "A$402.12 left this week".
+- Thailand shows baht with the sign ("฿9,079 left this week", "≈ ฿410 a head · ฿฿฿"); a
+  Chiang Mai jazz bar seen from Bangkok reads "≈ 590 km away". Kyoto's nightlife areas are
+  Sanjō, Karasuma, Nishiki and Pontochō; Tel Aviv's are Florentin, Lev Tel Aviv and Old North,
+  in shekels ("≈ ₪76 a head · ₪₪").
 - The app's own log shows no errors.
