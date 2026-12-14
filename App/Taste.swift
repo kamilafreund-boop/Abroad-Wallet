@@ -535,3 +535,36 @@ struct LearnedTaste {
         return sum / n
     }
 }
+
+extension TasteProfile {
+    enum CodingKeys: String, CodingKey {
+        case bestWeeks, company, nightsOut, morning, afternoon, eating, dinnerLevel, nightLevel, wantMore, diet, stepFree,
+             mornings, afternoons, eatings, getting, wake, barVibes, cuisines, touristy
+    }
+
+    /// Answer by answer, so an option this version doesn't know (from a newer quiz) is skipped
+    /// instead of losing the whole profile.
+    init(from decoder: Decoder) throws {
+        self.init()
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        bestWeeks = c.list(BestWeek.self, .bestWeeks) ?? []
+        company = c.soft(Company.self, .company) ?? .depends
+        nightsOut = c.soft(Int.self, .nightsOut) ?? 1
+        morning = c.soft(Morning.self, .morning) ?? .coffee
+        afternoon = c.soft(Afternoon.self, .afternoon) ?? .wander
+        eating = c.soft(Eating.self, .eating) ?? .local
+        dinnerLevel = c.soft(Int.self, .dinnerLevel) ?? 2
+        nightLevel = c.soft(Int.self, .nightLevel) ?? 2
+        wantMore = c.list(WantMore.self, .wantMore) ?? []
+        diet = c.soft(Diet.self, .diet) ?? Diet.none
+        stepFree = c.soft(Bool.self, .stepFree) ?? false
+        mornings = c.list(Morning.self, .mornings)
+        afternoons = c.list(Afternoon.self, .afternoons)
+        eatings = c.list(Eating.self, .eatings)
+        getting = c.soft(Getting.self, .getting)
+        wake = c.soft(WakeTime.self, .wake)
+        barVibes = c.list(BarVibe.self, .barVibes)
+        cuisines = c.list(Cuisine.self, .cuisines)
+        touristy = c.soft(Touristy.self, .touristy)
+    }
+}

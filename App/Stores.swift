@@ -30,11 +30,57 @@ final class AppStore {
             .appendingPathComponent("SemesterWallet", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         fileURL = dir.appendingPathComponent("semester.json")
-        if let raw = try? Data(contentsOf: fileURL), let decoded = try? Self.decoder.decode(AppData.self, from: raw) {
+        let backups = dir.appendingPathComponent("Backups", isDirectory: true)
+        backupDir = backups
+        try? FileManager.default.createDirectory(at: backups, withIntermediateDirectories: true)
+        let raw = try? Data(contentsOf: fileURL)
+        if let raw, let decoded = try? Self.decoder.decode(AppData.self, from: raw) {
             data = decoded
+            Self.backUp(raw, in: backups)
         } else {
-            data = AppData()
+            // Never let an unreadable file be overwritten: set it aside, then fall back to the newest backup.
+            if let raw {
+                let stamp = Int(Date().timeIntervalSince1970)
+                try? raw.write(to: dir.appendingPathComponent("semester-unreadable-\(stamp).json"), options: [.atomic])
+            }
+            if let found = Self.newestBackup(in: backups) {
+                data = found.0
+                restoredFrom = found.1
+                moment = Moment(kicker: "Your data is safe", title: "Restored from your backup of \(found.1).")
+            } else {
+                data = AppData()
+            }
         }
+    }
+
+    /// The day of the backup that was restored at launch, if the saved file couldn't be read.
+    private(set) var restoredFrom: String?
+    @ObservationIgnored private let backupDir: URL
+
+    /// One backup a day, the last 14 days kept.
+    nonisolated private static func backUp(_ raw: Data, in dir: URL) {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        let url = dir.appendingPathComponent("semester-\(f.string(from: Date())).json")
+        try? raw.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        let all = ((try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? [])
+            .filter { $0.hasPrefix("semester-") && $0.hasSuffix(".json") }.sorted()
+        for old in all.dropLast(14) { try? FileManager.default.removeItem(at: dir.appendingPathComponent(old)) }
+    }
+
+    /// The newest backup that reads, and its day.
+    nonisolated private static func newestBackup(in dir: URL) -> (AppData, String)? {
+        let all = ((try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? [])
+            .filter { $0.hasPrefix("semester-") && $0.hasSuffix(".json") }.sorted().reversed()
+        for name in all {
+            if let raw = try? Data(contentsOf: dir.appendingPathComponent(name)),
+               let d = try? decoder.decode(AppData.self, from: raw) {
+                let day = String(name.dropFirst("semester-".count).dropLast(".json".count))
+                return (d, day)
+            }
+        }
+        return nil
     }
 
     nonisolated static let encoder: JSONEncoder = {
