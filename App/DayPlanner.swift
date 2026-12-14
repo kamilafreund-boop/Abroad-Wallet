@@ -302,7 +302,7 @@ struct DayPlanner {
 
     /// Ranked candidates for one slot, best first.
     func candidates(for slot: DaySlot, day: String, minute: Int, from: (lat: Double, lon: Double),
-                    avoid: Set<String>, avoidCategories: Set<PlaceCategory> = [], vary: Bool = false) -> [(Place, Double)] {
+                    avoid: Set<String>, avoidCategories: Set<PlaceCategory> = [], avoidNames: Set<String> = [], vary: Bool = false) -> [(Place, Double)] {
         let wd = weekday(day)
         let saved = Set(data.saved.filter { $0.cityId == city.id }.map(\.placeId))
         // places the phone noticed you going back to: your regular café, your usual bar
@@ -314,7 +314,7 @@ struct DayPlanner {
         let reach = slot == .late || slot == .sunset ? 45 : (slot == .night ? 30 : 25)
         var pool: [Place] = []
         var wider: [Place] = []
-        for p in city.places where fits(p, slot) && !skip.contains(p.id) && !avoidCategories.contains(p.category) {
+        for p in city.places where fits(p, slot) && !skip.contains(p.id) && !avoidCategories.contains(p.category) && !avoidNames.contains(p.foldedName) {
             if Self.isOpen(p, weekday: wd, minute: minute + 15) == false { continue }
             if walkMinutes(p, from: from) <= reach { pool.append(p) } else { wider.append(p) }
         }
@@ -358,15 +358,17 @@ struct DayPlanner {
 
         var stops: [Stop] = []
         var used = Set<String>()
+        var usedNames = Set<String>()   // two branches of the same chain still count as a repeat
         var here = home
         var dayCategories: [DaySlot: PlaceCategory] = [:]
         for s in slots {
             var avoidCats: Set<PlaceCategory> = []
             if s.slot == .afternoon, let c = dayCategories[.morning] { avoidCats.insert(c) }
-            let ranked = candidates(for: s.slot, day: day, minute: s.start, from: here, avoid: used, avoidCategories: avoidCats, vary: vary)
+            let ranked = candidates(for: s.slot, day: day, minute: s.start, from: here, avoid: used, avoidCategories: avoidCats, avoidNames: usedNames, vary: vary)
             guard let best = (vary ? ranked.prefix(4).randomElement() : ranked.first)?.0 else { continue }
             stops.append(Stop(slot: s.slot, place: best, start: s.start, end: s.end, reason: reason(best, slot: s.slot)))
             used.insert(best.id)
+            usedNames.insert(best.foldedName)
             dayCategories[s.slot] = best.category
             here = (lat: best.lat, lon: best.lon)
         }
@@ -386,7 +388,8 @@ struct DayPlanner {
             let s = stops[i]
             let prev: (lat: Double, lon: Double) = i > 0 ? (lat: stops[i - 1].place.lat, lon: stops[i - 1].place.lon) : home
             let used = Set(stops.map(\.place.id))
-            let cheaper = candidates(for: s.slot, day: day, minute: s.start, from: prev, avoid: used)
+            let names = Set(stops.map(\.place.foldedName))
+            let cheaper = candidates(for: s.slot, day: day, minute: s.start, from: prev, avoid: used, avoidNames: names)
                 .prefix(25)
                 .first { $0.0.spend < s.place.spend * 0.75 || $0.0.free }
             if let c = cheaper?.0 {
@@ -402,8 +405,8 @@ struct DayPlanner {
     }
 
     /// The next-best place for one slot, for "Swap".
-    func alternative(slot: DaySlot, day: String, minute: Int, from: (lat: Double, lon: Double), avoid: Set<String>, budgetLeft: Double?) -> Place? {
-        let ranked = candidates(for: slot, day: day, minute: minute, from: from, avoid: avoid)
+    func alternative(slot: DaySlot, day: String, minute: Int, from: (lat: Double, lon: Double), avoid: Set<String>, avoidNames: Set<String> = [], budgetLeft: Double?) -> Place? {
+        let ranked = candidates(for: slot, day: day, minute: minute, from: from, avoid: avoid, avoidNames: avoidNames)
         let affordable = ranked.filter { budgetLeft == nil || $0.0.free || $0.0.spend <= max(budgetLeft ?? 0, 0) * 1.1 }
         return (affordable.isEmpty ? ranked : affordable).prefix(3).randomElement()?.0
     }

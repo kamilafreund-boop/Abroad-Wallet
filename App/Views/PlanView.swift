@@ -473,7 +473,8 @@ struct PlanView: View {
         let othersSpend = dayItems.filter { $0.id != item.id }.compactMap { $0.placeId.flatMap { cities.places[$0] } }
             .reduce(0.0) { $0 + ($1.free ? 0 : $1.spend) }
         let left = dayCap(ctx, day: item.day).map { $0 - othersSpend }
-        guard let alt = planner.alternative(slot: slot, day: item.day, minute: item.start, from: from, avoid: used, budgetLeft: left),
+        let names = Set(dayItems.compactMap { $0.placeId.flatMap { cities.places[$0]?.foldedName } })
+        guard let alt = planner.alternative(slot: slot, day: item.day, minute: item.start, from: from, avoid: used, avoidNames: names, budgetLeft: left),
               let i = store.data.plan.firstIndex(where: { $0.id == item.id }) else { return }
         store.recordPlanFeedback(item, place: current, outcome: .swapped)
         store.data.plan[i].title = alt.name
