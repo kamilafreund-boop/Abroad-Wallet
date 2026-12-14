@@ -479,3 +479,93 @@ extension String {
         return out
     }
 }
+
+// MARK: - Reading saved data safely
+
+/// Reads a list one item at a time and skips any item that no longer reads, instead of
+/// losing the whole list (and with it everything else) over one bad entry.
+struct LossyList<T: Decodable>: Decodable {
+    let items: [T]
+    init(from decoder: Decoder) throws {
+        var c = try decoder.unkeyedContainer()
+        var out: [T] = []
+        while !c.isAtEnd {
+            if let v = try? c.decode(T.self) { out.append(v) } else { _ = try? c.decode(Skip.self) }
+        }
+        items = out
+    }
+    private struct Skip: Decodable { init(from decoder: Decoder) throws {} }
+}
+
+extension KeyedDecodingContainer {
+    /// The value if it's there and reads; nil otherwise (never throws).
+    func soft<T: Decodable>(_ type: T.Type, _ key: Key) -> T? {
+        (try? decodeIfPresent(T.self, forKey: key)) ?? nil
+    }
+    func list<T: Decodable>(_ type: T.Type, _ key: Key) -> [T]? {
+        ((try? decodeIfPresent(LossyList<T>.self, forKey: key)) ?? nil)?.items
+    }
+}
+
+extension AppData {
+    enum CodingKeys: String, CodingKey {
+        case version, settings, profile, expenses, visits, saved, skipped, plan, journal, jar, firsts, sampleFirsts,
+             events, checkins, dismissed, fixes, trips, cityRequests, hasSample, planFeedback, detectedVisits, quests, dailyPicks
+    }
+
+    /// Field by field, so a part that no longer reads (from an older or newer version of the app)
+    /// falls back to its default instead of wiping everything.
+    init(from decoder: Decoder) throws {
+        self.init()
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        version = c.soft(Int.self, .version) ?? version
+        settings = c.soft(Settings.self, .settings) ?? settings
+        profile = c.soft(TasteProfile.self, .profile)
+        expenses = c.list(Expense.self, .expenses) ?? []
+        visits = c.list(Visit.self, .visits) ?? []
+        saved = c.list(SavedPlace.self, .saved) ?? []
+        skipped = c.soft([String: Date].self, .skipped) ?? [:]
+        plan = c.list(PlanItem.self, .plan) ?? []
+        journal = c.list(JournalEntry.self, .journal) ?? []
+        jar = c.soft(TreatJar.self, .jar) ?? jar
+        firsts = c.soft([String: Date].self, .firsts) ?? [:]
+        sampleFirsts = c.soft([String].self, .sampleFirsts) ?? []
+        events = c.list(ProgramEvent.self, .events) ?? []
+        checkins = c.list(CheckIn.self, .checkins) ?? []
+        dismissed = c.soft([String: Date].self, .dismissed) ?? [:]
+        fixes = c.list(FixNote.self, .fixes) ?? []
+        trips = c.list(Trip.self, .trips) ?? []
+        cityRequests = c.soft([String].self, .cityRequests) ?? []
+        hasSample = c.soft(Bool.self, .hasSample) ?? false
+        planFeedback = c.list(PlanFeedback.self, .planFeedback)
+        detectedVisits = c.list(DetectedVisit.self, .detectedVisits)
+        quests = c.soft(QuestState.self, .quests)
+        dailyPicks = c.soft([String: String].self, .dailyPicks)
+    }
+}
+
+extension Settings {
+    enum CodingKeys: String, CodingKey {
+        case cityId, startDay, endDay, totalBudget, homeCurrency, customRate, showHome, homeArea, groupMode,
+             reminders, appearance, onboarded, learnFromPlaces, useCalendar
+    }
+
+    init(from decoder: Decoder) throws {
+        self.init()
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        cityId = c.soft(String.self, .cityId)
+        startDay = c.soft(String.self, .startDay) ?? ""
+        endDay = c.soft(String.self, .endDay) ?? ""
+        totalBudget = c.soft(Double.self, .totalBudget) ?? 0
+        homeCurrency = c.soft(String.self, .homeCurrency) ?? homeCurrency
+        customRate = c.soft(Double.self, .customRate)
+        showHome = c.soft(Bool.self, .showHome) ?? false
+        homeArea = c.soft(Int.self, .homeArea)
+        groupMode = c.soft(Bool.self, .groupMode) ?? false
+        reminders = c.soft(Bool.self, .reminders) ?? false
+        appearance = c.soft(Appearance.self, .appearance) ?? .system
+        onboarded = c.soft(Bool.self, .onboarded) ?? false
+        learnFromPlaces = c.soft(Bool.self, .learnFromPlaces)
+        useCalendar = c.soft(Bool.self, .useCalendar)
+    }
+}

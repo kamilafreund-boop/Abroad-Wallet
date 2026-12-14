@@ -22,6 +22,7 @@ struct SemesterWalletApp: App {
                     if let p = SharePayload.decode(url) { store.pendingShare = p }
                 }
                 .task { Signals.shared.connect(store: store) }
+                .task { await Deals.refreshIfNeeded() }
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {

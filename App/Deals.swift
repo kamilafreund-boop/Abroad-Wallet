@@ -42,11 +42,51 @@ struct DealsFile: Decodable {
 }
 
 enum Deals {
-    static let file: DealsFile? = {
-        guard let url = Bundle.main.resourceURL?.appendingPathComponent("PlaceData/deals.json"),
-              let raw = try? Data(contentsOf: url) else { return nil }
-        return try? JSONDecoder().decode(DealsFile.self, from: raw)
-    }()
+    /// The newest list the app has: the one downloaded most recently, or the one built into the app,
+    /// whichever was checked later.
+    static var file: DealsFile? {
+        if loaded == nil { loaded = newestLocal() }
+        return loaded ?? nil
+    }
+    nonisolated(unsafe) private static var loaded: DealsFile??
+
+    /// Updated daily in the app's GitHub repo; the app checks once a day and keeps the last copy.
+    static let remoteURL = URL(string: "https://raw.githubusercontent.com/kamilafreund-boop/Abroad-Wallet/main/PlaceData/deals.json")!
+
+    private static var cacheURL: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("SemesterWallet", isDirectory: true)
+            .appendingPathComponent("deals.json")
+    }
+
+    private static func newestLocal() -> DealsFile? {
+        let bundled = Bundle.main.resourceURL.flatMap { try? Data(contentsOf: $0.appendingPathComponent("PlaceData/deals.json")) }
+            .flatMap { try? JSONDecoder().decode(DealsFile.self, from: $0) }
+        let cached = (try? Data(contentsOf: cacheURL)).flatMap { try? JSONDecoder().decode(DealsFile.self, from: $0) }
+        guard let cached else { return bundled }
+        guard let bundled else { return cached }
+        return cached.verified >= bundled.verified ? cached : bundled
+    }
+
+    /// Fetches the latest list at most once a day. Keeps what it has if anything goes wrong.
+    static func refreshIfNeeded() async {
+        let key = "deals.lastFetch"
+        if let last = UserDefaults.standard.object(forKey: key) as? Date, Date().timeIntervalSince(last) < 20 * 3600 { return }
+        var request = URLRequest(url: remoteURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        guard let result = try? await URLSession.shared.data(for: request),
+              (result.1 as? HTTPURLResponse)?.statusCode == 200,
+              let fresh = try? JSONDecoder().decode(DealsFile.self, from: result.0),
+              !fresh.places.isEmpty else { return }
+        UserDefaults.standard.set(Date(), forKey: key)
+        if let current = file, fresh.verified < current.verified { return }
+        try? FileManager.default.createDirectory(at: cacheURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? result.0.write(to: cacheURL, options: [.atomic])
+        await MainActor.run {
+            loaded = fresh
+            cache = [:]
+        }
+    }
 
     static var verified: String { file?.verified ?? "" }
 
