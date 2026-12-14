@@ -36,6 +36,8 @@ struct PlanView: View {
                 if day >= ctx.clock.todayKey { fullDay(ctx, day: day); Hairline() }
                 slowDay(ctx)
                 Hairline()
+                SideQuestsSection()
+                Hairline()
                 season(ctx)
                 Hairline()
                 weekends(ctx)
@@ -470,8 +472,10 @@ struct PlanView: View {
         let fromPlace: Place? = before.flatMap { $0.placeId }.flatMap { cities.places[$0] }
         let from: (lat: Double, lon: Double) = fromPlace.map { (lat: $0.lat, lon: $0.lon) } ?? ctx.home
         let used = Set(dayItems.compactMap(\.placeId))
-        let othersSpend = dayItems.filter { $0.id != item.id }.compactMap { $0.placeId.flatMap { cities.places[$0] } }
-            .reduce(0.0) { $0 + ($1.free ? 0 : $1.spend) }
+        let othersSpend = dayItems.filter { $0.id != item.id }.reduce(0.0) { total, other in
+            guard let p = other.placeId.flatMap({ cities.places[$0] }) else { return total }
+            return total + planner.spend(p, day: item.day, minute: other.start)
+        }
         let left = dayCap(ctx, day: item.day).map { $0 - othersSpend }
         let names = Set(dayItems.compactMap { $0.placeId.flatMap { cities.places[$0]?.foldedName } })
         guard let alt = planner.alternative(slot: slot, day: item.day, minute: item.start, from: from, avoid: used, avoidNames: names, budgetLeft: left),
@@ -500,7 +504,11 @@ struct PlanView: View {
     private func fullDay(_ ctx: Ctx, day: String) -> some View {
         let existing = store.data.plan.filter { $0.day == day && $0.fullDay == true }.sorted { $0.start < $1.start }
         let name = dayName(ctx, day)
-        let spend = existing.compactMap { $0.placeId.flatMap { cities.places[$0] } }.reduce(0.0) { $0 + ($1.free ? 0 : $1.spend) }
+        let dayPlanner = planner(ctx, day: day)
+        let spend = existing.reduce(0.0) { total, item in
+            guard let p = item.placeId.flatMap({ cities.places[$0] }) else { return total }
+            return total + (dayPlanner?.spend(p, day: day, minute: item.start) ?? (p.free ? 0 : p.spend))
+        }
         let cap = dayCap(ctx, day: day)
         return SectionBlock(kicker: "Plan my day", title: existing.isEmpty ? "Plan \(name) for me" : "\(name.prefix(1).uppercased() + name.dropFirst()), morning to night") {
             Text("Breakfast to bedtime: things to do, lunch, dinner and a night out if you want one. Each stop is a short walk from the last, open when you get there, and the day fits your money.")

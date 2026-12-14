@@ -1,0 +1,1051 @@
+{
+ "verified": "2026-12-14",
+ "note": "Free times and student/youth prices, checked against official museum or tourism sites on the verified date. Days: 0 = Monday … 6 = Sunday. nth: 1 = first, 3 = third, -1 = last of the month. Times are minutes after midnight; 0–1440 means all opening hours. Rules change: every deal links its source. A match starting with '=' must be the whole name.",
+ "countries": [
+  {
+   "country": "Italy",
+   "title": "€2 state museums if you're 18–25 (EU)",
+   "detail": "EU citizens aged 18–25 pay a €2 reduced ticket at Italian state museums; under-18s go free. Everyone gets in free on the first Sunday of the month (Domenica al museo).",
+   "source": "https://italyplanner.com/free-museums-italy-guide.html"
+  },
+  {
+   "country": "France",
+   "title": "Free national museums under 26 (EU/EEA)",
+   "detail": "Permanent collections of French national museums are free for under-26s who are EU nationals or live in the EU/EEA (a long-stay student visa counts as residence). The Louvre also opens free to all on the first Friday evening of most months.",
+   "source": "https://www.culture.gouv.fr/en/Thematic/Museums/Les-musees-en-France/The-policies-of-museums-in-France/Public-policy/Free-permanent-collections-for-children-under-26-in-national-museums"
+  },
+  {
+   "country": "Spain",
+   "title": "Prado free for students 18–25",
+   "detail": "Students aged 18–25 get into the Prado free at any time with a student card. Many museums also have daily or weekly free hours; they're marked on each place.",
+   "source": "https://www.museodelprado.es/en/visit/opening-times-and-prices"
+  },
+  {
+   "country": "Greece",
+   "title": "State sites free for EU under-25s",
+   "detail": "EU citizens up to 25 get into state archaeological sites and museums, including the Acropolis, free with ID. Non-EU visitors aged 6–25 pay the reduced ticket. Everyone gets in free on the first and third Sunday of each month from November to March.",
+   "source": "https://culture.gov.gr/en/service/SitePages/view.aspx?iID=2695"
+  },
+  {
+   "country": "United Kingdom",
+   "title": "National museums are always free",
+   "detail": "Permanent collections at the 15 national museums, including the British Museum, National Gallery, Tate, V&A, Science and Natural History museums, are free for everyone. Some temporary exhibitions charge.",
+   "source": "https://www.gov.uk/government/news/national-museums-to-remain-free-for-everyone"
+  },
+  {
+   "country": "Ireland",
+   "title": "National museums are free",
+   "detail": "All National Museum of Ireland sites and the National Gallery of Ireland's permanent collection are free to visit.",
+   "source": "https://www.museum.ie/Decorative-Arts-History/Contact-Us"
+  },
+  {
+   "country": "Austria",
+   "title": "Federal museums free under 19",
+   "detail": "Under-19s get into Austria's federal museums free, including the Kunsthistorisches Museum, Albertina and Belvedere.",
+   "source": "https://www.khm.at/en/faq"
+  },
+  {
+   "country": "Germany",
+   "title": "Berlin's free first Sunday has ended",
+   "detail": "Berlin's Museumssonntag ended in December 2024, so ignore guides that still mention it. Munich's state museums, including the Pinakotheken, cost €1 on Sundays, and under-18s are free at most state museums.",
+   "source": "https://www.berlin.de/en/events/10709822-2842498-special-free-admission-to-museums.en.html"
+  },
+  {
+   "country": "Portugal",
+   "title": "Free for Portugal residents, 52 days a year",
+   "detail": "If you have residence in Portugal, you can visit 37 state museums, monuments and palaces free on up to 52 days a year (the government said in July 2026 it will review the scheme). Visitors without residence pay.",
+   "source": "https://www2.gov.pt/en/noticias/museus-monumentos-e-palacios-com-entrada-gratis-52-dias-por-ano"
+  },
+  {
+   "country": "Hungary",
+   "title": "Half price 6–26, free on third Saturdays (EEA)",
+   "detail": "EEA citizens aged 6–26 pay about half price at state museums, and get into the permanent exhibitions free on the third Saturday of every month.",
+   "source": "https://mnm.hu/en/useful-information-families"
+  },
+  {
+   "country": "Czechia",
+   "title": "Reduced tickets for 16–26",
+   "detail": "The National Gallery Prague gives reduced admission to anyone aged 16–26, and to students over 26 with an ISIC card. Its free first Sundays were paused in July 2026.",
+   "source": "https://www.ngprague.cz/en/about/news/temporary-pause-in-free-admission-on-the-first-sunday-of-the-month"
+  },
+  {
+   "country": "Poland",
+   "title": "Free weekdays at the big museums",
+   "detail": "The National Museums in Warsaw and Kraków are free for their permanent exhibitions every Tuesday, and Kraków's charges students 7–26 a token 1 PLN on other days.",
+   "source": "https://mnk.pl/en/branch/mnk-the-main-building/tickets-information"
+  },
+  {
+   "country": "Netherlands",
+   "title": "Get an EYCA or CJP card",
+   "detail": "The Rijksmuseum is half price with an EYCA or CJP youth card and free for 18 and under. The Van Gogh Museum gives students enrolled in the EU/EEA a reduced ticket.",
+   "source": "https://www.rijksmuseum.nl/en/general-information/opening-hours-and-prices"
+  },
+  {
+   "country": "Denmark",
+   "title": "Under-27 prices",
+   "detail": "Most big Copenhagen museums have an under-27 or student price, and the Glyptotek is free for everyone on the last Wednesday of the month.",
+   "source": "https://www.glyptoteket.com/?p=1079"
+  },
+  {
+   "country": "Sweden",
+   "title": "Free evenings",
+   "detail": "Nationalmuseum is free for everyone on Thursday evenings and for under-20s at any time; Moderna Museet is free on Friday evenings in spring and autumn.",
+   "source": "https://www.nationalmuseum.se/en/visit/admission-fees-and-tickets"
+  },
+  {
+   "country": "Belgium",
+   "title": "First Wednesday afternoons",
+   "detail": "Many Brussels museums, including the Royal Museums of Fine Arts and the Magritte Museum, are free from 13:00 on the first Wednesday of the month.",
+   "source": "https://fine-arts-museum.be/en/visit/planning-my-visit/admission-prices"
+  },
+  {
+   "country": "Japan",
+   "title": "University student prices",
+   "detail": "National museums in Tokyo have a university student price (¥500 at the Tokyo National Museum) and are free for under-18s. Bring your student ID.",
+   "source": "https://www.japan-travel-kit.com/guides/attractions/tokyo-national-museum-tickets"
+  },
+  {
+   "country": "Australia",
+   "title": "Big Sydney museums are free",
+   "detail": "General entry to the Art Gallery of New South Wales and the Australian Museum is free; some major exhibitions charge.",
+   "source": "https://www.artgallery.nsw.gov.au/tickets"
+  }
+ ],
+ "places": [
+  {
+   "id": "prado",
+   "city": "madrid",
+   "match": [
+    "museo del prado",
+    "museo nacional del prado",
+    "prado museum"
+   ],
+   "title": "Free the last two hours",
+   "detail": "Free Monday–Saturday 18:00–20:00 and Sundays and holidays 17:00–19:00. Students 18–25 are free any time with a student card.",
+   "student": true,
+   "free": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "start": 1080,
+     "end": 1200
+    },
+    {
+     "days": [
+      6
+     ],
+     "start": 1020,
+     "end": 1140
+    }
+   ],
+   "source": "https://www.museodelprado.es/en/visit/opening-times-and-prices"
+  },
+  {
+   "id": "reinasofia",
+   "city": "madrid",
+   "match": [
+    "reina sofia"
+   ],
+   "title": "Free evenings",
+   "detail": "Free Monday and Wednesday–Saturday 19:00–21:00, and Sunday 12:30–14:30. Closed Tuesdays.",
+   "free": [
+    {
+     "days": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ],
+     "start": 1140,
+     "end": 1260
+    },
+    {
+     "days": [
+      6
+     ],
+     "start": 750,
+     "end": 870
+    }
+   ],
+   "source": "https://museoreinasofia.es/en/visit/main-site"
+  },
+  {
+   "id": "thyssen",
+   "city": "madrid",
+   "match": [
+    "museo thyssen",
+    "museo nacional thyssen"
+   ],
+   "title": "Free Monday afternoons",
+   "detail": "The permanent collection is free on Mondays 12:00–16:00 (tickets at the door on the day).",
+   "free": [
+    {
+     "days": [
+      0
+     ],
+     "start": 720,
+     "end": 960
+    }
+   ],
+   "source": "https://www.museothyssen.org/en/visit/fees"
+  },
+  {
+   "id": "picasso",
+   "city": "barcelona",
+   "match": [
+    "museu picasso",
+    "picasso museum",
+    "museo picasso"
+   ],
+   "title": "Free first Sundays",
+   "detail": "Free all day on the first Sunday of the month, plus free Thursday evenings (Thursday–Saturday 19:00–21:00 in summer). Book the free slots ahead.",
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "nth": 1,
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://barcelona.cat/capdesetmana/en/news/come-along-to-the-museums-on-the-first-sunday-of-the-month-1032954"
+  },
+  {
+   "id": "mnac",
+   "city": "barcelona",
+   "match": [
+    "museu nacional d'art de catalunya",
+    "mnac"
+   ],
+   "title": "Free first Sundays",
+   "detail": "Free on the first Sunday of every month.",
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "nth": 1,
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://barcelona.cat/capdesetmana/en/news/come-along-to-the-museums-on-the-first-sunday-of-the-month-1032954"
+  },
+  {
+   "id": "maritim",
+   "city": "barcelona",
+   "match": [
+    "museu maritim"
+   ],
+   "title": "Free Sunday afternoons",
+   "detail": "Free every Sunday from 15:00.",
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "start": 900,
+     "end": 1140
+    }
+   ],
+   "source": "https://barcelona.cat/capdesetmana/en/news/come-along-to-the-museums-on-the-first-sunday-of-the-month-1032954"
+  },
+  {
+   "id": "cccb",
+   "city": "barcelona",
+   "match": [
+    "cccb",
+    "centre de cultura contemporania"
+   ],
+   "title": "Free Sunday afternoons",
+   "detail": "Free every Sunday 15:00–20:00 and all day on the first Sunday of the month.",
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "start": 900,
+     "end": 1200
+    },
+    {
+     "days": [
+      6
+     ],
+     "nth": 1,
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://www.barcelona.cat/museusbarcelona/en/detall/detail/diumenges-de-museu-sense-passar-per-taquilla-1620590"
+  },
+  {
+   "id": "museublau",
+   "city": "barcelona",
+   "match": [
+    "museu blau",
+    "museu de ciencies naturals"
+   ],
+   "title": "Free Sunday afternoons",
+   "detail": "Free on Sundays from 15:00 and all day on the first Sunday of the month.",
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "start": 900,
+     "end": 1200
+    },
+    {
+     "days": [
+      6
+     ],
+     "nth": 1,
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://www.barcelona.cat/museusbarcelona/en/detall/detail/diumenges-de-museu-sense-passar-per-taquilla-1620590"
+  },
+  {
+   "id": "disseny",
+   "city": "barcelona",
+   "match": [
+    "museu del disseny",
+    "disseny hub"
+   ],
+   "title": "Free Sunday afternoons",
+   "detail": "Free every Sunday 15:00–20:00 and all day on the first Sunday of the month.",
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "start": 900,
+     "end": 1200
+    },
+    {
+     "days": [
+      6
+     ],
+     "nth": 1,
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://www.barcelona.cat/museusbarcelona/en/detall/detail/diumenges-de-museu-sense-passar-per-taquilla-1620590"
+  },
+  {
+   "id": "vatican",
+   "city": "rome",
+   "match": [
+    "musei vaticani",
+    "vatican museums",
+    "cappella sistina",
+    "sistine chapel"
+   ],
+   "title": "Free last Sunday",
+   "detail": "Free on the last Sunday of the month, 09:00–14:00 (last entry 12:30), except on certain feast days. Expect a long queue.",
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "nth": -1,
+     "start": 540,
+     "end": 840
+    }
+   ],
+   "source": "https://www.museivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html"
+  },
+  {
+   "id": "itstate-rome",
+   "city": "rome",
+   "match": [
+    "colosseo",
+    "colosseum",
+    "foro romano",
+    "museo palatino",
+    "galleria borghese",
+    "castel sant'angelo",
+    "palazzo massimo",
+    "palazzo altemps",
+    "terme di diocleziano",
+    "=pantheon",
+    "galleria nazionale d'arte moderna"
+   ],
+   "title": "Free first Sunday",
+   "detail": "A state museum: free for everyone on the first Sunday of the month, €2 if you're 18–25 from the EU, free under 18.",
+   "student": true,
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "nth": 1,
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://turismoroma.it/en/events/first-sunday-month-free-entrance-state-museums-0"
+  },
+  {
+   "id": "capitolini",
+   "city": "rome",
+   "match": [
+    "musei capitolini",
+    "capitoline museums"
+   ],
+   "title": "Free first Sunday",
+   "detail": "Free for everyone on the first Sunday of the month (subject to capacity).",
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "nth": 1,
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://turismoroma.it/es/node/167473"
+  },
+  {
+   "id": "itstate-florence",
+   "city": "florence",
+   "match": [
+    "uffizi",
+    "galleria dell'accademia",
+    "palazzo pitti",
+    "bargello",
+    "giardino di boboli",
+    "boboli",
+    "cappelle medicee",
+    "medici chapels"
+   ],
+   "title": "Free first Sunday",
+   "detail": "A state museum: free for everyone on the first Sunday of the month, €2 if you're 18–25 from the EU, free under 18.",
+   "student": true,
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "nth": 1,
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://www.fhhotelgroup.it/en/free-museums-florence"
+  },
+  {
+   "id": "itstate-milan",
+   "city": "milan",
+   "match": [
+    "pinacoteca di brera",
+    "grande brera",
+    "cenacolo",
+    "last supper"
+   ],
+   "title": "Free first Sunday",
+   "detail": "State museums are free for everyone on the first Sunday of the month (book ahead where required), €2 if you're 18–25 from the EU.",
+   "student": true,
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "nth": 1,
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://italyplanner.com/free-museums-italy-guide.html"
+  },
+  {
+   "id": "itstate-venice",
+   "city": "venice",
+   "match": [
+    "gallerie dell'accademia",
+    "ca' d'oro",
+    "palazzo grimani"
+   ],
+   "title": "Free first Sunday",
+   "detail": "State museums are free for everyone on the first Sunday of the month, €2 if you're 18–25 from the EU.",
+   "student": true,
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "nth": 1,
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://italyplanner.com/free-museums-italy-guide.html"
+  },
+  {
+   "id": "louvre",
+   "city": "paris",
+   "match": [
+    "musee du louvre",
+    "louvre museum",
+    "le louvre"
+   ],
+   "title": "Free under 26 (EU/EEA residents)",
+   "detail": "Free for under-26s who are EU/EEA nationals or residents, and free for everyone on the first Friday of the month 18:00–21:00 (not in July or August). Book a time slot even when free.",
+   "student": true,
+   "free": [
+    {
+     "days": [
+      4
+     ],
+     "nth": 1,
+     "start": 1080,
+     "end": 1260,
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   ],
+   "source": "https://www.louvre.fr/en/hours-admission-directions/admission"
+  },
+  {
+   "id": "frnational",
+   "city": "paris",
+   "match": [
+    "musee d'orsay",
+    "centre pompidou",
+    "musee de l'orangerie",
+    "musee rodin",
+    "quai branly",
+    "musee de cluny",
+    "musee national picasso",
+    "sainte chapelle",
+    "=pantheon",
+    "=le pantheon"
+   ],
+   "title": "Free under 26 (EU/EEA residents)",
+   "detail": "A national museum or monument: free for under-26s who are EU nationals or live in the EU/EEA.",
+   "student": true,
+   "source": "https://www.thelocal.fr/20240118/do-you-qualify-for-free-entry-to-french-museums"
+  },
+  {
+   "id": "acropolis",
+   "city": "athens",
+   "match": [
+    "=acropolis",
+    "acropolis of athens",
+    "=ακρόπολη",
+    "parthenon",
+    "ancient agora",
+    "olympieion",
+    "temple of olympian zeus",
+    "kerameikos",
+    "national archaeological museum",
+    "=roman agora"
+   ],
+   "title": "Free first & third Sundays in winter",
+   "detail": "Free for everyone on the first and third Sunday of each month from November to March. EU citizens up to 25 are free any day; non-EU 6–25 pay the reduced ticket.",
+   "student": true,
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "nth": 1,
+     "start": 0,
+     "end": 1440,
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "days": [
+      6
+     ],
+     "nth": 3,
+     "start": 0,
+     "end": 1440,
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "source": "https://culture.gr/en/service/SitePages/view.aspx?iID=2695"
+  },
+  {
+   "id": "acropolismuseum",
+   "city": "athens",
+   "match": [
+    "acropolis museum",
+    "μουσείο ακρόπολης"
+   ],
+   "title": "Free for EU under-25s",
+   "detail": "The Acropolis Museum is free for EU citizens up to 25 and has its own free days (6 March, 25 March, 18 May, 28 October).",
+   "student": true,
+   "source": "https://www.kidslovegreece.com/22017-entrance-prices-acropolis-practical-information/"
+  },
+  {
+   "id": "hu-third-sat",
+   "city": "budapest",
+   "match": [
+    "hungarian national museum",
+    "magyar nemzeti muzeum",
+    "museum of fine arts",
+    "szepmuveszeti",
+    "hungarian national gallery",
+    "magyar nemzeti galeria"
+   ],
+   "title": "Free third Saturday under 26 (EEA)",
+   "detail": "Permanent exhibitions are free for EEA citizens under 26 on the third Saturday of every month; otherwise 6–26s pay about half price.",
+   "student": true,
+   "free": [
+    {
+     "days": [
+      5
+     ],
+     "nth": 3,
+     "start": 0,
+     "end": 1440,
+     "youth": true
+    }
+   ],
+   "source": "https://mnm.hu/en/useful-information-families"
+  },
+  {
+   "id": "mnk",
+   "city": "krakow",
+   "match": [
+    "muzeum narodowe",
+    "national museum in krakow",
+    "sukiennice",
+    "czartoryski",
+    "kamienica szolayskich",
+    "dom jozefa mehoffera",
+    "mnk"
+   ],
+   "title": "Free Tuesdays",
+   "detail": "Permanent exhibitions at the National Museum in Kraków are free on Tuesdays; on other days the youth ticket (7–26) is 1 PLN.",
+   "student": true,
+   "free": [
+    {
+     "days": [
+      1
+     ],
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://mnk.pl/en/branch/mnk-the-main-building/tickets-information"
+  },
+  {
+   "id": "mnw",
+   "city": "warsaw",
+   "match": [
+    "muzeum narodowe",
+    "national museum in warsaw"
+   ],
+   "title": "Free Tuesdays",
+   "detail": "The permanent galleries are free every Tuesday; walk straight in.",
+   "free": [
+    {
+     "days": [
+      1
+     ],
+     "start": 600,
+     "end": 1080
+    }
+   ],
+   "source": "https://www.mnw.art.pl/en/visit/"
+  },
+  {
+   "id": "polin",
+   "city": "warsaw",
+   "match": [
+    "muzeum historii zydow polskich",
+    "polin museum"
+   ],
+   "title": "Free Thursdays",
+   "detail": "POLIN Museum is free on Thursdays (closed Tuesdays).",
+   "free": [
+    {
+     "days": [
+      3
+     ],
+     "start": 600,
+     "end": 1080
+    }
+   ],
+   "source": "https://www.polin.pl/en/kalendarium/day/20260723"
+  },
+  {
+   "id": "muzhp",
+   "city": "warsaw",
+   "match": [
+    "muzeum historii polski",
+    "polish history museum"
+   ],
+   "title": "Free Fridays",
+   "detail": "Free on Fridays (collect a free ticket at the desk or online); last entry 17:00.",
+   "free": [
+    {
+     "days": [
+      4
+     ],
+     "start": 600,
+     "end": 1080
+    }
+   ],
+   "source": "https://muzhp.pl/en/plan-your-visit"
+  },
+  {
+   "id": "glyptotek",
+   "city": "copenhagen",
+   "match": [
+    "glyptotek"
+   ],
+   "title": "Free last Wednesday",
+   "detail": "Free for everyone on the last Wednesday of the month; under-27s and students pay 95 DKK on other days.",
+   "student": true,
+   "free": [
+    {
+     "days": [
+      2
+     ],
+     "nth": -1,
+     "start": 600,
+     "end": 1020
+    }
+   ],
+   "source": "https://www.glyptoteket.com/?p=1079"
+  },
+  {
+   "id": "smk",
+   "city": "copenhagen",
+   "match": [
+    "statens museum for kunst",
+    "smk"
+   ],
+   "title": "Under-27 price",
+   "detail": "Under-27s pay 95 DKK instead of the adult price; under-18s are free.",
+   "student": true,
+   "source": "https://www.copenhagentourism.org/smk-national-gallery-denmark/"
+  },
+  {
+   "id": "nationalmuseum",
+   "city": "stockholm",
+   "match": [
+    "nationalmuseum"
+   ],
+   "title": "Free Thursday evenings",
+   "detail": "Free for everyone on Thursdays 17:00–20:00, and for under-20s at any time.",
+   "free": [
+    {
+     "days": [
+      3
+     ],
+     "start": 1020,
+     "end": 1200
+    }
+   ],
+   "source": "https://www.nationalmuseum.se/en/visit/admission-fees-and-tickets"
+  },
+  {
+   "id": "moderna",
+   "city": "stockholm",
+   "match": [
+    "moderna museet"
+   ],
+   "title": "Free Friday evenings",
+   "detail": "Free on Fridays 18:00–20:00 in the spring and autumn seasons.",
+   "free": [
+    {
+     "days": [
+      4
+     ],
+     "start": 1080,
+     "end": 1200,
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   ],
+   "source": "https://www.modernamuseet.se/stockholm/en/2025/11/26/free-admission-fridays-18-20"
+  },
+  {
+   "id": "brussels-1stwed",
+   "city": "brussels",
+   "match": [
+    "musee magritte",
+    "magritte museum",
+    "oldmasters",
+    "musees royaux des beaux-arts",
+    "royal museums of fine arts",
+    "fin-de-siecle",
+    "museum of natural sciences",
+    "museum voor natuurwetenschappen",
+    "musical instruments museum",
+    "mim",
+    "autoworld",
+    "royal military museum",
+    "war heritage"
+   ],
+   "title": "Free first Wednesday afternoon",
+   "detail": "Free from 13:00 on the first Wednesday of the month (permanent collections).",
+   "free": [
+    {
+     "days": [
+      2
+     ],
+     "nth": 1,
+     "start": 780,
+     "end": 1020
+    }
+   ],
+   "source": "https://fine-arts-museum.be/en/visit/planning-my-visit/admission-prices"
+  },
+  {
+   "id": "belvue",
+   "city": "brussels",
+   "match": [
+    "belvue"
+   ],
+   "title": "Free Wednesday afternoons",
+   "detail": "Free every Wednesday from 14:00 and on the first Sunday of the month.",
+   "free": [
+    {
+     "days": [
+      2
+     ],
+     "start": 840,
+     "end": 1080
+    },
+    {
+     "days": [
+      6
+     ],
+     "nth": 1,
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://www.brusselsmuseums.be/en/free-entry-on-wednesday-afternoons"
+  },
+  {
+   "id": "pinakothek",
+   "city": "munich",
+   "match": [
+    "alte pinakothek",
+    "pinakothek der moderne",
+    "museum brandhorst",
+    "sammlung schack",
+    "bayerisches nationalmuseum",
+    "glyptothek"
+   ],
+   "title": "€1 on Sundays",
+   "detail": "Bavarian state museums cost €1 on Sundays; under-18s are free and students get a reduced price on other days.",
+   "student": true,
+   "price": 1,
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://www.pinakothek.de/en/visit"
+  },
+  {
+   "id": "uk-national",
+   "country": "United Kingdom",
+   "match": [
+    "british museum",
+    "national gallery",
+    "tate modern",
+    "tate britain",
+    "victoria and albert museum",
+    "v&a",
+    "natural history museum",
+    "science museum",
+    "national portrait gallery",
+    "imperial war museum",
+    "wallace collection",
+    "sir john soane",
+    "national museum of scotland",
+    "scottish national gallery",
+    "scottish national portrait gallery",
+    "royal museums greenwich",
+    "national maritime museum",
+    "museum of the home",
+    "horniman"
+   ],
+   "title": "Always free",
+   "detail": "A national museum: the permanent collection is free for everyone. Some temporary exhibitions charge.",
+   "free": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://www.gov.uk/government/news/national-museums-to-remain-free-for-everyone"
+  },
+  {
+   "id": "ie-national",
+   "city": "dublin",
+   "match": [
+    "national museum of ireland",
+    "national gallery of ireland",
+    "natural history museum",
+    "collins barracks"
+   ],
+   "title": "Always free",
+   "detail": "Free to visit; some temporary exhibitions charge.",
+   "free": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://www.museum.ie/Decorative-Arts-History/Contact-Us"
+  },
+  {
+   "id": "rijks",
+   "city": "amsterdam",
+   "match": [
+    "rijksmuseum"
+   ],
+   "title": "Half price with EYCA/CJP",
+   "detail": "Half price with an EYCA or CJP youth card and free for 18 and under. Tickets are online only, with a start time.",
+   "student": true,
+   "source": "https://www.rijksmuseum.nl/en/general-information/opening-hours-and-prices"
+  },
+  {
+   "id": "vangogh",
+   "city": "amsterdam",
+   "match": [
+    "van gogh museum"
+   ],
+   "title": "Student ticket",
+   "detail": "Students with an EU/EEA student card or proof of enrolment pay the reduced student price; under-18s are free. Online tickets only.",
+   "student": true,
+   "source": "https://www.vangoghmuseum.nl/en/plan-your-visit"
+  },
+  {
+   "id": "tnm",
+   "city": "tokyo",
+   "match": [
+    "tokyo national museum",
+    "東京国立博物館"
+   ],
+   "title": "¥500 for university students",
+   "detail": "University students pay ¥500 for the collection (adults ¥1,000); under-18s are free. Bring your student ID.",
+   "student": true,
+   "source": "https://www.japan-travel-kit.com/guides/attractions/tokyo-national-museum-tickets"
+  },
+  {
+   "id": "agnsw",
+   "city": "sydney",
+   "match": [
+    "art gallery of new south wales",
+    "art gallery nsw"
+   ],
+   "title": "Always free",
+   "detail": "General entry is free; some exhibitions charge.",
+   "free": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://www.artgallery.nsw.gov.au/tickets"
+  },
+  {
+   "id": "ausmuseum",
+   "city": "sydney",
+   "match": [
+    "australian museum"
+   ],
+   "title": "Always free",
+   "detail": "General entry is free and no ticket is needed; major exhibitions charge.",
+   "free": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://australianmuseum.net.au:443/visit/"
+  }
+ ]
+}

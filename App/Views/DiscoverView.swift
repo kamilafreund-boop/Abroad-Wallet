@@ -1,12 +1,13 @@
 import SwiftUI
 
 enum DiscoverSegment: String, CaseIterable, Identifiable {
-    case forYou, browse, scene, goingOut, events
+    case forYou, browse, deals, scene, goingOut, events
     var id: String { rawValue }
     var title: String {
         switch self {
         case .forYou: return "For you"
         case .browse: return "Browse"
+        case .deals: return "Free & deals"
         case .scene: return "The scene"
         case .goingOut: return "Going out"
         case .events: return "Events"
@@ -99,6 +100,7 @@ struct DiscoverView: View {
                         switch segment {
                         case .forYou: forYou(ctx)
                         case .browse: browse(ctx)
+                        case .deals: DealsSection()
                         case .scene: scene(ctx)
                         case .goingOut: goingOutView(ctx)
                         case .events: events(ctx)

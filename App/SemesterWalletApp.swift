@@ -25,7 +25,9 @@ struct SemesterWalletApp: App {
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
-            case .background, .inactive: store.flush()
+            case .background, .inactive:
+                store.flush()
+                WidgetBridge.refresh(store: store, cities: cities)
             case .active:
                 Task { await Reminders.refresh(store: store, ctx: Ctx(store, cities)) }
                 if let city = cities.city { Signals.shared.resolve(city: city) }
@@ -72,6 +74,7 @@ struct RootView: View {
     @AppStorage("root.tab") private var tabRaw = AppTab.plan.rawValue
     @State private var opened: PlaceRef?
     @State private var showSettings = false
+    @State private var showConverter = false
     @State private var confirmClear = false
 
     private var tab: Binding<AppTab> {
@@ -92,7 +95,7 @@ struct RootView: View {
     private var main: some View {
         let ctx = Ctx(store, cities)
         return VStack(spacing: 0) {
-            TopBar(ctx: ctx, onMoney: { tab.wrappedValue = .money }, onSettings: { showSettings = true })
+            TopBar(ctx: ctx, onMoney: { tab.wrappedValue = .money }, onSettings: { showSettings = true }, onConvert: { showConverter = true })
             if store.data.hasSample {
                 SampleBanner { confirmClear = true }
             }
@@ -135,6 +138,7 @@ struct RootView: View {
                 .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showSettings) { SettingsView() }
+        .sheet(isPresented: $showConverter) { ConverterSheet().presentationDetents([.medium, .large]) }
         .sheet(item: Binding(get: { store.pendingShare }, set: { store.pendingShare = $0 })) { p in
             ImportedShareView(payload: p)
         }
