@@ -8,5 +8,14 @@
   "food": ["Tsukiji Outer Market", "Ebisu Yokocho", "Tokyo Ramen Street", "Fuunji", "Afuri", "Sushi Dai", "Gonpachi", "Tonkatsu Maisen", "Harajuku Gyoza Rou|原宿餃子樓", "Daikokuya"],
   "brunch": ["Ivy Place", "Bricolage Bread & Co."],
   "coffee": ["Koffee Mameya", "Glitch Coffee & Roasters", "Onibus Coffee", "Fuglen Tokyo", "About Life Coffee Brewers", "Little Nap Coffee Stand", "Bear Pond Espresso", "Café de l'Ambre", "Chatei Hatou"],
-  "live": ["Blue Note Tokyo", "Shinjuku Pit Inn", "Liquidroom", "Shinjuku Loft", "Shimokitazawa Shelter", "WWW", "Shibuya Club Quattro", "Billboard Live Tokyo", "Koenji High"]
+  "live": ["Blue Note Tokyo", "Shinjuku Pit Inn", "Liquidroom", "Shinjuku Loft", "Shimokitazawa Shelter", "WWW", "Shibuya Club Quattro", "Billboard Live Tokyo", "Koenji High"],
+  "favourites": [
+    { "id": "n1773640267", "name": "Womb", "buzz": "students", "why": "Big Shibuya club." },
+    { "id": "n6952876785", "name": "Shibuya Sky", "buzz": "tiktok", "why": "Rooftop view over the scramble crossing." },
+    { "id": "r19862716", "name": "Yoyogi Park", "buzz": "students", "why": "Weekend picnics, dancers and musicians." },
+    { "id": "n11512273700", "name": "teamLab Borderless Museum", "buzz": "tiktok", "why": "Immersive digital art." },
+    { "id": "n1483293389", "name": "Shibuya Nonbei Yokochō", "buzz": "students", "why": "Tiny lantern-lit bars in Shibuya." },
+    { "id": "b-tokyo-0", "name": "Golden Gai", "buzz": "tiktok", "why": "Alley of tiny bars, six seats each.", "add": { "category": "bars", "kind": "bar", "lat": 35.694, "lon": 139.7046, "price": 2, "flags": "WS" } },
+    { "id": "b-tokyo-1", "name": "Omoide Yokocho", "buzz": "tiktok", "why": "Smoky yakitori alley by Shinjuku station.", "add": { "category": "food", "kind": "yakitori", "lat": 35.693, "lon": 139.6995, "price": 1, "flags": "WS" } }
+  ]
 }

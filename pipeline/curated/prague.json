@@ -8,5 +8,18 @@
   "food": ["Lokál Dlouhááá", "Manifesto Market", "Naše maso", "Kantýna", "Eska", "Café Louvre", "Kavárna Slavia", "U Modré kachničky"],
   "brunch": ["Café Savoy", "Kavárna co hledá jméno", "Můj šálek kávy", "Café Letka"],
   "coffee": ["EMA Espresso Bar", "Doubleshot", "Onesip Coffee", "Super Tramp Coffee", "=Kavárna Místo"],
-  "live": ["Palác Akropolis", "MeetFactory", "Jazz Dock", "Reduta Jazz Club", "AghaRTA Jazz Centrum", "Forum Karlín", "Rock Café"]
+  "live": ["Palác Akropolis", "MeetFactory", "Jazz Dock", "Reduta Jazz Club", "AghaRTA Jazz Centrum", "Forum Karlín", "Rock Café"],
+  "favourites": [
+    { "id": "n331959659", "name": "U Fleků", "buzz": "tiktok", "why": "Brewery with its own dark beer since 1499." },
+    { "id": "n475379711", "name": "Cross Club", "buzz": "tiktok", "why": "Steampunk club full of metal sculptures." },
+    { "id": "n1270663146", "name": "Karlovy lázně", "buzz": "students", "why": "Five-floor club by Charles Bridge, a student rite of passage." },
+    { "id": "n529129402", "name": "Lokál Dlouhááá", "buzz": "students", "why": "Tank pilsner and Czech classics, cheap and good." },
+    { "id": "n1271002118", "name": "Vzorkovna (Dog bar)", "buzz": "students", "why": "Maze-like underground bar. Hand-pumped beer and a sandbox." },
+    { "id": "n3621362829", "name": "Hemingway Bar", "buzz": "students", "why": "Prague's best cocktail bar." },
+    { "id": "r7455148", "name": "Riegrovy sady", "buzz": "students", "why": "Beer garden and sunset hill in Vinohrady." },
+    { "id": "r12271961", "name": "Letenské sady", "buzz": "students", "why": "Beer garden in Letná park with the best view over the bridges." },
+    { "id": "n4706421690", "name": "Farmářské tržiště Náplavka", "buzz": "students", "why": "Riverside farmers' market and boat bars." },
+    { "id": "b-prague-0", "name": "Vyšehrad", "buzz": "students", "why": "Fortress park with sunset views, quieter than the castle.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": 50.0645, "lon": 14.418, "price": 0, "flags": "WGT" } },
+    { "id": "b-prague-1", "name": "Head of Franz Kafka", "buzz": "tiktok", "why": "The rotating mirrored head of Kafka. Very TikTok.", "add": { "category": "culture", "kind": "landmark", "lat": 50.0827, "lon": 14.4219, "price": 0, "flags": "WS" } }
+  ]
 }

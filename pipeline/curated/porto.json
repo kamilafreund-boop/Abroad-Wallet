@@ -67,5 +67,18 @@
     "Coliseu do Porto",
     "Casa da Mariquinhas",
     "Mal Cozinhado"
+  ],
+  "favourites": [
+    { "id": "w603359226", "name": "Casa da Música", "buzz": "students", "why": "Concert hall with cheap student tickets and a rooftop bar." },
+    { "id": "r3046626", "name": "Mercado do Bolhão", "buzz": "tiktok", "why": "Restored central market, great for a cheap lunch." },
+    { "id": "n12453652303", "name": "Café Majestic", "buzz": "tiktok", "why": "Belle époque café that's on every Porto feed." },
+    { "id": "n4606966389", "name": "Café Santiago", "buzz": "tiktok", "why": "The francesinha locals queue for." },
+    { "id": "n9938082947", "name": "Conga - Casa das Bifanas", "buzz": "students", "why": "The bifana everyone in Porto swears by." },
+    { "id": "n12514092225", "name": "Livraria Lello & Irmão", "buzz": "tiktok", "why": "The bookshop people say inspired Hogwarts. Book a slot." },
+    { "id": "w244599647", "name": "Jardins do Palácio de Cristal", "buzz": "tiktok", "why": "Gardens with peacocks and views over the Douro." },
+    { "id": "w98836111", "name": "Jardim do Morro", "buzz": "tiktok", "why": "Sunset over the Ribeira with music and the whole city." },
+    { "id": "w107811578", "name": "Mercado Municipal de Matosinhos", "buzz": "students", "why": "Fish market by the beach town. Grilled fish next door." },
+    { "id": "n11417119412", "name": "Galerias de Paris", "buzz": "students", "why": "The street where Porto's nights out happen." },
+    { "id": "w595190603", "name": "Base Porto", "buzz": "students", "why": "Open-air bar on a lawn in the middle of town." }
   ]
 }

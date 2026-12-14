@@ -13,10 +13,11 @@
 //   3. score popularity from how well documented a place is, minus a penalty for chains
 //   4. match the hand-curated "well known" names (pipeline/curated/<id>.json)
 //   5. keep the best places per category by popularity (never by distance), with
-//      generous nightlife quotas, and always keep curated matches
+//      generous nightlife quotas, and always keep curated matches and student favourites
 //   6. derive 20–40 neighbourhoods from OSM place nodes and the busiest nightlife areas
 //   7. estimate price level and spend per head, scaled by the city's cost multiplier
 //   8. parse OSM opening_hours into weekly intervals where the syntax is simple enough
+//   9. tag the student favourites (curated/<id>.json "favourites") and add the ones the map is missing
 //
 // Output: PlaceData/<id>.json, PlaceData/index.json, pipeline/reports/coverage.md,
 //         pipeline/reports/unmatched.json
@@ -436,6 +437,30 @@ function nice(v) {
   return Math.round(v / mag) * mag;
 }
 
+// ── student favourites ─────────────────────────────────────────────────────
+// curated/<id>.json "favourites": places students abroad keep recommending ("buzz": "students") or that are big on
+// TikTok and Instagram ("tiktok"), each with a line on why people love it. An entry names a mapped place by its id
+// (by its name if the map data has changed since), or with "add" brings in a place the map is missing.
+const BUZZ = { students: 's', tiktok: 'v' };
+
+function attachFavourites(cityId, kept, favourites) {
+  const byId = new Map(kept.map((p) => [p.id, p]));
+  const missing = [];
+  for (const fav of favourites) {
+    if (!BUZZ[fav.buzz] || !fav.why) throw new Error(`${cityId} favourite ${fav.name}: needs "buzz" (students or tiktok) and "why"`);
+    if (fav.add) continue;
+    let p = byId.get(fav.id);
+    if (!p) {
+      const key = normalize(fav.name);
+      const same = kept.filter((q) => normalize(q.name) === key || normalize(readableName(q.tags) || '') === key);
+      if (same.length === 1) p = same[0];
+    }
+    if (p) p.fav = fav;
+    else missing.push(fav.name);
+  }
+  return { added: favourites.filter((f) => f.add), missing };
+}
+
 // ── curated matching ───────────────────────────────────────────────────────
 
 const GROUP_CATS = {
@@ -575,15 +600,16 @@ function deriveAreas(city, placeNodes, places) {
     if (!prev || levelRank[c.tags.place] < levelRank[prev.tags.place]) seen.set(k, c);
   }
   cands = [...seen.values()];
-  if (!cands.length) return { areas: [], assign: () => -1 };
+  if (!cands.length) return { areas: [], nearest: () => -1 };
   // a city can ask for a shorter reach: Toledo's old town has no neighbourhood mapped, and none is better than
   // naming the suburb across the river
   const reach = city.areaReach ?? 3500;
-  const assignTo = (list) => places.map((p) => {
+  const nearestIn = (list, lat, lon) => {
     let best = -1, bd = Infinity;
-    list.forEach((c, i) => { const d = dist(p.lat, p.lon, c.lat, c.lon); if (d < bd) { bd = d; best = i; } });
+    list.forEach((c, i) => { const d = dist(lat, lon, c.lat, c.lon); if (d < bd) { bd = d; best = i; } });
     return bd <= reach ? best : -1;
-  });
+  };
+  const assignTo = (list) => places.map((p) => nearestIn(list, p.lat, p.lon));
   let current = cands;
   for (let iter = 0; iter < 3; iter++) {
     const asg = assignTo(current);
@@ -605,7 +631,7 @@ function deriveAreas(city, placeNodes, places) {
   const counts = current.map(() => 0);
   asg.forEach((a) => { if (a >= 0) counts[a]++; });
   const areas = current.map((c, i) => ({ n: c.label, y: +c.lat.toFixed(5), x: +c.lon.toFixed(5), c: counts[i] }));
-  return { areas, asg };
+  return { areas, asg, nearest: (lat, lon) => nearestIn(current, lat, lon) };
 }
 
 // ── main build ─────────────────────────────────────────────────────────────
@@ -673,16 +699,17 @@ async function buildCity(city, cityNames) {
     kept.push(p);
   }
   const matches = matchCurated(city, kept, curated, cityNames);
+  const favs = attachFavourites(city.id, kept, curated?.favourites ?? []);
 
-  // quotas: by popularity within category, curated always kept
+  // quotas: by popularity within category, curated matches and favourites always kept
   const quota = QUOTA[city.size];
   const selected = [];
   const counts = {};
   for (const cat of CATS) {
     // a name only in a script the reader may not know (Tokyo: kanji with no romaji mapped) makes a card nobody can use
-    const inCat = kept.filter((p) => p.cat === cat && (p.curated || readable(readableName(p.tags))));
+    const inCat = kept.filter((p) => p.cat === cat && (p.curated || p.fav || readable(readableName(p.tags))));
     inCat.sort((a, b) => (b.curated ? 1000 : 0) + b.pop - ((a.curated ? 1000 : 0) + a.pop) || a.d - b.d);
-    const chosen = inCat.filter((p, i) => p.curated || i < quota[cat]);
+    const chosen = inCat.filter((p, i) => p.curated || p.fav || i < quota[cat]);
     // the bottom of very long tails (undocumented, unnamed-kind places) is trimmed further
     counts[cat] = { available: inCat.length, kept: chosen.length };
     selected.push(...chosen);
@@ -696,7 +723,7 @@ async function buildCity(city, cityNames) {
   selected.sort((a, b) => (b.curated ? 1000 : 0) + b.pop - ((a.curated ? 1000 : 0) + a.pop));
   selected.forEach((p, i) => { p.r = i + 1; });
 
-  const { areas, asg } = deriveAreas(city, placeNodes, selected);
+  const { areas, asg, nearest } = deriveAreas(city, placeNodes, selected);
   selected.forEach((p, i) => { p.area = asg ? asg[i] : -1; });
 
   // nightlife areas: where bars and clubs (weighted by fame and late hours) cluster
@@ -740,8 +767,19 @@ async function buildCity(city, cityNames) {
     if (p.curated) rec.g = p.curated;
     const tok = searchTokens(p.tags, p.kind);
     if (tok) rec.t = tok;
+    if (p.fav) { rec.b = p.fav.why; rec.z = BUZZ[p.fav.buzz]; }
     return rec;
   });
+  // favourites the map is missing (Bunkers del Carmel, Golden Gai) go last, ranked like a top-ten place
+  for (const fav of favs.added) {
+    // "spend" is a checked price per head in local money (Széchenyi Baths' ticket); otherwise the price level's estimate
+    const { category: c, kind: k, lat, lon, price = 0, spend, flags: f } = fav.add;
+    places.push({
+      i: fav.id, n: fav.name, c, k, a: nearest(lat, lon), y: +lat.toFixed(5), x: +lon.toFixed(5),
+      d: Math.round(Math.min(...city.circles.map(([la, lo]) => dist(la, lo, lat, lon)))), p: price,
+      e: spend ?? nice(SPEND[c][price] * city.cost * fx), r: 10, q: 95, ...(f ? { f } : {}), b: fav.why, z: BUZZ[fav.buzz],
+    });
+  }
 
   const hoursKnown = selected.filter((p) => p.tags.opening_hours).length;
   const hoursParsed = selected.filter((p) => p.intervals).length;
@@ -754,7 +792,7 @@ async function buildCity(city, cityNames) {
   await fs.writeFile(path.join(OUT, `${city.id}.json`), JSON.stringify(out));
   const size = Buffer.byteLength(JSON.stringify(out));
   return {
-    city, out, size, counts, matches, disused, dupes, outside, partial: !!raw.partial,
+    city, out, size, counts, matches, favMissing: favs.missing, disused, dupes, outside, partial: !!raw.partial,
     hours: { known: hoursKnown, parsed: hoursParsed },
   };
 }
@@ -811,7 +849,8 @@ async function main() {
   let sections = {};
   try { sections = JSON.parse(await fs.readFile(path.join(REPORTS, 'coverage.json'), 'utf8')); } catch {}
   for (const r of results) {
-    unmatched[r.city.id] = r.matches.filter((x) => !x.id).map((x) => ({ group: x.group, name: x.name, reason: x.how === 'too-generic' ? 'too generic to match safely' : 'not found in OSM' }));
+    unmatched[r.city.id] = r.matches.filter((x) => !x.id).map((x) => ({ group: x.group, name: x.name, reason: x.how === 'too-generic' ? 'too generic to match safely' : 'not found in OSM' }))
+      .concat(r.favMissing.map((name) => ({ group: 'favourites', name, reason: 'not found in OSM' })));
     const m = r.matches.filter((x) => x.id);
     sections[r.city.id] = {
       name: r.city.name, places: r.out.places.length, counts: r.counts, wellKnown: m.length, curated: r.matches.length,

@@ -55,11 +55,11 @@
   },
   "disused": 27,
   "dupes": 128,
-  "kb": 447
+  "kb": 448
  },
  "london": {
   "name": "London",
-  "places": 2132,
+  "places": 2133,
   "counts": {
    "coffee": {
     "available": 2936,
@@ -111,11 +111,11 @@
   },
   "disused": 276,
   "dupes": 185,
-  "kb": 503
+  "kb": 504
  },
  "barcelona": {
   "name": "Barcelona",
-  "places": 2075,
+  "places": 2077,
   "counts": {
    "coffee": {
     "available": 1326,
@@ -171,11 +171,11 @@
   },
   "disused": 13,
   "dupes": 175,
-  "kb": 482
+  "kb": 483
  },
  "seville": {
   "name": "Seville",
-  "places": 1198,
+  "places": 1201,
   "counts": {
    "coffee": {
     "available": 214,
@@ -229,7 +229,7 @@
   },
   "disused": 3,
   "dupes": 35,
-  "kb": 222
+  "kb": 224
  },
  "rome": {
   "name": "Rome",
@@ -294,11 +294,11 @@
   },
   "disused": 16,
   "dupes": 75,
-  "kb": 426
+  "kb": 427
  },
  "florence": {
   "name": "Florence",
-  "places": 1198,
+  "places": 1200,
   "counts": {
    "coffee": {
     "available": 296,
@@ -353,11 +353,11 @@
   },
   "disused": 5,
   "dupes": 49,
-  "kb": 243
+  "kb": 244
  },
  "milan": {
   "name": "Milan",
-  "places": 2055,
+  "places": 2057,
   "counts": {
    "coffee": {
     "available": 1431,
@@ -413,11 +413,11 @@
   },
   "disused": 30,
   "dupes": 56,
-  "kb": 467
+  "kb": 468
  },
  "berlin": {
   "name": "Berlin",
-  "places": 2126,
+  "places": 2129,
   "counts": {
    "coffee": {
     "available": 1555,
@@ -472,7 +472,7 @@
   },
   "disused": 67,
   "dupes": 99,
-  "kb": 510
+  "kb": 511
  },
  "amsterdam": {
   "name": "Amsterdam",
@@ -533,7 +533,7 @@
  },
  "dublin": {
   "name": "Dublin",
-  "places": 1816,
+  "places": 1817,
   "counts": {
    "coffee": {
     "available": 510,
@@ -589,7 +589,7 @@
  },
  "edinburgh": {
   "name": "Edinburgh",
-  "places": 1233,
+  "places": 1236,
   "counts": {
    "coffee": {
     "available": 511,
@@ -641,11 +641,11 @@
   },
   "disused": 50,
   "dupes": 13,
-  "kb": 265
+  "kb": 266
  },
  "lisbon": {
   "name": "Lisbon",
-  "places": 1959,
+  "places": 1960,
   "counts": {
    "coffee": {
     "available": 764,
@@ -701,7 +701,7 @@
   },
   "disused": 10,
   "dupes": 76,
-  "kb": 431
+  "kb": 433
  },
  "porto": {
   "name": "Porto",
@@ -764,11 +764,11 @@
   },
   "disused": 7,
   "dupes": 54,
-  "kb": 265
+  "kb": 266
  },
  "prague": {
   "name": "Prague",
-  "places": 2069,
+  "places": 2071,
   "counts": {
    "coffee": {
     "available": 744,
@@ -822,11 +822,11 @@
   },
   "disused": 16,
   "dupes": 87,
-  "kb": 502
+  "kb": 503
  },
  "vienna": {
   "name": "Vienna",
-  "places": 2069,
+  "places": 2073,
   "counts": {
    "coffee": {
     "available": 814,
@@ -882,11 +882,11 @@
   },
   "disused": 32,
   "dupes": 60,
-  "kb": 487
+  "kb": 489
  },
  "budapest": {
   "name": "Budapest",
-  "places": 2037,
+  "places": 2041,
   "counts": {
    "coffee": {
     "available": 623,
@@ -948,11 +948,11 @@
   },
   "disused": 34,
   "dupes": 27,
-  "kb": 503
+  "kb": 504
  },
  "krakow": {
   "name": "Kraków",
-  "places": 1185,
+  "places": 1186,
   "counts": {
    "coffee": {
     "available": 308,
@@ -1005,11 +1005,11 @@
   },
   "disused": 10,
   "dupes": 25,
-  "kb": 267
+  "kb": 268
  },
  "copenhagen": {
   "name": "Copenhagen",
-  "places": 2026,
+  "places": 2028,
   "counts": {
    "coffee": {
     "available": 701,
@@ -1067,11 +1067,11 @@
   },
   "disused": 10,
   "dupes": 33,
-  "kb": 463
+  "kb": 464
  },
  "athens": {
   "name": "Athens",
-  "places": 1929,
+  "places": 1930,
   "counts": {
    "coffee": {
     "available": 1319,
@@ -1125,7 +1125,7 @@
   },
   "disused": 16,
   "dupes": 54,
-  "kb": 379
+  "kb": 380
  },
  "paris": {
   "name": "Paris",
@@ -1183,11 +1183,11 @@
   },
   "disused": 115,
   "dupes": 265,
-  "kb": 548
+  "kb": 549
  },
  "valencia": {
   "name": "Valencia",
-  "places": 1234,
+  "places": 1236,
   "counts": {
    "coffee": {
     "available": 403,
@@ -1247,7 +1247,7 @@
   },
   "disused": 1,
   "dupes": 25,
-  "kb": 263
+  "kb": 264
  },
  "granada": {
   "name": "Granada",
@@ -1361,7 +1361,7 @@
   },
   "disused": 2,
   "dupes": 20,
-  "kb": 183
+  "kb": 184
  },
  "marbella": {
   "name": "Marbella",
@@ -1475,7 +1475,7 @@
   },
   "disused": 1,
   "dupes": 12,
-  "kb": 145
+  "kb": 146
  },
  "toledo": {
   "name": "Toledo",
@@ -1531,11 +1531,11 @@
   },
   "disused": 0,
   "dupes": 10,
-  "kb": 57
+  "kb": 58
  },
  "ibiza": {
   "name": "Ibiza",
-  "places": 624,
+  "places": 625,
   "counts": {
    "coffee": {
     "available": 43,
@@ -1585,11 +1585,11 @@
   },
   "disused": 2,
   "dupes": 7,
-  "kb": 94
+  "kb": 95
  },
  "mallorca": {
   "name": "Mallorca",
-  "places": 1074,
+  "places": 1075,
   "counts": {
    "coffee": {
     "available": 481,
@@ -1642,7 +1642,7 @@
   },
   "disused": 5,
   "dupes": 16,
-  "kb": 184
+  "kb": 185
  },
  "tenerife": {
   "name": "Tenerife",
@@ -1763,7 +1763,7 @@
  },
  "bologna": {
   "name": "Bologna",
-  "places": 1223,
+  "places": 1225,
   "counts": {
    "coffee": {
     "available": 273,
@@ -1818,11 +1818,11 @@
   },
   "disused": 5,
   "dupes": 22,
-  "kb": 238
+  "kb": 239
  },
  "venice": {
   "name": "Venice",
-  "places": 960,
+  "places": 961,
   "counts": {
    "coffee": {
     "available": 136,
@@ -1876,11 +1876,11 @@
   },
   "disused": 3,
   "dupes": 21,
-  "kb": 188
+  "kb": 189
  },
  "verona": {
   "name": "Verona",
-  "places": 615,
+  "places": 617,
   "counts": {
    "coffee": {
     "available": 144,
@@ -2158,7 +2158,7 @@
  },
  "tuscany": {
   "name": "Tuscany",
-  "places": 1086,
+  "places": 1087,
   "counts": {
    "coffee": {
     "available": 269,
@@ -2333,7 +2333,7 @@
  },
  "munich": {
   "name": "Munich",
-  "places": 2019,
+  "places": 2020,
   "counts": {
    "coffee": {
     "available": 579,
@@ -2445,7 +2445,7 @@
   },
   "disused": 52,
   "dupes": 42,
-  "kb": 298
+  "kb": 299
  },
  "warsaw": {
   "name": "Warsaw",
@@ -2505,7 +2505,7 @@
  },
  "stockholm": {
   "name": "Stockholm",
-  "places": 1850,
+  "places": 1851,
   "counts": {
    "coffee": {
     "available": 444,
@@ -2563,7 +2563,7 @@
  },
  "tokyo": {
   "name": "Tokyo",
-  "places": 2081,
+  "places": 2083,
   "counts": {
    "coffee": {
     "available": 1334,
@@ -2622,7 +2622,7 @@
  },
  "sydney": {
   "name": "Sydney",
-  "places": 1956,
+  "places": 1957,
   "counts": {
    "coffee": {
     "available": 1007,

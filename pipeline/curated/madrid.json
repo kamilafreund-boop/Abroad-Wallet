@@ -71,5 +71,22 @@
     "Corral de la Morería",
     "Cardamomo",
     "La Riviera"
+  ],
+  "favourites": [
+    { "id": "n2669198767", "name": "Federal Café", "buzz": "students", "why": "The brunch spot international students swear by." },
+    { "id": "n2645867631", "name": "Ojalá", "buzz": "tiktok", "why": "Brunch with sand on the floor downstairs. Very Malasaña." },
+    { "id": "n167302343", "name": "Teatro Kapital", "buzz": "students", "why": "Seven floors, a different sound on each. A rite of passage for exchange students." },
+    { "id": "w380608312", "name": "Shoko", "buzz": "students", "why": "Home of the Monday night student party everyone abroad goes to." },
+    { "id": "n12902402678", "name": "HanSo Café", "buzz": "tiktok", "why": "Malasaña specialty coffee spot that's all over Instagram." },
+    { "id": "n6804062485", "name": "El tigre", "buzz": "students", "why": "Order a drink, get a mountain of free tapas. The classic budget dinner." },
+    { "id": "n2585147466", "name": "Bodega de la Ardosa", "buzz": "tiktok", "why": "Old-school tavern famous for its tortilla and draught vermouth." },
+    { "id": "w161858028", "name": "Mercado de San Antón", "buzz": "tiktok", "why": "Market downstairs, rooftop terrace upstairs, right in Chueca." },
+    { "id": "r13616929", "name": "Parque del Retiro", "buzz": "students", "why": "Picnics, rowing boats and lazy Sundays: the student living room of Madrid." },
+    { "id": "w25850576", "name": "Matadero Madrid, Centro de creación Contemporánea", "buzz": "students", "why": "Old slaughterhouse turned arts hub: exhibitions, cinema, markets, free a lot of the time." },
+    { "id": "w86878059", "name": "Mercado de Antón Martín", "buzz": "students", "why": "Cheap, local market stalls for lunch, much less touristy than San Miguel." },
+    { "id": "r12953502", "name": "El Rastro", "buzz": "students", "why": "Sunday flea market, then vermouth in La Latina with half the city." },
+    { "id": "w171007753", "name": "Madrid Río", "buzz": "students", "why": "Long riverside park for runs, bikes and sunset walks." },
+    { "id": "n2672831651", "name": "Café de la Luz", "buzz": "students", "why": "Cosy Malasaña café with mismatched armchairs, made for long study afternoons." },
+    { "id": "n3524628677", "name": "Mirador del Templo de Debod", "buzz": "tiktok", "why": "The sunset spot. Everyone ends up here at golden hour at least once." }
   ]
 }

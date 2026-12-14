@@ -4,50 +4,50 @@ Built 2026-12-14. Data © OpenStreetMap contributors (ODbL).
 
 | City | Places | Bars | Clubs & music | Well known matched | Areas | Where people go out | Hours parsed |
 |---|---:|---:|---:|---:|---:|---|---:|
-| London | 2132 | 450 | 132 | 53/59 | 36 | Shoreditch, Chalk Farm, Soho, Farringdon, Bethnal Green | 85% |
+| London | 2133 | 450 | 132 | 53/59 | 36 | Shoreditch, Chalk Farm, Soho, Farringdon, Bethnal Green | 85% |
 | Paris | 2093 | 450 | 93 | 53/60 | 36 | Les Halles, Champs-Elysées, Faubourg du Temple, Quartier de l'Horloge, Sentier | 87% |
 | Madrid | 2143 | 450 | 143 | 54/56 | 36 | Universidad, Chueca, Barrio de las Letras, Barrio de la Latina | 81% |
-| Barcelona | 2075 | 450 | 75 | 50/58 | 36 | l'Antiga Esquerra de l'Eixample, la Vila de Gràcia, el Palau, la Ribera, Santa Anna | 81% |
-| Seville | 1198 | 280 | 24 | 34/43 | 36 | Triana, Nucleo Residencial Argentina, Feria, El Arenal, Santa Cruz | 85% |
-| Valencia | 1234 | 280 | 43 | 29/34 | 36 | Ciutat Vella, el Carme, Russafa, Campanar, Ciutat Jardí | 83% |
+| Barcelona | 2077 | 450 | 75 | 50/58 | 36 | l'Antiga Esquerra de l'Eixample, la Vila de Gràcia, el Palau, la Ribera, Santa Anna | 81% |
+| Seville | 1201 | 280 | 24 | 34/43 | 36 | Triana, Nucleo Residencial Argentina, Feria, El Arenal, Santa Cruz | 85% |
+| Valencia | 1236 | 280 | 43 | 29/34 | 36 | Ciutat Vella, el Carme, Russafa, Campanar, Ciutat Jardí | 83% |
 | Granada | 1126 | 280 | 21 | 25/28 | 26 | Barrio de la Duquesa, Barrio de la Magdalena, Sagrario | 76% |
 | Málaga | 1026 | 167 | 22 | 22/34 | 36 | Centro Histórico, La Merced, Ensanche Centro | 86% |
 | Marbella | 385 | 45 | 11 | 11/20 | 22 | Aldea Blanca, Casco antiguo, Nagüeles | 86% |
 | San Sebastián | 914 | 280 | 9 | 26/31 | 29 | Parte Zaharra, Gros, Egia | 76% |
 | Toledo | 360 | 66 | 3 | 11/13 | 3 | Santa Bárbara, Casa de Campo | 82% |
-| Ibiza | 624 | 119 | 28 | 24/32 | 28 | Sant Antoni de Portmany, Platja d'en Bossa, Cala de Bou | 70% |
-| Mallorca | 1074 | 191 | 37 | 18/30 | 36 | Magaluf, Santa Catalina, La Llotja - Born | 88% |
+| Ibiza | 625 | 119 | 28 | 24/32 | 28 | Sant Antoni de Portmany, Platja d'en Bossa, Cala de Bou | 70% |
+| Mallorca | 1075 | 191 | 37 | 18/30 | 36 | Magaluf, Santa Catalina, La Llotja - Born | 88% |
 | Tenerife | 1138 | 280 | 31 | 10/12 | 35 | Playa de las Américas, La Ranilla, El Toscal, Torviscas Bajo, San Cristóbal de La Laguna | 83% |
 | Costa Brava | 485 | 87 | 5 | 6/12 | 24 | Tossa de Mar, Platja d'Aro, Cadaqués, Nucli Antic, Begur | 82% |
 | Rome | 1967 | 374 | 43 | 42/58 | 21 | Trastevere, Prati, San Lorenzo, Pigneto, Garbatella | 89% |
-| Florence | 1198 | 246 | 15 | 36/49 | 21 | San Niccolò, San Frediano, Oltrarno | 85% |
-| Milan | 2055 | 450 | 55 | 48/56 | 36 | Porta Genova, Foppette, Porta Ticinese, Porta Romana, Porta Garibaldi | 86% |
-| Bologna | 1223 | 280 | 13 | 32/41 | 23 | Irnerio, Quadrilatero, Pioggia, Malpighi, Manifattura delle Arti | 80% |
-| Venice | 960 | 172 | 3 | 30/38 | 11 | San Marco, San Polo, Cannaregio, Dorsoduro, Castello | 84% |
-| Verona | 615 | 113 | 4 | 17/20 | 13 | Città antica, Veronetta, Cittadella | 85% |
+| Florence | 1200 | 246 | 15 | 36/49 | 21 | San Niccolò, San Frediano, Oltrarno | 85% |
+| Milan | 2057 | 450 | 55 | 48/56 | 36 | Porta Genova, Foppette, Porta Ticinese, Porta Romana, Porta Garibaldi | 86% |
+| Bologna | 1225 | 280 | 13 | 32/41 | 23 | Irnerio, Quadrilatero, Pioggia, Malpighi, Manifattura delle Arti | 80% |
+| Venice | 961 | 172 | 3 | 30/38 | 11 | San Marco, San Polo, Cannaregio, Dorsoduro, Castello | 84% |
+| Verona | 617 | 113 | 4 | 17/20 | 13 | Città antica, Veronetta, Cittadella | 85% |
 | Parma | 581 | 61 | 4 | 8/15 | 9 | Oltretorrente, Cittadella, San Leonardo | 95% |
 | Amalfi Coast | 415 | 62 | 2 | 14/23 | 22 | Sorrento, Marina Piccola, Positano | 88% |
 | Cinque Terre | 436 | 64 | 3 | 15/17 | 21 | Riomaggiore, Monterosso al Mare, Porta Rocca, Corniglia, Vicci | 76% |
 | Dolomites | 587 | 130 | 7 | 10/21 | 19 | Centro Storico - Altstadt, Europa-Novacella - Europa-Neustift, San Quirino - Quirein | 86% |
-| Tuscany | 1086 | 138 | 8 | 15/19 | 25 | San Francesco, San Concordio, San Martino | 80% |
+| Tuscany | 1087 | 138 | 8 | 15/19 | 25 | San Francesco, San Concordio, San Martino | 80% |
 | Sicily | 1218 | 275 | 12 | 28/35 | 35 | Il Capo, La Loggia, Kalsa, San Berillo, Taormina | 86% |
 | Sardinia | 872 | 35 | 8 | 9/15 | 33 | Stampaxi/Stampace, S'Aliguera/l'Alguer/Alghero, Mercede, Biddanoa/Villanova, Lido San Giovanni | 81% |
-| Berlin | 2126 | 450 | 126 | 53/59 | 36 | Reuterkiez, Schillerkiez, Boxhagener Kiez, Scheunenviertel, Wrangelkiez | 74% |
-| Munich | 2019 | 450 | 51 | 41/54 | 36 | Alt-Schwabing, Hackenviertel, Altstadt, Werksviertel, Gärtnerplatz | 66% |
+| Berlin | 2129 | 450 | 126 | 53/59 | 36 | Reuterkiez, Schillerkiez, Boxhagener Kiez, Scheunenviertel, Wrangelkiez | 74% |
+| Munich | 2020 | 450 | 51 | 41/54 | 36 | Alt-Schwabing, Hackenviertel, Altstadt, Werksviertel, Gärtnerplatz | 66% |
 | Amsterdam | 2046 | 450 | 46 | 45/58 | 36 | Grachtengordel, Nieuwmarktbuurt, Centrum, Jordaan | 78% |
 | Brussels | 1258 | 280 | 38 | 38/45 | 36 | Quartier Saint-Jacques - Sint-Jacobswijk, Dansaert, Flagey | 77% |
-| Dublin | 1816 | 443 | 26 | 50/54 | 36 | Temple Bar, Portobello, The Liberties | 81% |
-| Edinburgh | 1233 | 280 | 28 | 50/55 | 36 | Old Town, New Town, Greenside | 81% |
-| Lisbon | 1959 | 361 | 48 | 49/57 | 36 | Encarnação, Cais do Sodré, São Paulo, Santos-o-Velho, Mercês | 85% |
+| Dublin | 1817 | 443 | 26 | 50/54 | 36 | Temple Bar, Portobello, The Liberties | 81% |
+| Edinburgh | 1236 | 280 | 28 | 50/55 | 36 | Old Town, New Town, Greenside | 81% |
+| Lisbon | 1960 | 361 | 48 | 49/57 | 36 | Encarnação, Cais do Sodré, São Paulo, Santos-o-Velho, Mercês | 85% |
 | Porto | 1195 | 219 | 36 | 41/51 | 36 | Oliveiras, Cordoaria, Reboleira, Lada, Aliados | 83% |
-| Prague | 2069 | 450 | 69 | 45/57 | 25 | Staré Město, Nové Město, Vinohrady, Josefov, Florenc | 84% |
-| Vienna | 2069 | 450 | 69 | 51/58 | 36 | Stubenviertel, Kärntner Viertel, Breitenfeld, Freihausviertel, Thurygrund II | 66% |
-| Budapest | 2037 | 450 | 37 | 45/55 | 36 | Pest, Erzsébetváros, Palotanegyed, Lipótváros, Terézváros | 84% |
-| Kraków | 1185 | 237 | 39 | 34/47 | 25 | Stare Miasto, Kazimierz, Stradom | 79% |
+| Prague | 2071 | 450 | 69 | 45/57 | 25 | Staré Město, Nové Město, Vinohrady, Josefov, Florenc | 84% |
+| Vienna | 2073 | 450 | 69 | 51/58 | 36 | Stubenviertel, Kärntner Viertel, Breitenfeld, Freihausviertel, Thurygrund II | 66% |
+| Budapest | 2041 | 450 | 37 | 45/55 | 36 | Pest, Erzsébetváros, Palotanegyed, Lipótváros, Terézváros | 84% |
+| Kraków | 1186 | 237 | 39 | 34/47 | 25 | Stare Miasto, Kazimierz, Stradom | 79% |
 | Warsaw | 1886 | 300 | 54 | 31/45 | 36 | Śródmieście, Centrum, Śródmieście Południowe | 84% |
-| Copenhagen | 2026 | 450 | 54 | 51/56 | 32 | Indre By, Vestervold, Kødbyen, Nørrevold, Humleby | 79% |
-| Stockholm | 1850 | 275 | 30 | 44/56 | 36 | Södermalm, Norrmalm, Gamla stan, Zinkensdamm | 83% |
-| Athens | 1929 | 335 | 72 | 29/49 | 36 | Psiri, Gkazi, Exarcheia, Plaka, Akadimia | 82% |
+| Copenhagen | 2028 | 450 | 54 | 51/56 | 32 | Indre By, Vestervold, Kødbyen, Nørrevold, Humleby | 79% |
+| Stockholm | 1851 | 275 | 30 | 44/56 | 36 | Södermalm, Norrmalm, Gamla stan, Zinkensdamm | 83% |
+| Athens | 1930 | 335 | 72 | 29/49 | 36 | Psiri, Gkazi, Exarcheia, Plaka, Akadimia | 82% |
 | Mykonos | 174 | 22 | 6 | 14/31 | 18 | Plintri, Yialos, Mykonos | 93% |
 | Hvar | 167 | 18 | 3 | 10/15 | 5 | Hvar, Borić | 93% |
 | Malta | 840 | 133 | 7 | 21/25 | 17 | Saint Julian's, Valletta, Sliema | 87% |
@@ -61,11 +61,11 @@ Built 2026-12-14. Data © OpenStreetMap contributors (ODbL).
 | Morocco | 794 | 54 | 11 | 24/30 | 25 | Guéliz, L'Hivernage, Mouassine | 93% |
 | Tel Aviv | 1289 | 153 | 20 | 32/47 | 36 | Florentin, Lev Tel Aviv, Old North, Kerem HaTeimanim, Neve Sha'anan | 86% |
 | Cape Town | 845 | 77 | 16 | 40/50 | 24 | City Centre, De Waterkant, V&A Waterfront | 93% |
-| Tokyo | 2081 | 450 | 81 | 38/59 | 36 | Kabukichō, Udagawachō, Dōgenzaka, Roppongi, Shibuya | 81% |
+| Tokyo | 2083 | 450 | 81 | 38/59 | 36 | Kabukichō, Udagawachō, Dōgenzaka, Roppongi, Shibuya | 81% |
 | Kyoto | 1016 | 186 | 7 | 28/44 | 14 | Sanjō, Karasuma, Nishiki, Pontochō, Nijō | 82% |
 | Thailand | 2050 | 450 | 121 | 48/66 | 36 | Patong, Tha Phae Gate, Ruam Rudi, Nimman, Old City | 92% |
 | Bali | 903 | 166 | 21 | 46/53 | 17 | Seminyak, Kerobokan Kelod, Pererenan, Ubud, Legian | 98% |
-| Sydney | 1956 | 450 | 32 | 44/60 | 36 | Wynyard, Koreatown, Darlinghurst | 86% |
+| Sydney | 1957 | 450 | 32 | 44/60 | 36 | Wynyard, Koreatown, Darlinghurst | 86% |
 | Melbourne | 1928 | 450 | 27 | 46/61 | 34 | Fitzroy, Melbourne CBD, East End Theatre District, Greek Precinct, Collingwood | 84% |
 | Perth | 1034 | 179 | 27 | 34/53 | 15 | Northbridge, Fremantle, Perth Cultural Centre, Perth CBD | 79% |
 | Byron Bay | 142 | 14 | 2 | 13/21 | 1 | Byron Bay | 100% |

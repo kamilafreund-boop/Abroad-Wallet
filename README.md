@@ -158,6 +158,15 @@ node pipeline/build.mjs --partial         # also build cities still downloading,
   (`"=Connaught Bar"` must not become The Connaught Grill). Generic names (e.g. "Café
   Central") match only when the whole name is unique in the city; otherwise they're skipped
   and listed in the coverage report.
+- **Student favourites** are in the same files, under `"favourites"`. Each entry names a
+  mapped place by its id and name, says who loves it (`"buzz": "students"` for spots students
+  abroad keep recommending, `"tiktok"` for ones big on TikTok and Instagram) and why, in one
+  line. The build tags the place and always keeps it. If the map data changes and the id is
+  gone, it looks for the name; a favourite it can't find is listed in the coverage report.
+  A spot the map is missing (Bunkers del Carmel, Golden Gai) gets an `"add"` with its
+  category, kind, position and price level, plus `"spend"` for a checked price per head in
+  local money (Széchenyi Baths' ticket). Keep an entry's id when you edit it: saved lists
+  refer to places by id. 39 cities have favourites so far (294 mapped places and 47 added).
 - **Names in other scripts**: a place whose name isn't in Latin letters is shown by its
   `name:en` (or a `name:xx-Latn` value), else romanised (Greek follows ELOT 743), else another
   language's Latin-script name. The original goes in the record's `l` field; the place card
@@ -190,50 +199,50 @@ node pipeline/build.mjs --partial         # also build cities still downloading,
 
 | City | Places | Bars | Clubs | Neighbourhoods | Well known matched |
 | --- | ---: | ---: | ---: | ---: | --- |
-| London | 2,132 | 450 | 132 | 36 | 53 of 59 |
+| London | 2,133 | 450 | 132 | 36 | 53 of 59 |
 | Paris | 2,093 | 450 | 93 | 36 | 53 of 60 |
 | Madrid | 2,143 | 450 | 143 | 36 | 54 of 56 |
-| Barcelona | 2,075 | 450 | 75 | 36 | 50 of 58 |
-| Seville | 1,198 | 280 | 24 | 36 | 34 of 43 |
-| Valencia | 1,234 | 280 | 43 | 36 | 29 of 34 |
+| Barcelona | 2,077 | 450 | 75 | 36 | 50 of 58 |
+| Seville | 1,201 | 280 | 24 | 36 | 34 of 43 |
+| Valencia | 1,236 | 280 | 43 | 36 | 29 of 34 |
 | Granada | 1,126 | 280 | 21 | 26 | 25 of 28 |
 | Málaga | 1,026 | 167 | 22 | 36 | 22 of 34 |
 | Marbella | 385 | 45 | 11 | 22 | 11 of 20 |
 | San Sebastián | 914 | 280 | 9 | 29 | 26 of 31 |
 | Toledo | 360 | 66 | 3 | 3 | 11 of 13 |
-| Ibiza | 624 | 119 | 28 | 28 | 24 of 32 |
-| Mallorca | 1,074 | 191 | 37 | 36 | 18 of 30 |
+| Ibiza | 625 | 119 | 28 | 28 | 24 of 32 |
+| Mallorca | 1,075 | 191 | 37 | 36 | 18 of 30 |
 | Tenerife | 1,138 | 280 | 31 | 35 | 10 of 12 |
 | Costa Brava | 485 | 87 | 5 | 24 | 6 of 12 |
 | Rome | 1,967 | 374 | 43 | 21 | 42 of 58 |
-| Florence | 1,198 | 246 | 15 | 21 | 36 of 49 |
-| Milan | 2,055 | 450 | 55 | 36 | 48 of 56 |
-| Bologna | 1,223 | 280 | 13 | 23 | 32 of 41 |
-| Venice | 960 | 172 | 3 | 11 | 30 of 38 |
-| Verona | 615 | 113 | 4 | 13 | 17 of 20 |
+| Florence | 1,200 | 246 | 15 | 21 | 36 of 49 |
+| Milan | 2,057 | 450 | 55 | 36 | 48 of 56 |
+| Bologna | 1,225 | 280 | 13 | 23 | 32 of 41 |
+| Venice | 961 | 172 | 3 | 11 | 30 of 38 |
+| Verona | 617 | 113 | 4 | 13 | 17 of 20 |
 | Parma | 581 | 61 | 4 | 9 | 8 of 15 |
 | Amalfi Coast | 415 | 62 | 2 | 22 | 14 of 23 |
 | Cinque Terre | 436 | 64 | 3 | 21 | 15 of 17 |
 | Dolomites | 587 | 130 | 7 | 19 | 10 of 21 |
-| Tuscany | 1,086 | 138 | 8 | 25 | 15 of 19 |
+| Tuscany | 1,087 | 138 | 8 | 25 | 15 of 19 |
 | Sicily | 1,218 | 275 | 12 | 35 | 28 of 35 |
 | Sardinia | 872 | 35 | 8 | 33 | 9 of 15 |
-| Berlin | 2,126 | 450 | 126 | 36 | 53 of 59 |
-| Munich | 2,019 | 450 | 51 | 36 | 41 of 54 |
+| Berlin | 2,129 | 450 | 126 | 36 | 53 of 59 |
+| Munich | 2,020 | 450 | 51 | 36 | 41 of 54 |
 | Amsterdam | 2,046 | 450 | 46 | 36 | 45 of 58 |
 | Brussels | 1,258 | 280 | 38 | 36 | 38 of 45 |
-| Dublin | 1,816 | 443 | 26 | 36 | 50 of 54 |
-| Edinburgh | 1,233 | 280 | 28 | 36 | 50 of 55 |
-| Lisbon | 1,959 | 361 | 48 | 36 | 49 of 57 |
+| Dublin | 1,817 | 443 | 26 | 36 | 50 of 54 |
+| Edinburgh | 1,236 | 280 | 28 | 36 | 50 of 55 |
+| Lisbon | 1,960 | 361 | 48 | 36 | 49 of 57 |
 | Porto | 1,195 | 219 | 36 | 36 | 41 of 51 |
-| Prague | 2,069 | 450 | 69 | 25 | 45 of 57 |
-| Vienna | 2,069 | 450 | 69 | 36 | 51 of 58 |
-| Budapest | 2,037 | 450 | 37 | 36 | 45 of 55 |
-| Kraków | 1,185 | 237 | 39 | 25 | 34 of 47 |
+| Prague | 2,071 | 450 | 69 | 25 | 45 of 57 |
+| Vienna | 2,073 | 450 | 69 | 36 | 51 of 58 |
+| Budapest | 2,041 | 450 | 37 | 36 | 45 of 55 |
+| Kraków | 1,186 | 237 | 39 | 25 | 34 of 47 |
 | Warsaw | 1,886 | 300 | 54 | 36 | 31 of 45 |
-| Copenhagen | 2,026 | 450 | 54 | 32 | 51 of 56 |
-| Stockholm | 1,850 | 275 | 30 | 36 | 44 of 56 |
-| Athens | 1,929 | 335 | 72 | 36 | 29 of 49 |
+| Copenhagen | 2,028 | 450 | 54 | 32 | 51 of 56 |
+| Stockholm | 1,851 | 275 | 30 | 36 | 44 of 56 |
+| Athens | 1,930 | 335 | 72 | 36 | 29 of 49 |
 | Mykonos | 174 | 22 | 6 | 18 | 14 of 31 |
 | Hvar | 167 | 18 | 3 | 5 | 10 of 15 |
 | Malta | 840 | 133 | 7 | 17 | 21 of 25 |
@@ -247,11 +256,11 @@ node pipeline/build.mjs --partial         # also build cities still downloading,
 | Morocco | 794 | 54 | 11 | 25 | 24 of 30 |
 | Tel Aviv | 1,289 | 153 | 20 | 36 | 32 of 47 |
 | Cape Town | 845 | 77 | 16 | 24 | 40 of 50 |
-| Tokyo | 2,081 | 450 | 81 | 36 | 38 of 59 |
+| Tokyo | 2,083 | 450 | 81 | 36 | 38 of 59 |
 | Kyoto | 1,016 | 186 | 7 | 14 | 28 of 44 |
 | Thailand | 2,050 | 450 | 121 | 36 | 48 of 66 |
 | Bali | 903 | 166 | 21 | 17 | 46 of 53 |
-| Sydney | 1,956 | 450 | 32 | 36 | 44 of 60 |
+| Sydney | 1,957 | 450 | 32 | 36 | 44 of 60 |
 | Melbourne | 1,928 | 450 | 27 | 34 | 46 of 61 |
 | Perth | 1,034 | 179 | 27 | 15 | 34 of 53 |
 | Byron Bay | 142 | 14 | 2 | 1 | 13 of 21 |

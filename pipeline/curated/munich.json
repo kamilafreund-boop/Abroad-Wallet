@@ -8,5 +8,16 @@
   "food": ["Viktualienmarkt", "Café Frischhut", "Dallmayr", "Brenner", "Tantris", "Haxnbauer", "Wirtshaus in der Au", "Nürnberger Bratwurst Glöckl am Dom"],
   "brunch": ["Café Luitpold|Cafe Luitpold - Palmengarten", "Café Reitschule", "Cotidiano", "Café Puck"],
   "coffee": ["Man versus Machine", "Vits der Kaffee", "Standl 20", "Lost Weekend"],
-  "live": ["Muffatwerk", "Backstage", "Jazzclub Unterfahrt", "Milla", "Strom", "Feierwerk", "Tonhalle"]
+  "live": ["Muffatwerk", "Backstage", "Jazzclub Unterfahrt", "Milla", "Strom", "Feierwerk", "Tonhalle"],
+  "favourites": [
+    { "id": "n11829267544", "name": "Hofbräuhaus", "buzz": "tiktok", "why": "The famous beer hall. Go once." },
+    { "id": "w240014249", "name": "Viktualienmarkt", "buzz": "students", "why": "Market with a beer garden in the middle." },
+    { "id": "w4609522", "name": "Augustiner-Keller", "buzz": "students", "why": "The locals' favourite beer garden." },
+    { "id": "n280151630", "name": "Schumann's", "buzz": "students", "why": "Classic Munich cocktail bar." },
+    { "id": "w39541244", "name": "Biergarten am Chinesischen Turm", "buzz": "students", "why": "Beer garden in the Englischer Garten." },
+    { "id": "w159075298", "name": "Englischer Garten", "buzz": "tiktok", "why": "Huge park with surfers on the Eisbach." },
+    { "id": "w10053878", "name": "Olympiapark", "buzz": "students", "why": "Hill views, lake and summer events." },
+    { "id": "r1396807", "name": "Hirschgarten", "buzz": "students", "why": "Biggest beer garden, with deer." },
+    { "id": "b-munich-0", "name": "Eisbach wave", "buzz": "tiktok", "why": "The river wave where people surf in the middle of the city.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": 48.1436, "lon": 11.5878, "price": 0, "flags": "WST" } }
+  ]
 }

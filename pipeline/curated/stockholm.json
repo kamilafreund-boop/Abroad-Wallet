@@ -8,5 +8,14 @@
   "food": ["Östermalms Saluhall", "Hötorgshallen", "Meatballs for the People", "Pelikan", "Urban Deli", "Nystekt Strömming", "Barobao", "Hermans", "Taverna Brillo", "Den Gyldene Freden", "Vete-Katten", "Rosendals Trädgård|Rosendals Trädgårdskafé"],
   "brunch": ["Greasy Spoon", "Café Saturnus", "Pom & Flora"],
   "coffee": ["Drop Coffee", "Johan & Nyström", "Mellqvist Kaffebar", "Café Pascal", "Kaffeverket", "Snickarbacken 7"],
-  "live": ["Nalen", "Fasching", "Stampen", "Glenn Miller Café", "Södra Teatern"]
+  "live": ["Nalen", "Fasching", "Stampen", "Glenn Miller Café", "Södra Teatern"],
+  "favourites": [
+    { "id": "n277145122", "name": "Kvarnen", "buzz": "students", "why": "Classic beer hall on Söder." },
+    { "id": "n1844498178", "name": "Trädgården", "buzz": "students", "why": "Summer club under a bridge." },
+    { "id": "n868261113", "name": "Fotografiska", "buzz": "tiktok", "why": "Photo museum with a great café view." },
+    { "id": "n11171413036", "name": "Pascal Kaffebar", "buzz": "students", "why": "Specialty coffee and cardamom buns." },
+    { "id": "n11238019437", "name": "Fabrique", "buzz": "students", "why": "Sourdough and cardamom buns." },
+    { "id": "n1576017890", "name": "Monteliusvägen", "buzz": "tiktok", "why": "Cliffside walk with a view of Gamla Stan." },
+    { "id": "b-stockholm-0", "name": "Skinnarviksberget", "buzz": "tiktok", "why": "Rocky lookout for sunset over the city.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": 59.3195, "lon": 18.056, "price": 0, "flags": "WST" } }
+  ]
 }

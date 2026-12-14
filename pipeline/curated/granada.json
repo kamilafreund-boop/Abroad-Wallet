@@ -41,5 +41,12 @@
     "Cuevas Los Tarantos",
     "Venta El Gallo",
     "Eshavira"
+  ],
+  "favourites": [
+    { "id": "n3919416357", "name": "Los Diamantes", "buzz": "students", "why": "Fried-fish tapas, elbow-to-elbow at the bar." },
+    { "id": "n2961214762", "name": "Bodegas Castañeda", "buzz": "students", "why": "Free tapa with every drink in a wood-panelled old bodega." },
+    { "id": "n4068082768", "name": "Bar Poë", "buzz": "students", "why": "Free international tapas with each drink. Erasmus favourite." },
+    { "id": "n2816220886", "name": "Museo Cuevas del Sacromonte", "buzz": "tiktok", "why": "Cave houses and flamenco in the hills." },
+    { "id": "n1213321729", "name": "Mirador de San Nicolás", "buzz": "tiktok", "why": "The Alhambra at sunset with guitars and half of Granada." }
   ]
 }

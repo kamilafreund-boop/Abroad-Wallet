@@ -74,5 +74,19 @@
     "Bitterzoet",
     "Café Alto|Jazz Cafe Alto",
     "Bourbon Street"
+  ],
+  "favourites": [
+    { "id": "n332059860", "name": "Brouwerij 't IJ", "buzz": "tiktok", "why": "Brewery bar under a windmill." },
+    { "id": "w57857350", "name": "Paradiso", "buzz": "students", "why": "Concert venue in a former church." },
+    { "id": "n1386079220", "name": "Hannekes Boom", "buzz": "students", "why": "Waterside bar and garden that's always busy in summer." },
+    { "id": "n13404073479", "name": "Winkel 43", "buzz": "tiktok", "why": "The apple pie everyone talks about." },
+    { "id": "n4431014716", "name": "Shelter", "buzz": "students", "why": "Club under the A'DAM tower." },
+    { "id": "w309944961", "name": "Foodhallen", "buzz": "students", "why": "Food hall in an old tram depot." },
+    { "id": "n2816504554", "name": "Moco Museum", "buzz": "tiktok", "why": "Banksy and modern art. Very Instagram." },
+    { "id": "r7112728", "name": "Albert Cuyp-markt", "buzz": "tiktok", "why": "Street market with fresh stroopwafels." },
+    { "id": "r17080648", "name": "Vondelpark", "buzz": "students", "why": "The city's back garden. Bikes, picnics, open-air theatre." },
+    { "id": "n4382053996", "name": "A'dam Lookout", "buzz": "tiktok", "why": "Rooftop swing over the edge of a tower." },
+    { "id": "n2721938653", "name": "Pluk", "buzz": "tiktok", "why": "Pastel café that's all over Instagram." },
+    { "id": "w964004661", "name": "NDSM Stadsstrand", "buzz": "students", "why": "Old shipyard turned street-art zone and flea market." }
   ]
 }

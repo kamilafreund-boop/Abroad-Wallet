@@ -8,5 +8,20 @@
   "food": ["Da Enzo al 29", "Salumeria Roscioli", "Antico Forno Roscioli", "Pizzarium", "Trapizzino", "Supplì Roma", "Armando al Pantheon", "Felice a Testaccio", "Mercato di Testaccio|Nuovo Mercato Testaccio", "Seu Pizza Illuminati"],
   "brunch": ["Marigold", "Coromandel", "Bakery House"],
   "coffee": ["Sant'Eustachio Il Caffè", "Faro - Luminari del Caffè", "Pergamino Caffè", "Sciascia Caffè 1919"],
-  "live": ["Alexanderplatz Jazz Club", "Big Mama", "Gregory's Jazz Club|Gregory's Live Jazz & Dinner Club", "Charity Café", "Casa del Jazz"]
+  "live": ["Alexanderplatz Jazz Club", "Big Mama", "Gregory's Jazz Club|Gregory's Live Jazz & Dinner Club", "Charity Café", "Casa del Jazz"],
+  "favourites": [
+    { "id": "n257351831", "name": "Bar San Calisto", "buzz": "students", "why": "Trastevere's cheapest, longest-running bar. Everyone spills into the piazza." },
+    { "id": "r15258037", "name": "Nuovo Mercato Testaccio", "buzz": "students", "why": "Market with great street-food stalls." },
+    { "id": "n1987147392", "name": "Trapizzino", "buzz": "tiktok", "why": "Pizza pocket filled with Roman stews. A cheap classic." },
+    { "id": "n2267121923", "name": "Salumeria Roscioli", "buzz": "tiktok", "why": "Bakery and deli people plan their trip around." },
+    { "id": "n4311365149", "name": "Freni e Frizioni", "buzz": "students", "why": "Aperitivo bar in an old garage. Packed on the steps every night." },
+    { "id": "n6976166287", "name": "Drunken ship", "buzz": "students", "why": "Campo de' Fiori drinking-games bar for the study-abroad crowd." },
+    { "id": "r2985896", "name": "Villa Borghese", "buzz": "students", "why": "Big park for bikes, picnics and the Pincio terrace." },
+    { "id": "r8437974", "name": "Giardino degli Aranci", "buzz": "tiktok", "why": "Orange garden with one of Rome's best sunset views." },
+    { "id": "n11161667006", "name": "Otaleg", "buzz": "students", "why": "Gelato with seriously creative flavours." },
+    { "id": "n4359137890", "name": "Dar Poeta", "buzz": "students", "why": "Study-abroad favourite pizza in Trastevere." },
+    { "id": "n5834021814", "name": "Tonnarello", "buzz": "tiktok", "why": "Huge plates of pasta. Expect a queue on the street." },
+    { "id": "n4538925190", "name": "Supplizio", "buzz": "tiktok", "why": "The best suppli in town, fried and cheap." },
+    { "id": "n3248368029", "name": "Caffe Settimiano", "buzz": "students", "why": "Coffee and study stop by John Cabot University." }
+  ]
 }

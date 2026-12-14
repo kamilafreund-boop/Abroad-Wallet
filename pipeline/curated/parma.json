@@ -8,5 +8,8 @@
   "food": ["Trattoria del Tribunale", "Trattoria Gallo d'Oro", "Ristorante Cocchi", "Parizzi", "Trattoria dei Corrieri|Trattoria Corrieri", "Pepèn", "Salumeria Garibaldi", "Antica Cereria", "Trattoria Ai Due Platani", "Pasticceria Torino", "Osteria del Gesso"],
   "brunch": [],
   "coffee": [],
-  "live": ["Teatro Regio di Parma", "Campus Industry Music"]
+  "live": ["Teatro Regio di Parma", "Campus Industry Music"],
+  "favourites": [
+    { "id": "w30977133", "name": "Parco Ducale", "buzz": "students", "why": "Big park for walks and picnics." }
+  ]
 }

@@ -48,5 +48,19 @@
     "Loco Club",
     "Café del Duende",
     "Palau de la Música"
+  ],
+  "favourites": [
+    { "id": "w10120283", "name": "Mercat de Colón", "buzz": "tiktok", "why": "Art nouveau market, great for horchata and fartons." },
+    { "id": "w12403536", "name": "Mercat de Russafa", "buzz": "students", "why": "Neighbourhood market in Russafa, the coolest barrio in town." },
+    { "id": "n5141712166", "name": "Radio City", "buzz": "students", "why": "Bar, live music and a flamenco night: a student classic." },
+    { "id": "n1707625258", "name": "L'Umbracle Terraza", "buzz": "students", "why": "Open-air club under the City of Arts and Sciences." },
+    { "id": "n825235820", "name": "Horchateria de Santa Catalina", "buzz": "tiktok", "why": "Horchata and fartons in a gorgeous tiled room." },
+    { "id": "n6612821695", "name": "Cafe de las Horas", "buzz": "tiktok", "why": "Baroque, over-the-top cocktail bar. Try the Agua de Valencia." },
+    { "id": "n1236696530", "name": "La Pepica", "buzz": "tiktok", "why": "Beachfront paella institution since 1898." },
+    { "id": "w5007139", "name": "Mercat Central", "buzz": "tiktok", "why": "Huge modernista market. Lunch at the stalls, then horchata." },
+    { "id": "w150794807", "name": "Platja de la Malva-rosa", "buzz": "students", "why": "City beach for volleyball, sunsets and paella afterwards." },
+    { "id": "n6070463188", "name": "Bluebell Coffee Co.", "buzz": "students", "why": "Russafa specialty coffee spot for laptops and brunch." },
+    { "id": "b-valencia-0", "name": "Jardín del Turia", "buzz": "students", "why": "Nine kilometres of park in an old riverbed. Bikes, runs, picnics.", "add": { "category": "outdoors", "kind": "park", "lat": 39.4735, "lon": -0.366, "price": 0, "flags": "WGT" } },
+    { "id": "b-valencia-1", "name": "Ciudad de las Artes y las Ciencias", "buzz": "tiktok", "why": "Futuristic complex that looks unreal in photos.", "add": { "category": "outdoors", "kind": "square", "lat": 39.4547, "lon": -0.3505, "price": 0, "flags": "WST" } }
   ]
 }

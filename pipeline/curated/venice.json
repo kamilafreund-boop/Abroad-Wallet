@@ -8,5 +8,14 @@
   "food": ["Antiche Carampane", "Osteria Bancogiro", "Trattoria Al Gatto Nero", "Trattoria da Romano", "Dal Moro's", "Osteria alle Testiere", "Trattoria alla Madonna", "Osteria La Zucca", "Pasticceria Tonolo", "Rosticceria Gislon", "Gelatoteca Suso|Suso Gelatoteca", "Gelateria Nico"],
   "brunch": [],
   "coffee": ["Caffè Florian", "Torrefazione Cannaregio", "Caffè del Doge", "Gran Caffè Quadri"],
-  "live": ["Venice Jazz Club", "Teatro La Fenice", "Torino@Notte"]
+  "live": ["Venice Jazz Club", "Teatro La Fenice", "Torino@Notte"],
+  "favourites": [
+    { "id": "n2400564302", "name": "Dal Moro's - Fresh Pasta To Go", "buzz": "tiktok", "why": "Fresh pasta to go, cheap and quick." },
+    { "id": "n4431132539", "name": "Cantina Do Spade", "buzz": "students", "why": "Cicchetti and a spritz like a local." },
+    { "id": "n1521963015", "name": "Suso Gelatoteca", "buzz": "students", "why": "Gelato locals rate." },
+    { "id": "n4492364089", "name": "Al Timon", "buzz": "tiktok", "why": "Wine on a boat moored on the Cannaregio canal." },
+    { "id": "n12475214426", "name": "Bar All'Arco", "buzz": "tiktok", "why": "Tiny cicchetti bar near Rialto. Standing only." },
+    { "id": "n676820117", "name": "Libreria Acqua Alta", "buzz": "tiktok", "why": "Bookshop with books in bathtubs and gondolas." },
+    { "id": "b-venice-0", "name": "Campo Santa Margherita", "buzz": "students", "why": "The student square for evening drinks.", "add": { "category": "outdoors", "kind": "square", "lat": 45.4337, "lon": 12.3237, "price": 0, "flags": "WGT" } }
+  ]
 }

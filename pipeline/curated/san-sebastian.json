@@ -45,5 +45,13 @@
     "Altxerri",
     "Etxekalte",
     "Kursaal"
+  ],
+  "favourites": [
+    { "id": "n1662753205", "name": "Gandarias Jatetxea", "buzz": "students", "why": "Classic pintxos bar in the old town, always packed." },
+    { "id": "n2160061648", "name": "La Viña", "buzz": "tiktok", "why": "The original burnt Basque cheesecake that went viral." },
+    { "id": "n2160061657", "name": "Nestor", "buzz": "tiktok", "why": "Famous tortilla, served twice a day. Put your name down early." },
+    { "id": "w649475151", "name": "Zurriola", "buzz": "students", "why": "Surfers' beach in Gros, with the younger crowd." },
+    { "id": "w1046443068", "name": "Urgull", "buzz": "students", "why": "Short climb from the old town with big bay views." },
+    { "id": "w723169575", "name": "La Concha", "buzz": "tiktok", "why": "One of Europe's most famous city beaches. Swim even in autumn." }
   ]
 }

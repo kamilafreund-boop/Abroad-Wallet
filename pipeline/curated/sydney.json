@@ -8,5 +8,11 @@
   "food": ["Mr Wong", "Totti's", "Chat Thai", "Mamak", "Spice Alley", "Porteño", "Bennelong", "Sydney Fish Market", "Gelato Messina"],
   "brunch": ["Bills", "Three Blue Ducks", "Speedos Café|Speedo Cafe", "Bread & Circus"],
   "coffee": ["Single O", "Reuben Hills", "Artificer", "Edition Coffee Roasters", "Sample Coffee"],
-  "live": ["Oxford Art Factory", "Enmore Theatre", "Metro Theatre", "The Lansdowne", "Manning Bar", "Venue 505", "Foundry616"]
+  "live": ["Oxford Art Factory", "Enmore Theatre", "Metro Theatre", "The Lansdowne", "Manning Bar", "Venue 505", "Foundry616"],
+  "favourites": [
+    { "id": "n1263141006", "name": "Opera Bar", "buzz": "tiktok", "why": "Drinks right by the Opera House." },
+    { "id": "w173244796", "name": "Bondi Icebergs", "buzz": "tiktok", "why": "The ocean pool from every Sydney photo." },
+    { "id": "n18825495", "name": "The Lord Gladstone", "buzz": "students", "why": "Cheap pub students go to." },
+    { "id": "b-sydney-0", "name": "Mrs Macquarie's Chair", "buzz": "tiktok", "why": "Classic view of the Opera House and bridge.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": -33.8597, "lon": 151.2225, "price": 0, "flags": "WST" } }
+  ]
 }

@@ -8,5 +8,9 @@
   "food": ["Trattoria Al Pompiere", "Osteria Al Duca", "Locanda 4 Cuochi", "Trattoria al Bersagliere", "Du de Cope", "Casa Perbellini|Casa Perbellini 12 Apostoli"],
   "brunch": [],
   "coffee": ["Caffè Borsari"],
-  "live": ["Arena di Verona", "Interzona"]
+  "live": ["Arena di Verona", "Interzona"],
+  "favourites": [
+    { "id": "b-verona-0", "name": "Castel San Pietro", "buzz": "tiktok", "why": "The sunset view over the river and rooftops.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": 45.4475, "lon": 11.0035, "price": 0, "flags": "WST" } },
+    { "id": "b-verona-1", "name": "Piazza delle Erbe", "buzz": "students", "why": "Old market square for an aperitivo.", "add": { "category": "outdoors", "kind": "square", "lat": 45.4433, "lon": 10.9975, "price": 0, "flags": "WGT" } }
+  ]
 }

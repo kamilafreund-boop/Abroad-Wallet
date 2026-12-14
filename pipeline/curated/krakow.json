@@ -8,5 +8,11 @@
   "food": ["Endzior|Mini Bar Endzior", "Starka", "Pod Wawelem", "Pierogarnia Krakowiacy", "Pierożki u Vincenta", "Bar Mleczny Pod Temidą", "Milkbar Tomasza", "Marchewka z Groszkiem", "Szara Gęś", "Wierzynek", "Miód Malina", "Hala Targowa|Kiełbaski z niebieskiej Nyski"],
   "brunch": ["Café Camelot", "Massolit Books & Cafe", "Café Młynek"],
   "coffee": ["Wesoła Café", "Nowa Prowincja", "Bunkier Cafe"],
-  "live": ["Harris Piano Jazz Bar", "Jazz Club U Muniaka", "Piec' Art", "Klub Re", "Lizard King", "Tauron Arena Kraków"]
+  "live": ["Harris Piano Jazz Bar", "Jazz Club U Muniaka", "Piec' Art", "Klub Re", "Lizard King", "Tauron Arena Kraków"],
+  "favourites": [
+    { "id": "n773107379", "name": "Alchemia", "buzz": "students", "why": "Candlelit bar that sums up Kazimierz." },
+    { "id": "n6010850389", "name": "Hevre", "buzz": "students", "why": "Bar in an old prayer house in Kazimierz." },
+    { "id": "n488257977", "name": "Pijalnia Wódki i Piwa", "buzz": "students", "why": "Cheap shots and beer chain beloved by students." },
+    { "id": "b-krakow-0", "name": "Okrąglak (Plac Nowy)", "buzz": "tiktok", "why": "Zapiekanka stalls. The late-night snack of Kraków.", "add": { "category": "food", "kind": "quick bite", "lat": 50.0515, "lon": 19.9446, "price": 1, "flags": "WS" } }
+  ]
 }

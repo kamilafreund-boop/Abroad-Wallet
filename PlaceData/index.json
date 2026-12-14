@@ -45,10 +45,10 @@
     51.5115,
     -0.116
    ],
-   "places": 2132,
+   "places": 2133,
    "areas": 36,
    "wellKnown": 53,
-   "kb": 503
+   "kb": 504
   },
   {
    "id": "paris",
@@ -65,7 +65,7 @@
    "places": 2093,
    "areas": 36,
    "wellKnown": 53,
-   "kb": 548
+   "kb": 549
   },
   {
    "id": "madrid",
@@ -82,7 +82,7 @@
    "places": 2143,
    "areas": 36,
    "wellKnown": 54,
-   "kb": 447
+   "kb": 448
   },
   {
    "id": "barcelona",
@@ -96,10 +96,10 @@
     41.388,
     2.169
    ],
-   "places": 2075,
+   "places": 2077,
    "areas": 36,
    "wellKnown": 50,
-   "kb": 482
+   "kb": 483
   },
   {
    "id": "seville",
@@ -113,10 +113,10 @@
     37.389,
     -5.99
    ],
-   "places": 1198,
+   "places": 1201,
    "areas": 36,
    "wellKnown": 34,
-   "kb": 222
+   "kb": 224
   },
   {
    "id": "valencia",
@@ -130,10 +130,10 @@
     39.47,
     -0.376
    ],
-   "places": 1234,
+   "places": 1236,
    "areas": 36,
    "wellKnown": 29,
-   "kb": 263
+   "kb": 264
   },
   {
    "id": "granada",
@@ -167,7 +167,7 @@
    "places": 1026,
    "areas": 36,
    "wellKnown": 22,
-   "kb": 183
+   "kb": 184
   },
   {
    "id": "marbella",
@@ -201,7 +201,7 @@
    "places": 914,
    "areas": 29,
    "wellKnown": 26,
-   "kb": 145
+   "kb": 146
   },
   {
    "id": "toledo",
@@ -218,7 +218,7 @@
    "places": 360,
    "areas": 3,
    "wellKnown": 11,
-   "kb": 57
+   "kb": 58
   },
   {
    "id": "ibiza",
@@ -232,10 +232,10 @@
     38.909,
     1.433
    ],
-   "places": 624,
+   "places": 625,
    "areas": 28,
    "wellKnown": 24,
-   "kb": 94
+   "kb": 95
   },
   {
    "id": "mallorca",
@@ -249,10 +249,10 @@
     39.57,
     2.65
    ],
-   "places": 1074,
+   "places": 1075,
    "areas": 36,
    "wellKnown": 18,
-   "kb": 184
+   "kb": 185
   },
   {
    "id": "tenerife",
@@ -303,7 +303,7 @@
    "places": 1967,
    "areas": 21,
    "wellKnown": 42,
-   "kb": 426
+   "kb": 427
   },
   {
    "id": "florence",
@@ -317,10 +317,10 @@
     43.771,
     11.254
    ],
-   "places": 1198,
+   "places": 1200,
    "areas": 21,
    "wellKnown": 36,
-   "kb": 243
+   "kb": 244
   },
   {
    "id": "milan",
@@ -334,10 +334,10 @@
     45.464,
     9.19
    ],
-   "places": 2055,
+   "places": 2057,
    "areas": 36,
    "wellKnown": 48,
-   "kb": 467
+   "kb": 468
   },
   {
    "id": "bologna",
@@ -351,10 +351,10 @@
     44.494,
     11.343
    ],
-   "places": 1223,
+   "places": 1225,
    "areas": 23,
    "wellKnown": 32,
-   "kb": 238
+   "kb": 239
   },
   {
    "id": "venice",
@@ -368,10 +368,10 @@
     45.438,
     12.333
    ],
-   "places": 960,
+   "places": 961,
    "areas": 11,
    "wellKnown": 30,
-   "kb": 188
+   "kb": 189
   },
   {
    "id": "verona",
@@ -385,7 +385,7 @@
     45.44,
     10.992
    ],
-   "places": 615,
+   "places": 617,
    "areas": 13,
    "wellKnown": 17,
    "kb": 134
@@ -470,7 +470,7 @@
     43.3188,
     11.3308
    ],
-   "places": 1086,
+   "places": 1087,
    "areas": 25,
    "wellKnown": 15,
    "kb": 218
@@ -521,10 +521,10 @@
     52.515,
     13.41
    ],
-   "places": 2126,
+   "places": 2129,
    "areas": 36,
    "wellKnown": 53,
-   "kb": 510
+   "kb": 511
   },
   {
    "id": "munich",
@@ -538,7 +538,7 @@
     48.137,
     11.575
    ],
-   "places": 2019,
+   "places": 2020,
    "areas": 36,
    "wellKnown": 41,
    "kb": 479
@@ -575,7 +575,7 @@
    "places": 1258,
    "areas": 36,
    "wellKnown": 38,
-   "kb": 298
+   "kb": 299
   },
   {
    "id": "dublin",
@@ -589,7 +589,7 @@
     53.345,
     -6.265
    ],
-   "places": 1816,
+   "places": 1817,
    "areas": 36,
    "wellKnown": 50,
    "kb": 340
@@ -606,10 +606,10 @@
     55.952,
     -3.19
    ],
-   "places": 1233,
+   "places": 1236,
    "areas": 36,
    "wellKnown": 50,
-   "kb": 265
+   "kb": 266
   },
   {
    "id": "lisbon",
@@ -623,10 +623,10 @@
     38.713,
     -9.14
    ],
-   "places": 1959,
+   "places": 1960,
    "areas": 36,
    "wellKnown": 49,
-   "kb": 431
+   "kb": 433
   },
   {
    "id": "porto",
@@ -643,7 +643,7 @@
    "places": 1195,
    "areas": 36,
    "wellKnown": 41,
-   "kb": 265
+   "kb": 266
   },
   {
    "id": "prague",
@@ -657,10 +657,10 @@
     50.085,
     14.425
    ],
-   "places": 2069,
+   "places": 2071,
    "areas": 25,
    "wellKnown": 45,
-   "kb": 502
+   "kb": 503
   },
   {
    "id": "vienna",
@@ -674,10 +674,10 @@
     48.2085,
     16.372
    ],
-   "places": 2069,
+   "places": 2073,
    "areas": 36,
    "wellKnown": 51,
-   "kb": 487
+   "kb": 489
   },
   {
    "id": "budapest",
@@ -691,10 +691,10 @@
     47.498,
     19.055
    ],
-   "places": 2037,
+   "places": 2041,
    "areas": 36,
    "wellKnown": 45,
-   "kb": 503
+   "kb": 504
   },
   {
    "id": "krakow",
@@ -708,10 +708,10 @@
     50.059,
     19.94
    ],
-   "places": 1185,
+   "places": 1186,
    "areas": 25,
    "wellKnown": 34,
-   "kb": 267
+   "kb": 268
   },
   {
    "id": "warsaw",
@@ -742,10 +742,10 @@
     55.679,
     12.58
    ],
-   "places": 2026,
+   "places": 2028,
    "areas": 32,
    "wellKnown": 51,
-   "kb": 463
+   "kb": 464
   },
   {
    "id": "stockholm",
@@ -759,7 +759,7 @@
     59.33,
     18.068
    ],
-   "places": 1850,
+   "places": 1851,
    "areas": 36,
    "wellKnown": 44,
    "kb": 452
@@ -776,10 +776,10 @@
     37.976,
     23.73
    ],
-   "places": 1929,
+   "places": 1930,
    "areas": 36,
    "wellKnown": 29,
-   "kb": 379
+   "kb": 380
   },
   {
    "id": "mykonos",
@@ -1014,7 +1014,7 @@
     35.6595,
     139.7005
    ],
-   "places": 2081,
+   "places": 2083,
    "areas": 36,
    "wellKnown": 38,
    "kb": 512
@@ -1082,7 +1082,7 @@
     -33.87,
     151.209
    ],
-   "places": 1956,
+   "places": 1957,
    "areas": 36,
    "wellKnown": 44,
    "kb": 402

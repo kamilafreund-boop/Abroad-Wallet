@@ -8,5 +8,9 @@
   "food": ["Hala Koszyki|Koszyki", "Elektrownia Powiśle", "Fabryka Norblina", "Hala Gwardii", "Bar Mleczny Prasowy", "Bar Bambino", "U Fukiera", "Stary Dom", "Krowarzywa", "Vegan Ramen Shop", "Rozbrat 20"],
   "brunch": ["Charlotte", "Państwomiasto"],
   "coffee": ["Ministerstwo Kawy", "Filtry Cafe"],
-  "live": ["Stodoła", "Progresja", "Hydrozagadka", "Pardon, To Tu", "12on14 Jazz Club", "Jazz Club Tygmont|Tygmont"]
+  "live": ["Stodoła", "Progresja", "Hydrozagadka", "Pardon, To Tu", "12on14 Jazz Club", "Jazz Club Tygmont|Tygmont"],
+  "favourites": [
+    { "id": "n8567999127", "name": "Smolna", "buzz": "students", "why": "Techno club." },
+    { "id": "r19860651", "name": "Łazienki Królewskie", "buzz": "tiktok", "why": "Royal park with peacocks and Chopin concerts." }
+  ]
 }

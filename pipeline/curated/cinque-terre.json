@@ -8,5 +8,8 @@
   "food": ["Trattoria Dal Billy", "Ristorante Belforte", "Gambero Rosso", "Il Pescato Cucinato", "Ristorante Miky", "L'Ancora della Tortuga", "Focacceria Il Frantoio", "Trattoria La Grotta", "Cantina de Mananan", "Ripa del Sole", "La Pia Centenaria"],
   "brunch": [],
   "coffee": [],
-  "live": []
+  "live": [],
+  "favourites": [
+    { "id": "n6124433184", "name": "Nessun Dorma", "buzz": "tiktok", "why": "Aperitivo terrace with the classic Manarola view." }
+  ]
 }

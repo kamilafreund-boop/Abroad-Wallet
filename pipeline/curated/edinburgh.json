@@ -70,5 +70,18 @@
     "Leith Depot",
     "Summerhall",
     "Henry's Cellar Bar"
+  ],
+  "favourites": [
+    { "id": "n1951680695", "name": "Sandy Bell's", "buzz": "students", "why": "Folk music sessions every night." },
+    { "id": "n483044126", "name": "Sneaky Pete's", "buzz": "students", "why": "Small club with great nights." },
+    { "id": "n2339288064", "name": "Oink", "buzz": "students", "why": "Hog roast rolls on the Royal Mile." },
+    { "id": "n4548150786", "name": "Dishoom", "buzz": "tiktok", "why": "The Bombay café people book ahead." },
+    { "id": "w233760765", "name": "The Meadows", "buzz": "students", "why": "Big park where students barbecue in summer." },
+    { "id": "w1519743672", "name": "Calton Hill", "buzz": "tiktok", "why": "Easy climb for sunset over the city." },
+    { "id": "n2901511654", "name": "The Elephant House", "buzz": "tiktok", "why": "The café linked to Harry Potter." },
+    { "id": "n2338447599", "name": "Stockbridge Market", "buzz": "students", "why": "Sunday market with street food." },
+    { "id": "b-edinburgh-0", "name": "Arthur's Seat", "buzz": "tiktok", "why": "Hike up an old volcano for the city view.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": 55.9441, "lon": -3.1618, "price": 0, "flags": "WST" } },
+    { "id": "b-edinburgh-1", "name": "Victoria Street", "buzz": "tiktok", "why": "The colourful curved street people say inspired Diagon Alley.", "add": { "category": "shops", "kind": "street", "lat": 55.9483, "lon": -3.1929, "price": 0, "flags": "WS" } },
+    { "id": "b-edinburgh-2", "name": "Dean Village", "buzz": "tiktok", "why": "Storybook village by the water, ten minutes from the centre.", "add": { "category": "outdoors", "kind": "park", "lat": 55.952, "lon": -3.218, "price": 0, "flags": "WST" } }
   ]
 }

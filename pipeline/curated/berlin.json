@@ -8,5 +8,21 @@
   "food": ["Markthalle Neun", "Mustafa's Gemüse Kebap", "Curry 36", "Konnopke's Imbiß", "Burgermeister", "Monsieur Vuong", "Grill Royal", "Clärchens Ballhaus"],
   "brunch": ["House of Small Wonder", "Benedict", "Silo Coffee", "Roamers"],
   "coffee": ["The Barn", "Bonanza Coffee Roasters", "Five Elephant", "Westberlin", "Father Carpenter", "Distrikt Coffee"],
-  "live": ["Lido", "SO36", "Astra Kulturhaus", "Huxleys Neue Welt", "A-Trane", "B-Flat"]
+  "live": ["Lido", "SO36", "Astra Kulturhaus", "Huxleys Neue Welt", "A-Trane", "B-Flat"],
+  "favourites": [
+    { "id": "w148829988", "name": "Sisyphos", "buzz": "students", "why": "Weekend-long party in an old dog-biscuit factory." },
+    { "id": "w293386107", "name": "Kater Blau", "buzz": "students", "why": "Riverside club and garden on the Spree." },
+    { "id": "n6341225967", "name": "Berghain", "buzz": "tiktok", "why": "The world's most famous techno club. Good luck at the door." },
+    { "id": "w56919250", "name": "Prater Biergarten", "buzz": "students", "why": "Berlin's oldest beer garden." },
+    { "id": "n30022140", "name": "Curry 36", "buzz": "students", "why": "Classic Berlin currywurst." },
+    { "id": "r9503840", "name": "Markthalle Neun", "buzz": "students", "why": "Market hall with Thursday street food night." },
+    { "id": "n2941462114", "name": "Klunkerkranich", "buzz": "tiktok", "why": "Rooftop garden bar on top of a shopping centre in Neukölln." },
+    { "id": "n2727229961", "name": "Monkey Bar", "buzz": "tiktok", "why": "Rooftop bar over the zoo with a big view." },
+    { "id": "n7060011377", "name": "Mustafa's Gemüse Kebap", "buzz": "tiktok", "why": "The vegetable kebab with the queue down the street." },
+    { "id": "n10282688009", "name": "Burgermeister", "buzz": "tiktok", "why": "Burgers in an old public toilet under the U-Bahn." },
+    { "id": "w233994267", "name": "Mauerpark", "buzz": "tiktok", "why": "Sunday flea market and bearpit karaoke." },
+    { "id": "b-berlin-0", "name": "Tempelhofer Feld", "buzz": "students", "why": "An old airport runway turned park. Skate, bike, barbecue.", "add": { "category": "outdoors", "kind": "park", "lat": 52.473, "lon": 13.403, "price": 0, "flags": "WGT" } },
+    { "id": "b-berlin-1", "name": "Holzmarkt 25", "buzz": "students", "why": "Wooden riverside village of bars and venues.", "add": { "category": "bars", "kind": "beer garden", "lat": 52.5118, "lon": 13.427, "price": 2, "flags": "WG" } },
+    { "id": "b-berlin-2", "name": "Thai Park (Preußenpark)", "buzz": "students", "why": "Weekend Thai street food on the grass.", "add": { "category": "food", "kind": "Thai", "lat": 52.489, "lon": 13.3133, "price": 1, "flags": "WG" } }
+  ]
 }

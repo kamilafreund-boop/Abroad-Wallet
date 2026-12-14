@@ -8,5 +8,19 @@
   "food": ["Luini|Panificio Luini", "Spontini", "Trippa", "Ratanà", "Trattoria Masuelli San Marco", "Pescheria da Claudio", "Mercato Centrale", "Al Mercato", "Pasticceria Marchesi"],
   "brunch": ["Pavé", "Pandenus", "Loste Café", "Taglio"],
   "coffee": ["Orsonero Coffee", "Cafézal"],
-  "live": ["Blue Note", "Alcatraz", "Fabrique", "Circolo Magnolia", "Santeria Toscana 31", "Arci Bellezza", "Serraglio"]
+  "live": ["Blue Note", "Alcatraz", "Fabrique", "Circolo Magnolia", "Santeria Toscana 31", "Arci Bellezza", "Serraglio"],
+  "favourites": [
+    { "id": "n1828890765", "name": "Panificio Luini", "buzz": "tiktok", "why": "The panzerotti everyone lines up for near the Duomo." },
+    { "id": "n1652687562", "name": "Bar Basso", "buzz": "tiktok", "why": "Birthplace of the Negroni Sbagliato. A must after the viral clip." },
+    { "id": "n3848621997", "name": "Spontini", "buzz": "students", "why": "Thick-crust pizza by the slice. Cheap and filling." },
+    { "id": "n3877991019", "name": "Pasticceria Marchesi", "buzz": "tiktok", "why": "Gorgeous historic pastry shop." },
+    { "id": "n11545591134", "name": "Santeria Toscana 31", "buzz": "students", "why": "Bar and venue in Isola with a young crowd." },
+    { "id": "w548593534", "name": "Old Fashion", "buzz": "students", "why": "The club Milan's students go to on Mondays." },
+    { "id": "n4230923548", "name": "Bar Luce", "buzz": "tiktok", "why": "The pastel Wes Anderson bar inside Fondazione Prada." },
+    { "id": "w425004880", "name": "Fondazione Prada", "buzz": "tiktok", "why": "Wes Anderson-designed Bar Luce and a gold-leaf tower." },
+    { "id": "r10172760", "name": "Parco Sempione", "buzz": "students", "why": "Park behind the castle for picnics and runs." },
+    { "id": "r10036938", "name": "Biblioteca degli Alberi Milano", "buzz": "students", "why": "Modern park between the skyscrapers of Porta Nuova." },
+    { "id": "b-milan-0", "name": "Darsena and the Navigli", "buzz": "students", "why": "Canal-side aperitivo with the whole city. Start here.", "add": { "category": "outdoors", "kind": "square", "lat": 45.4524, "lon": 9.1769, "price": 0, "flags": "WGT" } },
+    { "id": "b-milan-1", "name": "Colonne di San Lorenzo", "buzz": "students", "why": "Roman columns where students drink on the street.", "add": { "category": "outdoors", "kind": "square", "lat": 45.4582, "lon": 9.1816, "price": 0, "flags": "WGT" } }
+  ]
 }

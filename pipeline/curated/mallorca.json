@@ -45,5 +45,8 @@
     "Jazz Voyeur Club",
     "Es Gremi",
     "Trui Teatre"
+  ],
+  "favourites": [
+    { "id": "b-mallorca-0", "name": "Caló des Moro", "buzz": "tiktok", "why": "The turquoise cove everyone posts. Go very early.", "add": { "category": "outdoors", "kind": "beach", "lat": 39.3089, "lon": 3.1355, "price": 0, "flags": "WST" } }
   ]
 }

@@ -8,5 +8,17 @@
   "food": ["Nagyvásárcsarnok", "Karaván", "Bors GasztroBár", "Mazel Tov", "New York Café", "Gerbeaud", "Frici Papa", "Kispiac", "Borkonyha", "Rosenstein"],
   "brunch": ["Cirkusz", "Massolit Books & Café"],
   "coffee": ["Espresso Embassy", "My Little Melbourne", "Madal Café", "Tamp & Pull", "Kelet Kávézó"],
-  "live": ["Dürer Kert", "Barba Negra", "Budapest Jazz Club", "Opus Jazz Club"]
+  "live": ["Dürer Kert", "Barba Negra", "Budapest Jazz Club", "Opus Jazz Club"],
+  "favourites": [
+    { "id": "w24323859", "name": "Központi Vásárcsarnok", "buzz": "students", "why": "Big market hall. Lángos upstairs." },
+    { "id": "n419017259", "name": "Szimpla Kert", "buzz": "tiktok", "why": "The original ruin bar. Wildly decorated and always busy." },
+    { "id": "w58503209", "name": "A38 Hajó", "buzz": "students", "why": "Concert venue on a boat." },
+    { "id": "n2385680010", "name": "New York Café", "buzz": "tiktok", "why": "Most beautiful café in the world, apparently." },
+    { "id": "w443004412", "name": "Karaván", "buzz": "students", "why": "Street-food yard by Szimpla." },
+    { "id": "r19617751", "name": "Instant-Fogas Komplexum", "buzz": "students", "why": "Huge ruin-bar club with lots of rooms." },
+    { "id": "b-budapest-0", "name": "Fisherman's Bastion", "buzz": "tiktok", "why": "Fairytale terraces over the Danube.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": 47.5022, "lon": 19.0348, "price": 0, "flags": "WST" } },
+    { "id": "b-budapest-1", "name": "Gellért Hill (Citadella)", "buzz": "students", "why": "Climb for the best view of the bridges at night.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": 47.4867, "lon": 19.047, "price": 0, "flags": "WGT" } },
+    { "id": "b-budapest-2", "name": "Széchenyi Thermal Bath", "buzz": "tiktok", "why": "Thermal baths. Go to a Saturday sparty once.", "add": { "category": "culture", "kind": "baths", "lat": 47.5187, "lon": 19.0819, "price": 3, "spend": 12000, "flags": "WS" } },
+    { "id": "b-budapest-3", "name": "Margaret Island", "buzz": "students", "why": "Island park with a running track and fountains.", "add": { "category": "outdoors", "kind": "park", "lat": 47.5268, "lon": 19.0476, "price": 0, "flags": "WGT" } }
+  ]
 }

@@ -8,5 +8,13 @@
   "food": ["Lukumades", "Μπαϊρακτάρης", "Βαρβάκειος Αγορά", "Τα Καραμανλίδικα του Φάνη", "Seychelles", "Feyrouz", "Μαύρο Πρόβατο", "Cookoovaya", "Nolan"],
   "brunch": ["Black Duck Garden", "Little Kook"],
   "coffee": ["Taf Coffee", "Mind the Cup", "The Underdog", "Kokkion", "Tailor Made", "Little Tree Books & Coffee"],
-  "live": ["Half Note Jazz Club", "Gagarin 205|Gagarin 205 Live Music Space", "Fuzz Club", "Kyttaro Live", "Gazarte"]
+  "live": ["Half Note Jazz Club", "Gagarin 205|Gagarin 205 Live Music Space", "Fuzz Club", "Kyttaro Live", "Gazarte"],
+  "favourites": [
+    { "id": "n4108924492", "name": "Little Kook", "buzz": "tiktok", "why": "The over-the-top themed café everyone posts." },
+    { "id": "n14482140701", "name": "A for Athens rooftop bar", "buzz": "tiktok", "why": "Rooftop with an Acropolis view." },
+    { "id": "n3827627657", "name": "BIOS Polychoros", "buzz": "students", "why": "Bar and rooftop in an old building." },
+    { "id": "n9675835944", "name": "LUKUMADES", "buzz": "tiktok", "why": "Loukoumades doughnuts with toppings." },
+    { "id": "w31621183", "name": "Filopappou Hill", "buzz": "students", "why": "Sunset hill facing the Acropolis." },
+    { "id": "b-athens-0", "name": "Lycabettus Hill", "buzz": "tiktok", "why": "The hill for the best sunset over Athens.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": 37.9819, "lon": 23.7431, "price": 0, "flags": "WST" } }
+  ]
 }

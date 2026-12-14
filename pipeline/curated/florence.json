@@ -8,5 +8,17 @@
   "food": ["All'Antico Vinaio", "Trattoria Mario", "Mercato Centrale", "Trattoria Sostanza", "Gusta Pizza", "Osteria Santo Spirito", "Il Santo Bevitore", "Trattoria Zà Zà", "Da Nerbone", "Trattoria 4 Leoni", "Gelateria dei Neri", "Vivoli|Vivoli Gelato"],
   "brunch": ["La Ménagère", "Le Vespe Café", "Melaleuca"],
   "coffee": ["Ditta Artigianale", "Coffee Mantra", "Caffè Gilli", "Rivoire"],
-  "live": ["Viper Theatre", "BeBop Music Club", "Combo Social Club"]
+  "live": ["Viper Theatre", "BeBop Music Club", "Combo Social Club"],
+  "favourites": [
+    { "id": "n4415509693", "name": "Vivoli Gelato", "buzz": "students", "why": "One of the oldest gelaterias in Florence." },
+    { "id": "n2361814075", "name": "Ditta Artigianale", "buzz": "students", "why": "Specialty coffee and brunch, a study spot favourite." },
+    { "id": "n3740621394", "name": "Gelateria dei neri", "buzz": "students", "why": "Gelato students argue is the best in the city." },
+    { "id": "n1575619311", "name": "Trattoria Mario", "buzz": "students", "why": "Lunch-only trattoria with shared tables. Cash and no bookings." },
+    { "id": "n2361921608", "name": "All'Antico Vinaio", "buzz": "tiktok", "why": "Giant schiacciata sandwiches that went viral. The queue is part of it." },
+    { "id": "n2361901024", "name": "Il Santino", "buzz": "students", "why": "Natural wine bar across from Il Santo Bevitore." },
+    { "id": "n2361840368", "name": "Space Club", "buzz": "students", "why": "The study-abroad club night in Florence." },
+    { "id": "w428499481", "name": "Giardino delle Rose", "buzz": "students", "why": "Rose garden under Piazzale Michelangelo, free." },
+    { "id": "b-florence-0", "name": "Piazzale Michelangelo", "buzz": "tiktok", "why": "The sunset view of Florence. Bring a drink and sit on the steps.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": 43.7629, "lon": 11.265, "price": 0, "flags": "WST" } },
+    { "id": "b-florence-1", "name": "Piazza Santo Spirito", "buzz": "students", "why": "The square where students drink on the church steps.", "add": { "category": "outdoors", "kind": "square", "lat": 43.7666, "lon": 11.2479, "price": 0, "flags": "WGT" } }
+  ]
 }

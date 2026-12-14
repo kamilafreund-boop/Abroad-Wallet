@@ -8,5 +8,8 @@
   "food": ["Osteria Le Logge", "Trattoria Papei|Antica Trattoria Papei", "Antica Osteria Da Divo", "Osteria dei Cavalieri", "Pizzeria Il Montino", "Buca di Sant'Antonio", "Trattoria da Leo", "Pasticceria Taddeucci", "Gelateria Dondoli", "Osteria Acquacheta", "Antica Macelleria Falorni", "Gelateria De' Coltelli"],
   "brunch": [],
   "coffee": ["Caffè Nannini", "Caffè Poliziano", "Pasticceria Salza"],
-  "live": []
+  "live": [],
+  "favourites": [
+    { "id": "b-tuscany-0", "name": "Piazza del Campo, Siena", "buzz": "tiktok", "why": "Siena's shell-shaped square. Sit on the stones.", "add": { "category": "outdoors", "kind": "square", "lat": 43.3184, "lon": 11.3316, "price": 0, "flags": "WST" } }
+  ]
 }

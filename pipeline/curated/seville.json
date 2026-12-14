@@ -58,5 +58,22 @@
     "Tablao El Arenal",
     "Sala Malandar",
     "Café Naima|Cafe Jazz Naima"
+  ],
+  "favourites": [
+    { "id": "w120418445", "name": "Mercado Lonja del Barranco", "buzz": "students", "why": "Riverside food hall, good for a group with different cravings." },
+    { "id": "w696646033", "name": "Mercado de Triana", "buzz": "students", "why": "Market across the river with tapas stalls and a cooking school." },
+    { "id": "n747665815", "name": "El Rinconcillo", "buzz": "tiktok", "why": "Seville's oldest bar (1670). Tabs chalked on the wooden counter." },
+    { "id": "n3312922192", "name": "Bodeguita Romero", "buzz": "students", "why": "Famous for its pringá montadito. Locals queue for it." },
+    { "id": "n308970120", "name": "Eslava", "buzz": "tiktok", "why": "The tapas place people fly in for. Go early or wait." },
+    { "id": "n1346581372", "name": "Uthopia", "buzz": "students", "why": "Big-name club nights and the Erasmus crowd." },
+    { "id": "n634155425", "name": "La Carbonería", "buzz": "students", "why": "Free flamenco most nights in an old coal yard. Bring friends." },
+    { "id": "n4704329389", "name": "Bodega Santa Cruz Las columnas", "buzz": "students", "why": "Standing-room-only tapas, cheap and always buzzing." },
+    { "id": "n5506741722", "name": "Ovejas Negras", "buzz": "students", "why": "Modern tapas spot that's packed with young sevillanos." },
+    { "id": "n1348916685", "name": "Discoteca Antique", "buzz": "students", "why": "Glam summer club where the night ends at sunrise." },
+    { "id": "w19394336", "name": "Parque de María Luisa", "buzz": "students", "why": "Shady park for picnics and bikes next to Plaza de España." },
+    { "id": "n1887935468", "name": "FresKura", "buzz": "tiktok", "why": "Ice cream with flavours that change all the time." },
+    { "id": "b-seville-0", "name": "Setas de Sevilla (Metropol Parasol)", "buzz": "tiktok", "why": "Walk on top of the giant wooden mushrooms at sunset.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": 37.3934, "lon": -5.9918, "price": 2, "spend": 15, "flags": "WST" } },
+    { "id": "b-seville-1", "name": "Plaza de España", "buzz": "tiktok", "why": "The most-posted spot in Seville. Rent a rowing boat.", "add": { "category": "outdoors", "kind": "square", "lat": 37.3772, "lon": -5.9869, "price": 0, "flags": "WST" } },
+    { "id": "b-seville-2", "name": "Alameda de Hércules", "buzz": "students", "why": "Long square lined with bars. Where young sevillanos go out.", "add": { "category": "outdoors", "kind": "square", "lat": 37.3996, "lon": -5.994, "price": 0, "flags": "WGT" } }
   ]
 }

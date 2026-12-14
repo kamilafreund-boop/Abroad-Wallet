@@ -59,5 +59,16 @@
     "Bonnefooi",
     "Sounds Jazz Club",
     "Magasin 4"
+  ],
+  "favourites": [
+    { "id": "n4480414658", "name": "À la Mort Subite", "buzz": "students", "why": "Old Belgian café since 1928." },
+    { "id": "w306856244", "name": "Delirium Cafe", "buzz": "tiktok", "why": "Bar with thousands of beers. Everyone goes once." },
+    { "id": "n2466653915", "name": "Flagey", "buzz": "students", "why": "Café and concert hall in Ixelles." },
+    { "id": "n12140099647", "name": "Fuse", "buzz": "students", "why": "Brussels' techno club." },
+    { "id": "n4659999496", "name": "Moeder Lambic Fontainas", "buzz": "students", "why": "Craft beer bar with a great list." },
+    { "id": "n4440408251", "name": "Maison Dandoy", "buzz": "tiktok", "why": "The waffles and speculoos to get." },
+    { "id": "n863002072", "name": "Fritland", "buzz": "students", "why": "Late-night fries by the Grand Place." },
+    { "id": "w1065513868", "name": "Jardin du Mont des Arts - Tuin van de Kunstberg", "buzz": "tiktok", "why": "Garden steps with a view of the city." },
+    { "id": "r555230", "name": "Parc du Cinquantenaire - Jubelpark", "buzz": "students", "why": "Park with a triumphal arch." }
   ]
 }

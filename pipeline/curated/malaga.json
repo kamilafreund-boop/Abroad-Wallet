@@ -50,5 +50,12 @@
     "Clarence Jazz Club",
     "Kelipe|Centro de Arte Flamenco Kelipé",
     "Teatro Cervantes"
+  ],
+  "favourites": [
+    { "id": "n4251471096", "name": "Antigua Casa de Guardia", "buzz": "students", "why": "Málaga wine straight from the barrel, tab chalked on the bar." },
+    { "id": "w891086721", "name": "Bodega Bar El Pimpi", "buzz": "tiktok", "why": "Huge bodega under the Alcazaba, a Málaga classic." },
+    { "id": "w404636182", "name": "Mercado de Atarazanas", "buzz": "tiktok", "why": "Central market with a stained-glass window and fried fish." },
+    { "id": "r3881069", "name": "Playa de La Malagueta", "buzz": "students", "why": "The city beach, ten minutes from the old town." },
+    { "id": "w910067259", "name": "Mirador de Gibralfaro", "buzz": "tiktok", "why": "Views over the bullring and port, best at sunset." }
   ]
 }

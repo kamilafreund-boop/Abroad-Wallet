@@ -46,5 +46,13 @@
   "live": [
     "Teatro Pereyra",
     "Ibiza Rocks"
+  ],
+  "favourites": [
+    { "id": "n5856208286", "name": "Café del Mar", "buzz": "tiktok", "why": "Sunset drinks in Sant Antoni." },
+    { "id": "w324948038", "name": "Pacha", "buzz": "tiktok", "why": "Iconic Ibiza club." },
+    { "id": "w119370843", "name": "Hï Ibiza", "buzz": "students", "why": "Big-name DJs in a modern club." },
+    { "id": "w119386955", "name": "Amnesia", "buzz": "students", "why": "Huge club with foam parties." },
+    { "id": "w1283629840", "name": "Platja de Benirràs", "buzz": "tiktok", "why": "Sunday drummers at sunset." },
+    { "id": "b-ibiza-0", "name": "Cala Comte", "buzz": "tiktok", "why": "The sunset beach.", "add": { "category": "outdoors", "kind": "beach", "lat": 38.964, "lon": 1.2213, "price": 0, "flags": "WST" } }
   ]
 }

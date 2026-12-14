@@ -69,5 +69,17 @@
     "The Workman's Club",
     "The Grand Social",
     "The Sugar Club"
+  ],
+  "favourites": [
+    { "id": "w228968680", "name": "The Stag's Head", "buzz": "students", "why": "Gorgeous Victorian pub with great Guinness." },
+    { "id": "w249263083", "name": "Bewley's Café", "buzz": "students", "why": "Grand Grafton Street café." },
+    { "id": "w294962764", "name": "The Temple Bar", "buzz": "students", "why": "Touristy, but everyone does it once." },
+    { "id": "w1084218455", "name": "The Cobblestone", "buzz": "tiktok", "why": "Trad music sessions every night." },
+    { "id": "w271055200", "name": "The Palace Bar", "buzz": "students", "why": "Old-school pub with writers' history." },
+    { "id": "w230613179", "name": "Kehoe’s Pub", "buzz": "students", "why": "Snug-filled traditional pub off Grafton Street." },
+    { "id": "w351409390", "name": "The Long Hall", "buzz": "students", "why": "Beautiful Victorian pub, perfect pint." },
+    { "id": "n2357100885", "name": "The Little Museum of Dublin", "buzz": "students", "why": "Quirky museum with a great tour." },
+    { "id": "r18631965", "name": "St Stephen's Green", "buzz": "students", "why": "Central park for a lunch break in the sun." },
+    { "id": "b-dublin-0", "name": "Phoenix Park", "buzz": "tiktok", "why": "Huge park with wild deer.", "add": { "category": "outdoors", "kind": "park", "lat": 53.3559, "lon": -6.3298, "price": 0, "flags": "WST" } }
   ]
 }

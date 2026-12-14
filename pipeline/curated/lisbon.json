@@ -72,5 +72,28 @@
     "Clube de Fado",
     "Mesa de Frades",
     "A Baiuca"
+  ],
+  "favourites": [
+    { "id": "n398922337", "name": "Pastéis de Belém", "buzz": "tiktok", "why": "The original pastéis de nata since 1837." },
+    { "id": "w1286260412", "name": "Time Out Market Lisboa", "buzz": "tiktok", "why": "Food hall with something for everyone in the group." },
+    { "id": "n2503432815", "name": "Cervejaria Ramiro", "buzz": "tiktok", "why": "Garlic prawns and a steak sandwich for dessert, as the internet says." },
+    { "id": "n4213522792", "name": "Taberna Da Rua das Flores", "buzz": "tiktok", "why": "Tiny, menu-on-a-blackboard tasca. Queue early." },
+    { "id": "n4418246289", "name": "Pensão Amor", "buzz": "tiktok", "why": "Ex-brothel turned velvet-everything bar in Cais do Sodré." },
+    { "id": "w96497162", "name": "Lux Frágil", "buzz": "students", "why": "The best club in Lisbon, with a terrace over the river." },
+    { "id": "n6052593886", "name": "Dear Breakfast", "buzz": "tiktok", "why": "Brunch spot that's all over Lisbon's Instagram." },
+    { "id": "n6736006786", "name": "TOPO", "buzz": "students", "why": "Rooftop above Martim Moniz with castle views." },
+    { "id": "n5134084722", "name": "Village Underground", "buzz": "tiktok", "why": "Shipping containers and old buses turned into a venue and café." },
+    { "id": "n4492931790", "name": "Fábrica Coffee Roasters", "buzz": "students", "why": "Specialty coffee where digital nomads and students hang out." },
+    { "id": "n5150663698", "name": "MAAT - A Fábrica da Eletricidade", "buzz": "tiktok", "why": "Riverside museum with a walkable roof. Great at sunset." },
+    { "id": "n4569935590", "name": "Park Rooftop", "buzz": "tiktok", "why": "Rooftop bar on top of a car park. Get there before sunset." },
+    { "id": "n9765016189", "name": "Manteigaria", "buzz": "tiktok", "why": "The pastel de nata locals rate above Belém, and it's warm from the oven." },
+    { "id": "n4261894689", "name": "O Trevo", "buzz": "tiktok", "why": "Bifana that went famous after Anthony Bourdain. Cheap and great." },
+    { "id": "n3827472183", "name": "Feira da Ladra", "buzz": "students", "why": "Flea market behind São Vicente on Tuesdays and Saturdays." },
+    { "id": "n12076787695", "name": "Crafty Corner", "buzz": "students", "why": "Craft beer bar in Cais do Sodré with a friendly crowd." },
+    { "id": "n7827698785", "name": "Ler Devagar", "buzz": "tiktok", "why": "LX Factory bookshop with the flying bicycle. One of Lisbon's most-posted spots." },
+    { "id": "n5929732689", "name": "Ginjinha Das Gaveas", "buzz": "students", "why": "Shot of cherry liqueur in a chocolate cup in Bairro Alto." },
+    { "id": "n5134097921", "name": "The pink street", "buzz": "tiktok", "why": "Pink Street: the TikTok and Instagram hotspot and the start of most nights out." },
+    { "id": "n11265825736", "name": "Miradouro de Santa Catarina", "buzz": "students", "why": "Sunset, beers from the kiosk and a guitar somewhere." },
+    { "id": "b-lisbon-0", "name": "LX Factory", "buzz": "tiktok", "why": "Old factory turned shops, bars and the Sunday market.", "add": { "category": "shops", "kind": "market", "lat": 38.7035, "lon": -9.1784, "price": 1, "flags": "WS" } }
   ]
 }

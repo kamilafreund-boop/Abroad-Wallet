@@ -74,5 +74,26 @@
     "Palau de la Música Catalana",
     "Los Tarantos",
     "Sala Bikini"
+  ],
+  "favourites": [
+    { "id": "w426162558", "name": "Razzmatazz", "buzz": "students", "why": "Five rooms of music in an old warehouse. Huge with students." },
+    { "id": "w249401797", "name": "Mercat de Sant Antoni", "buzz": "students", "why": "Restored market. Sunday book and comics market outside." },
+    { "id": "n3815929010", "name": "La Cova Fumada", "buzz": "tiktok", "why": "No sign, no menu online, invented the bomba. Barceloneta legend." },
+    { "id": "n3072968504", "name": "Sala Apolo", "buzz": "students", "why": "Old ballroom with the best club nights in town, especially Mondays." },
+    { "id": "n476327681", "name": "Can Paixano", "buzz": "students", "why": "Rosé cava and sandwiches for a couple of euros. Always heaving." },
+    { "id": "n1192709211", "name": "El Xampanyet", "buzz": "students", "why": "Tiny, packed cava bar in El Born. Stand at the counter and eat." },
+    { "id": "n5353633553", "name": "Paradiso", "buzz": "tiktok", "why": "Walk through a fridge door in a pastrami shop into a top cocktail bar." },
+    { "id": "n2910255827", "name": "Opium", "buzz": "students", "why": "Beachfront club where the Monday student night is legendary." },
+    { "id": "n2892037993", "name": "Bar Marsella", "buzz": "tiktok", "why": "Absinthe in a 200-year-old bar that's barely changed." },
+    { "id": "n4321668169", "name": "Moog", "buzz": "students", "why": "Tiny techno club just off the Rambla, open until 6." },
+    { "id": "r7422814", "name": "Sant Pau Recinte Modernista", "buzz": "tiktok", "why": "Gaudí-level architecture with a fraction of the crowds." },
+    { "id": "r271463", "name": "Parc de la Ciutadella", "buzz": "students", "why": "Afternoon picnics, drum circles and slacklines." },
+    { "id": "w245214117", "name": "la Caseta del Migdia", "buzz": "students", "why": "Hidden bar in the Montjuïc woods with DJs and sunset views." },
+    { "id": "n5010794821", "name": "Nomad Frutas Selectas", "buzz": "tiktok", "why": "Specialty coffee spot coffee nerds post about." },
+    { "id": "n5535999160", "name": "Flax & Kale", "buzz": "students", "why": "Healthy, plant-forward spot that's a student brunch staple." },
+    { "id": "n2652014534", "name": "The George Payne", "buzz": "students", "why": "The study-abroad bar. Cheap pitchers and everyone speaks English." },
+    { "id": "n2509826686", "name": "Mirador de l'Alcalde", "buzz": "students", "why": "Montjuïc viewpoint over the port, quieter than the Bunkers." },
+    { "id": "b-barcelona-0", "name": "Bunkers del Carmel", "buzz": "tiktok", "why": "The 360° view of Barcelona. Students bring drinks up for sunset.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": 41.41925, "lon": 2.1618, "price": 0, "flags": "WST" } },
+    { "id": "b-barcelona-1", "name": "Parc del Laberint d'Horta", "buzz": "students", "why": "Hedge maze in an 18th-century garden. Cheap and calm.", "add": { "category": "outdoors", "kind": "garden", "lat": 41.4397, "lon": 2.1464, "price": 0, "flags": "WGT" } }
   ]
 }

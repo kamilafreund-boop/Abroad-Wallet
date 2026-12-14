@@ -8,5 +8,18 @@
   "food": ["Torvehallerne", "Reffen", "Hija de Sanchez", "Gasoline Grill", "Bæst", "Manfreds", "Kødbyens Fiskebar", "Paté Paté", "Grød", "Schønnemann"],
   "brunch": ["Atelier September", "Mad & Kaffe", "Granola", "Lille Bakery", "Hart Bageri"],
   "coffee": ["Coffee Collective", "Prolog Coffee Bar", "April Coffee", "Andersen & Maillard", "La Cabra"],
-  "live": ["Vega", "Pumpehuset", "Loppen", "Jazzhus Montmartre", "La Fontaine", "Huset KBH"]
+  "live": ["Vega", "Pumpehuset", "Loppen", "Jazzhus Montmartre", "La Fontaine", "Huset KBH"],
+  "favourites": [
+    { "id": "w77037963", "name": "Torvehallerne", "buzz": "tiktok", "why": "Market halls. Try the smørrebrød." },
+    { "id": "n818898743", "name": "Mikkeller Bar Viktoriagade", "buzz": "students", "why": "The craft beer bar that put Copenhagen on the map." },
+    { "id": "n335962988", "name": "Coffee Collective", "buzz": "students", "why": "The specialty coffee everyone recommends." },
+    { "id": "n5961583783", "name": "Hart Bageri", "buzz": "tiktok", "why": "The cardamom buns people queue for." },
+    { "id": "n8206006777", "name": "Culture Box", "buzz": "students", "why": "The serious techno club." },
+    { "id": "n5632388880", "name": "Reffen", "buzz": "students", "why": "Huge street-food market by the water." },
+    { "id": "n7830606835", "name": "CopenHill - Rooftop Bar", "buzz": "tiktok", "why": "Ski slope and hiking trail on top of a power plant." },
+    { "id": "n9054733242", "name": "Andersen Bakery", "buzz": "students", "why": "Cinnamon and cardamom buns locals rate." },
+    { "id": "r3538243", "name": "Superkilen", "buzz": "tiktok", "why": "Colourful urban park in Nørrebro." },
+    { "id": "b-copenhagen-0", "name": "Nyhavn", "buzz": "tiktok", "why": "The colourful harbour. Locals drink takeaway beers on the edge.", "add": { "category": "outdoors", "kind": "square", "lat": 55.6798, "lon": 12.5907, "price": 0, "flags": "WST" } },
+    { "id": "b-copenhagen-1", "name": "Islands Brygge Havnebad", "buzz": "students", "why": "Harbour baths where everyone swims in summer.", "add": { "category": "outdoors", "kind": "beach", "lat": 55.664, "lon": 12.577, "price": 0, "flags": "WGT" } }
+  ]
 }

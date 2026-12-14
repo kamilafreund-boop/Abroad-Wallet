@@ -75,5 +75,21 @@
     "Bataclan",
     "La Cigale",
     "Point Éphémère"
+  ],
+  "favourites": [
+    { "id": "n4413941090", "name": "L'As du Fallafel", "buzz": "tiktok", "why": "The famous falafel in the Marais." },
+    { "id": "n10804882603", "name": "Bouillon Chartier", "buzz": "tiktok", "why": "Cheap French classics in a gorgeous old dining hall." },
+    { "id": "n676116667", "name": "Le Piano Vache", "buzz": "students", "why": "Dark, grungy Latin Quarter bar that's been student-run for decades." },
+    { "id": "n635864714", "name": "Rosa Bonheur", "buzz": "tiktok", "why": "Guinguette in Buttes-Chaumont park. Rosé, dancing, a young crowd." },
+    { "id": "n5552694364", "name": "Rex Club", "buzz": "students", "why": "Paris's legendary techno club." },
+    { "id": "n3089653307", "name": "Le Comptoir général", "buzz": "tiktok", "why": "Hidden bar full of curiosities by Canal Saint-Martin." },
+    { "id": "n5239464697", "name": "Bouillon Pigalle", "buzz": "tiktok", "why": "Cheap French classics, the modern take. Big queues." },
+    { "id": "n2387593934", "name": "Le Mary Celeste", "buzz": "tiktok", "why": "Natural wine and oysters in the Marais." },
+    { "id": "n5559575822", "name": "Pink Mamma", "buzz": "tiktok", "why": "The pink, plant-covered Italian that's all over Instagram." },
+    { "id": "n667342378", "name": "Aux Folies", "buzz": "students", "why": "Belleville institution with cheap pints all day." },
+    { "id": "n251373380", "name": "Shakespeare and Company", "buzz": "tiktok", "why": "The bookshop everyone posts. Read upstairs." },
+    { "id": "w173204460", "name": "Parc des Buttes-Chaumont", "buzz": "students", "why": "Hilly park with a temple on a cliff. Picnic spot." },
+    { "id": "n689143393", "name": "Cédric Grolet Opéra", "buzz": "tiktok", "why": "The trompe-l'œil fruit pastries that went viral." },
+    { "id": "n2598272346", "name": "La Folie en Tête", "buzz": "students", "why": "Butte-aux-Cailles favourite, cheap and friendly." }
   ]
 }

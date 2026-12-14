@@ -8,5 +8,19 @@
   "food": ["Naschmarkt", "Figlmüller", "Plachutta", "Zum Schwarzen Kameel", "Bitzinger", "Neni am Naschmarkt", "Café Central", "Café Sacher|Café Sacher Wien", "Demel", "Café Hawelka"],
   "brunch": ["Ulrich", "Vollpension", "Joseph Brot"],
   "coffee": ["Jonas Reindl", "Coffee Pirates", "Kaffeefabrik", "Balthasar"],
-  "live": ["Porgy & Bess", "Jazzland", "Arena Wien", "WUK", "B72", "Rhiz", "Wiener Staatsoper"]
+  "live": ["Porgy & Bess", "Jazzland", "Arena Wien", "WUK", "B72", "Rhiz", "Wiener Staatsoper"],
+  "favourites": [
+    { "id": "w133677620", "name": "Flex", "buzz": "students", "why": "Club on the Danube canal." },
+    { "id": "n319734659", "name": "Café Central", "buzz": "tiktok", "why": "Grand Viennese café. Go for the cake." },
+    { "id": "w29320733", "name": "Naschmarkt", "buzz": "students", "why": "Market for falafel, dumplings and a Saturday flea market." },
+    { "id": "n3707663429", "name": "Figlmüller", "buzz": "tiktok", "why": "Schnitzel bigger than the plate." },
+    { "id": "w425425281", "name": "Strandbar Herrmann", "buzz": "students", "why": "Sand, deckchairs and drinks on the canal." },
+    { "id": "w202489567", "name": "Bitzinger", "buzz": "tiktok", "why": "Sausage stand behind the opera, open late." },
+    { "id": "n1350366989", "name": "Grelle Forelle", "buzz": "students", "why": "Techno on the Danube canal." },
+    { "id": "n317815743", "name": "Café Sperl", "buzz": "students", "why": "Old café that feels like the 1880s." },
+    { "id": "b-vienna-0", "name": "Prater and the Riesenrad", "buzz": "tiktok", "why": "Old amusement park with the giant Ferris wheel.", "add": { "category": "outdoors", "kind": "park", "lat": 48.2166, "lon": 16.3959, "price": 0, "flags": "WST" } },
+    { "id": "b-vienna-1", "name": "MuseumsQuartier courtyard", "buzz": "students", "why": "Courtyard where students hang out on giant loungers.", "add": { "category": "outdoors", "kind": "square", "lat": 48.2035, "lon": 16.3588, "price": 0, "flags": "WGT" } },
+    { "id": "b-vienna-2", "name": "Hundertwasserhaus", "buzz": "tiktok", "why": "Colourful wonky building that's all over Instagram.", "add": { "category": "culture", "kind": "landmark", "lat": 48.2071, "lon": 16.3943, "price": 0, "flags": "WS" } },
+    { "id": "b-vienna-3", "name": "Kahlenberg", "buzz": "students", "why": "Hill above the vineyards with a view over the city.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": 48.2753, "lon": 16.3368, "price": 0, "flags": "WGT" } }
+  ]
 }

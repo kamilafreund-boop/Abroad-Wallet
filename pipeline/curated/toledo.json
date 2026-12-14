@@ -25,5 +25,8 @@
   ],
   "brunch": [],
   "coffee": [],
-  "live": []
+  "live": [],
+  "favourites": [
+    { "id": "n2092210074", "name": "Mirador Del Valle", "buzz": "tiktok", "why": "The postcard view of the whole city from across the river." }
+  ]
 }

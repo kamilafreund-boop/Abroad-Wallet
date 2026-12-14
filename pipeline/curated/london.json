@@ -74,5 +74,23 @@
     "Scala",
     "=The Windmill Brixton",
     "Moth Club"
+  ],
+  "favourites": [
+    { "id": "w271641402", "name": "Beigel Bake", "buzz": "tiktok", "why": "24-hour salt beef bagels on Brick Lane." },
+    { "id": "w42935885", "name": "Fabric", "buzz": "students", "why": "One of the world's best clubs." },
+    { "id": "w24282400", "name": "Borough Market", "buzz": "tiktok", "why": "Lunch crawl at London's most famous food market." },
+    { "id": "w380605745", "name": "Ministry of Sound", "buzz": "students", "why": "The famous superclub in Elephant & Castle." },
+    { "id": "w491823997", "name": "Mercato Metropolitano", "buzz": "students", "why": "Big, cheap food market in Elephant & Castle." },
+    { "id": "n14181043755", "name": "Padella", "buzz": "tiktok", "why": "Handmade pasta, quick and cheap. Queue for it." },
+    { "id": "w192794336", "name": "The Churchill Arms", "buzz": "tiktok", "why": "The pub covered in flowers. Thai food inside." },
+    { "id": "w276329431", "name": "Dishoom", "buzz": "tiktok", "why": "Bombay café that every visitor's group chat recommends." },
+    { "id": "n4917918321", "name": "Bar Termini", "buzz": "students", "why": "Tiny Soho bar with perfect negronis." },
+    { "id": "w180594287", "name": "Prince Charles Cinema", "buzz": "students", "why": "Cheap tickets, cult films and sing-alongs." },
+    { "id": "w350349593", "name": "Columbia Road Flower Market", "buzz": "tiktok", "why": "Sunday flower market with buskers and coffee." },
+    { "id": "w4082666", "name": "Primrose Hill", "buzz": "tiktok", "why": "Free skyline view and a picnic hill." },
+    { "id": "n13577345322", "name": "Bao", "buzz": "tiktok", "why": "The Taiwanese buns that started a London craze." },
+    { "id": "n3272712570", "name": "Sky Garden", "buzz": "tiktok", "why": "Free rooftop garden view. Book online first." },
+    { "id": "n5039356626", "name": "Brick Lane Market", "buzz": "students", "why": "Vintage, bagels and curry in the East End." },
+    { "id": "b-london-0", "name": "Hampstead Heath (Parliament Hill)", "buzz": "students", "why": "Wild park with swimming ponds and a free skyline view.", "add": { "category": "outdoors", "kind": "viewpoint", "lat": 51.56, "lon": -0.16, "price": 0, "flags": "WGT" } }
   ]
 }

@@ -8,5 +8,15 @@
   "food": ["Trattoria Da Me", "Osteria dell'Orsa", "Tamburini", "Mercato di Mezzo", "Mercato delle Erbe", "Trattoria Anna Maria", "Sfoglia Rina", "All'Osteria Bottega", "Trattoria di Via Serra", "Cremeria Cavour", "Sorbetteria Castiglione"],
   "brunch": ["Forno Brisa"],
   "coffee": ["Caffè Terzi", "Caffè Zanarini"],
-  "live": ["Cantina Bentivoglio", "Bravo Caffè", "Locomotiv Club", "Covo Club", "Estragon", "Freakout Club", "Camera Jazz & Music Club"]
+  "live": ["Cantina Bentivoglio", "Bravo Caffè", "Locomotiv Club", "Covo Club", "Estragon", "Freakout Club", "Camera Jazz & Music Club"],
+  "favourites": [
+    { "id": "n3183130844", "name": "Le Stanze", "buzz": "tiktok", "why": "Cocktail bar in a frescoed former chapel." },
+    { "id": "n566430964", "name": "Tamburini \"Velocibò\"", "buzz": "tiktok", "why": "Deli for a mortadella-heavy lunch." },
+    { "id": "w148839618", "name": "Mercato delle Erbe", "buzz": "students", "why": "Market with cheap places to eat inside." },
+    { "id": "w149034518", "name": "Mercato di Mezzo", "buzz": "students", "why": "Street-food stalls in the old market quarter." },
+    { "id": "n3646417565", "name": "Osteria del Sole", "buzz": "tiktok", "why": "Bring your own food, they sell the wine. Since 1465." },
+    { "id": "n3645563598", "name": "Birreria del Pratello", "buzz": "students", "why": "Pub on Via del Pratello, the student street of cheap bars and late nights." },
+    { "id": "b-bologna-0", "name": "Piazza Verdi", "buzz": "students", "why": "The university square where everyone ends up.", "add": { "category": "outdoors", "kind": "square", "lat": 44.4964, "lon": 11.3513, "price": 0, "flags": "WGT" } },
+    { "id": "b-bologna-1", "name": "Piazza Santo Stefano", "buzz": "students", "why": "Seven churches and a piazza for evenings with friends.", "add": { "category": "outdoors", "kind": "square", "lat": 44.4918, "lon": 11.349, "price": 0, "flags": "WGT" } }
+  ]
 }
