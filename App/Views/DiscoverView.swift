@@ -1,12 +1,13 @@
 import SwiftUI
 
 enum DiscoverSegment: String, CaseIterable, Identifiable {
-    case forYou, loved, browse, deals, scene, goingOut, events
+    case forYou, loved, deals, goingOut, mine, browse, scene, events
     var id: String { rawValue }
     var title: String {
         switch self {
         case .forYou: return "For you"
-        case .loved: return "Student favourites"
+        case .mine: return "My places"
+        case .loved: return "Favourites"
         case .browse: return "Browse"
         case .deals: return "Free & deals"
         case .scene: return "The scene"
@@ -14,6 +15,12 @@ enum DiscoverSegment: String, CaseIterable, Identifiable {
         case .events: return "Events"
         }
     }
+}
+
+extension DiscoverSegment {
+    /// The tabs always on show; the rest sit under "More".
+    static let main: [DiscoverSegment] = [.forYou, .loved, .deals, .goingOut, .mine]
+    static let more: [DiscoverSegment] = [.browse, .scene, .events]
 }
 
 enum BrowseFilter: Hashable {
@@ -92,6 +99,9 @@ struct DiscoverView: View {
                 segmentBar
                 Hairline()
             }
+            if segment == .mine && query.trimmingCharacters(in: .whitespaces).count < 2 {
+                ListsView()
+            } else {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     if cities.city == nil {
@@ -107,6 +117,7 @@ struct DiscoverView: View {
                         case .scene: scene(ctx)
                         case .goingOut: goingOutView(ctx)
                         case .events: events(ctx)
+                        case .mine: EmptyView()
                         }
                     }
                     OSMCredit().padding(.horizontal, 20).padding(.vertical, 16)
@@ -114,6 +125,7 @@ struct DiscoverView: View {
             }
             .scrollDismissesKeyboard(.immediately)
             .scrollIndicators(.hidden)
+            }
         }
         .sheet(isPresented: $showQuiz) { QuizView(isOnboarding: false) }
         .sheet(isPresented: $showEvent) { EventEditor() }
@@ -161,7 +173,7 @@ struct DiscoverView: View {
     private var segmentBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 22) {
-                ForEach(DiscoverSegment.allCases) { s in
+                ForEach(DiscoverSegment.main) { s in
                     let on = s == segment
                     Button { segmentRaw = s.rawValue } label: {
                         VStack(spacing: 6) {
@@ -175,6 +187,24 @@ struct DiscoverView: View {
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(on ? .isSelected : [])
                 }
+                Menu {
+                    ForEach(DiscoverSegment.more) { s in
+                        Button(s.title) { segmentRaw = s.rawValue }
+                    }
+                } label: {
+                    VStack(spacing: 6) {
+                        HStack(spacing: 3) {
+                            Text(DiscoverSegment.more.contains(segment) ? segment.title : "More")
+                            Image(systemName: "chevron.down").font(.caption2)
+                        }
+                        .font(.system(.subheadline, weight: DiscoverSegment.more.contains(segment) ? .semibold : .regular))
+                        .foregroundStyle(DiscoverSegment.more.contains(segment) ? Theme.ink : Theme.inkSoft)
+                        Rectangle().fill(DiscoverSegment.more.contains(segment) ? Theme.brassFill : Color.clear).frame(height: 1.5)
+                    }
+                    .frame(minHeight: 44)
+                    .fixedSize()
+                }
+                .accessibilityLabel("More: browse everything, the scene, events")
             }
             .padding(.horizontal, 20)
         }

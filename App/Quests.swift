@@ -41,6 +41,12 @@ struct Streaks {
     var exploreDays = 0      // days in a row with something done (visit, finished plan, memory)
     var budgetWeeks = 0      // finished weeks in a row at or under the weekly figure
     var questWeeks = 0       // weeks in a row with all three quests done
+    /// Weeks in a row you got out at least once. Forgiving: a quiet week can be skipped without losing it.
+    var exploreWeeks = 0
+    /// Free skips still in hand (one to start, one more for every four weeks of streak, up to three).
+    var skipsLeft = 1
+    /// Whether this week already counts.
+    var thisWeekActive = false
 }
 
 @MainActor
@@ -269,6 +275,30 @@ struct QuestEngine {
         for v in visits where !v.sample { active.insert(clock.dayKey(v.date)) }
         for p in data.plan where p.done && !p.sample { active.insert(p.day) }
         for j in data.journal where !j.sample { active.insert(clock.dayKey(j.date)) }
+        // forgiving weekly streak: this week counts once you do something; until then it's still open
+        var weeks = Set<String>()
+        for key in active {
+            if let d = clock.date(fromKey: key) { weeks.insert(clock.dayKey(clock.weekStart(d))) }
+        }
+        func allowed(_ n: Int) -> Int { min(3, 1 + n / 4) }
+        let thisWeek = clock.weekStart(clock.now)
+        s.thisWeekActive = weeks.contains(clock.dayKey(thisWeek))
+        var w = s.thisWeekActive ? thisWeek : clock.addDays(-7, to: thisWeek)
+        var counted = 0, used = 0, gap = 0
+        for _ in 0..<60 {
+            if weeks.contains(clock.dayKey(w)) {
+                counted += 1; gap = 0
+            } else if used < allowed(counted) {
+                used += 1; gap += 1          // a quiet week, forgiven
+            } else {
+                break
+            }
+            w = clock.addDays(-7, to: w)
+        }
+        used -= gap                          // skips past the start of the run weren't really used
+        s.exploreWeeks = counted
+        s.skipsLeft = max(0, allowed(counted) - used)
+
         var day = clock.todayKey
         if !active.contains(day) { day = clock.addDays(-1, toKey: day) }
         while active.contains(day) && s.exploreDays < 400 {
@@ -304,7 +334,10 @@ struct QuestEngine {
             QuestBadge(id: "places10", title: "Regular explorer", detail: "10 different places", icon: "mappin.and.ellipse", earned: placesTried >= 10),
             QuestBadge(id: "places50", title: "Knows the city", detail: "50 different places", icon: "map.fill", earned: placesTried >= 50),
             QuestBadge(id: "areas10", title: "Neighbourhood hopper", detail: "10 neighbourhoods explored", icon: "figure.walk", earned: areas >= 10),
-            QuestBadge(id: "streak7", title: "On a roll", detail: "Something new 7 days in a row", icon: "flame", earned: streaks.exploreDays >= 7),
+            QuestBadge(id: "streak7", title: "On a roll", detail: "Out and about 4 weeks in a row", icon: "flame", earned: streaks.exploreWeeks >= 4),
+            QuestBadge(id: "streak12", title: "Here for it", detail: "A 12-week streak", icon: "flame.fill", earned: streaks.exploreWeeks >= 12),
+            QuestBadge(id: "picks7", title: "Curious", detail: "7 daily picks revealed", icon: "sparkles.rectangle.stack", earned: (data.dailyPicks?.count ?? 0) >= 7),
+            QuestBadge(id: "picks30", title: "Pick collector", detail: "30 daily picks revealed", icon: "rectangle.stack.fill", earned: (data.dailyPicks?.count ?? 0) >= 30),
             QuestBadge(id: "budget3", title: "Money smart", detail: "3 weeks in a row on budget", icon: "banknote", earned: streaks.budgetWeeks >= 3),
             QuestBadge(id: "quests3", title: "Quest streak", detail: "All quests done 3 weeks running", icon: "sparkles", earned: streaks.questWeeks >= 3),
             QuestBadge(id: "firsts", title: "All the firsts", detail: "Every first ticked off", icon: "checkmark.seal.fill", earned: firstsDone == Firsts.all.count),

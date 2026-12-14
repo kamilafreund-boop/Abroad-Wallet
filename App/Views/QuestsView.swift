@@ -155,3 +155,221 @@ struct BingoSheet: View {
         .paperBackground()
     }
 }
+
+// MARK: - Today: streak strip
+
+/// One calm line on Today: the weekly streak, this week's quests and badges. Tap for the full quests page.
+struct StreakStrip: View {
+    @Environment(AppStore.self) private var store
+    @Environment(CityStore.self) private var cities
+    @State private var showQuests = false
+
+    var body: some View {
+        let ctx = Ctx(store, cities)
+        if let city = ctx.city {
+            let engine = QuestEngine(store: store, city: city, clock: ctx.clock, places: cities.places)
+            let s = engine.streaks
+            let quests = engine.thisWeek
+            let done = quests.filter(\.done).count
+            let badges = engine.badges(squares: engine.bingo, streaks: s).filter(\.earned).count
+            Button { showQuests = true } label: {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Kicker("Your streak")
+                        Spacer()
+                        Text("Quests & badges").font(.footnote).foregroundStyle(Theme.inkSoft)
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.inkSoft)
+                    }
+                    HStack(alignment: .center, spacing: 12) {
+                        Image(systemName: s.exploreWeeks > 0 ? "flame.fill" : "flame")
+                            .font(.system(size: 26))
+                            .foregroundStyle(s.exploreWeeks > 0 ? Theme.brass : Theme.inkSoft)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(title(s)).font(.serif(.title3)).foregroundStyle(Theme.ink)
+                            Text(detail(s)).font(.footnote).foregroundStyle(Theme.inkSoft)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    HStack(spacing: 8) {
+                        pill("sparkles", "\(done) of \(quests.count) quests", on: done > 0)
+                        pill("rosette", badges == 1 ? "1 badge" : "\(badges) badges", on: badges > 0)
+                    }
+                }
+                .padding(20)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("\(title(s)). \(detail(s)). \(done) of \(quests.count) quests done this week. \(badges) badges.")
+            .accessibilityHint("Opens quests and badges")
+            .sheet(isPresented: $showQuests) { QuestsSheet() }
+        }
+    }
+
+    private func title(_ s: Streaks) -> String {
+        switch s.exploreWeeks {
+        case 0: return "Start a streak this week"
+        case 1: return "1-week streak"
+        default: return "\(s.exploreWeeks)-week streak"
+        }
+    }
+
+    private func detail(_ s: Streaks) -> String {
+        let skips = s.skipsLeft == 0 ? "no free skips left" : (s.skipsLeft == 1 ? "1 free skip if a week gets busy" : "\(s.skipsLeft) free skips if weeks get busy")
+        if s.exploreWeeks == 0 { return "Go somewhere new, finish a plan or save a memory once this week." }
+        if s.thisWeekActive { return "This week counts. \(skips.prefix(1).uppercased() + skips.dropFirst())." }
+        return "Get out once this week to keep it going. You have \(skips)."
+    }
+
+    private func pill(_ icon: String, _ text: String, on: Bool) -> some View {
+        Label(text, systemImage: icon)
+            .font(.caption)
+            .foregroundStyle(on ? Theme.brass : Theme.inkSoft)
+            .padding(.horizontal, 10)
+            .frame(minHeight: 28)
+            .background(Capsule().fill(on ? Theme.brassWash : Color.clear))
+            .overlay(Capsule().strokeBorder(on ? Color.clear : Theme.rule, lineWidth: 0.75))
+    }
+}
+
+/// Quests, streaks, bingo and badges on their own page, so Today stays light.
+struct QuestsSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        VStack(spacing: 0) {
+            SheetHeader(kicker: "This week", title: "Quests & badges") { dismiss() }
+            ScrollView { SideQuestsSection() }
+        }
+        .paperBackground()
+    }
+}
+
+// MARK: - Today: the daily pick
+
+/// A new place every morning, sealed until you open it.
+struct DailyPickCard: View {
+    @Environment(AppStore.self) private var store
+    @Environment(CityStore.self) private var cities
+    @Environment(\.openPlace) private var openPlace
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var flipped = false
+
+    var body: some View {
+        let ctx = Ctx(store, cities)
+        let today = ctx.clock.todayKey
+        let revealedId = store.data.dailyPicks?[today]
+        if let pick = revealedId.flatMap({ cities.places[$0] }) ?? Self.choose(ctx) {
+            let open = revealedId != nil
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .firstTextBaseline) {
+                    Kicker("Today's pick")
+                    Spacer()
+                    if let n = store.data.dailyPicks?.count, n > 0 {
+                        Text(n == 1 ? "1 revealed" : "\(n) revealed").font(.footnote).foregroundStyle(Theme.inkSoft)
+                    }
+                }
+                ZStack {
+                    if open {
+                        revealed(pick, ctx).transition(.opacity)
+                    } else {
+                        sealed(pick, ctx).transition(.opacity)
+                    }
+                }
+                .rotation3DEffect(.degrees(flipped && !reduceMotion ? 360 : 0), axis: (x: 0, y: 1, z: 0))
+            }
+            .padding(20)
+        }
+    }
+
+    private func sealed(_ pick: Place, _ ctx: Ctx) -> some View {
+        Button {
+            var picks = store.data.dailyPicks ?? [:]
+            picks[ctx.clock.todayKey] = pick.id
+            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.55)) {
+                store.data.dailyPicks = picks
+                flipped = true
+            }
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "envelope.fill")
+                    .font(.system(size: 28))
+                    .foregroundStyle(Theme.brass)
+                    .frame(width: 44)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Something new for today").font(.serif(.title3)).foregroundStyle(Theme.ink)
+                    Text("Tap to reveal. A fresh pick every morning, picked for you.")
+                        .font(.footnote).foregroundStyle(Theme.inkSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, minHeight: 88, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 14).fill(Theme.brassWash))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Today's pick is ready")
+        .accessibilityHint("Reveals a place picked for you today")
+    }
+
+    private func revealed(_ pick: Place, _ ctx: Ctx) -> some View {
+        let planned = store.data.plan.contains { $0.day == ctx.clock.todayKey && $0.placeId == pick.id }
+        let walk = Geo.walkMinutes(Geo.metres(ctx.home.lat, ctx.home.lon, pick.lat, pick.lon))
+        let why = pick.buzz ?? ctx.recommender()?.recommend(from: [pick], context: .forYou, limit: 1).first?.reason
+        return VStack(alignment: .leading, spacing: 10) {
+            Button { openPlace(pick) } label: {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(pick.name).font(.serif(.title2, weight: .semibold)).foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text([ctx.areaName(pick), "\(walk) min walk", pick.free ? "Free" : nil].compactMap { $0 }.joined(separator: " · "))
+                        .font(.footnote).foregroundStyle(Theme.inkSoft)
+                    if let why {
+                        Text(why.prefix(1).uppercased() + why.dropFirst())
+                            .font(.subheadline).foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.top, 2)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens the place")
+            HStack(spacing: 10) {
+                Button {
+                    guard !planned else { return }
+                    let m = ctx.clock.minuteOfDay
+                    let start = max(9 * 60, min(21 * 60, ((m + 45) / 30) * 30))
+                    store.addPlan(PlanItem(day: ctx.clock.todayKey, start: start, end: start + 90, kind: .place, title: pick.name, placeId: pick.id, areaName: ctx.areaName(pick), note: "Today's pick"))
+                } label: {
+                    Label(planned ? "In today's plan" : "Add to today", systemImage: planned ? "checkmark" : "plus")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(InkButtonStyle(filled: !planned))
+                Button { store.toggleSave(pick, cityId: ctx.city?.id ?? "") } label: {
+                    Label(store.isSaved(pick.id) ? "Saved" : "Save", systemImage: store.isSaved(pick.id) ? "bookmark.fill" : "bookmark")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(InkButtonStyle(filled: false))
+            }
+            Text("A new pick unlocks tomorrow morning.")
+                .font(.caption).foregroundStyle(Theme.inkSoft)
+        }
+    }
+
+    /// Steady for the whole day: the same seed gives the same pick until midnight.
+    static func choose(_ ctx: Ctx) -> Place? {
+        guard let rec = ctx.recommender(), let city = ctx.city else { return nil }
+        let been = Set(ctx.store.data.visits.map(\.placeId))
+        let before = Set((ctx.store.data.dailyPicks ?? [:]).values)
+        let pool = city.places.filter { !been.contains($0.id) && !before.contains($0.id) && $0.category != .shops }
+        let top = rec.recommend(from: pool, context: .forYou, limit: 12).map(\.place)
+        let loved = top.filter(\.loved)
+        let list = loved.count >= 3 ? loved : top
+        guard !list.isEmpty else { return nil }
+        let seed = ctx.clock.todayKey.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0xFFFFFF }
+        return list[seed % list.count]
+    }
+}

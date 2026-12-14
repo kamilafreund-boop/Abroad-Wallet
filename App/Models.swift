@@ -403,6 +403,8 @@ struct AppData: Codable {
     var detectedVisits: [DetectedVisit]?
     /// Side quests: bingo squares ticked by hand and what's been celebrated.
     var quests: QuestState?
+    /// Today's pick, once revealed: day key (yyyy-MM-dd) → place id. Optional so older saved data still loads.
+    var dailyPicks: [String: String]?
 }
 
 // MARK: - Firsts
