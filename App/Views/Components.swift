@@ -168,6 +168,11 @@ struct PlaceRow: View {
                     .font(.footnote)
                     .foregroundStyle(Theme.inkSoft)
                     .lineLimit(1)
+                if let label = place.buzzLabel {
+                    Label(label, systemImage: place.viral ? "sparkles" : "graduationcap")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Theme.brass)
+                }
                 if let reason {
                     Text(reason)
                         .font(.footnote.italic())

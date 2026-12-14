@@ -167,6 +167,7 @@ struct Recommender {
 
     private func adjustments(_ p: Place) -> Double {
         var a = 0.0
+        if p.loved { a += 0.1 + (p.viral ? 0.04 * quiz.sceneNudge : 0.04 * quiz.localsNudge) }
         if group { a += p.groupFriendly ? 0.08 : -0.06 }
         a += quiz.groupBias * (p.groupFriendly ? 0.05 : 0)
         a += quiz.soloBias * (p.soloFriendly ? 0.05 : 0)
@@ -265,6 +266,7 @@ struct Recommender {
             let price = MoneyFormat.sign(city.currency) != nil ? MoneyFormat.tier(p.price, code: city.currency) : "about \(money(p.spend)) a head"
             parts.append((2, "\(price) fits your \(money(budget.daily)) a day"))
         }
+        if p.loved { parts.append((2.2, p.viral ? "it's all over TikTok and Instagram" : "students abroad keep recommending it")) }
         if p.free { parts.append((2.1, "it's free")) }
         if p.wellKnown {
             parts.append((quiz.sceneNudge > 0.3 ? 2.6 : 1.6, "it's one of \(city.name)'s best-known \(plural(p.kind))"))

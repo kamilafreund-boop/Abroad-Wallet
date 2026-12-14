@@ -1,11 +1,12 @@
 import SwiftUI
 
 enum DiscoverSegment: String, CaseIterable, Identifiable {
-    case forYou, browse, deals, scene, goingOut, events
+    case forYou, loved, browse, deals, scene, goingOut, events
     var id: String { rawValue }
     var title: String {
         switch self {
         case .forYou: return "For you"
+        case .loved: return "Student favourites"
         case .browse: return "Browse"
         case .deals: return "Free & deals"
         case .scene: return "The scene"
@@ -68,6 +69,7 @@ struct DiscoverView: View {
     @Environment(CityStore.self) private var cities
     @Environment(\.openPlace) private var openPlace
     @AppStorage("discover.segment") private var segmentRaw = DiscoverSegment.forYou.rawValue
+    @State private var lovedFilter: String?
     @State private var query = ""
     @State private var mode: RecMode = .everyday
     @State private var filter: BrowseFilter = .all
@@ -99,6 +101,7 @@ struct DiscoverView: View {
                     } else {
                         switch segment {
                         case .forYou: forYou(ctx)
+                        case .loved: lovedView(ctx)
                         case .browse: browse(ctx)
                         case .deals: DealsSection()
                         case .scene: scene(ctx)
@@ -382,6 +385,32 @@ struct DiscoverView: View {
     }
 
     // MARK: The scene
+
+    @ViewBuilder
+    private func lovedView(_ ctx: Ctx) -> some View {
+        let all = (ctx.city?.places ?? []).filter(\.loved)
+        let list = all.filter { lovedFilter == nil || $0.viral == (lovedFilter == "v") }
+            .sorted { ($0.viral ? 1 : 0, $0.rank) < ($1.viral ? 1 : 0, $1.rank) }
+        VStack(alignment: .leading, spacing: 6) {
+            Kicker("Student favourites")
+            Text("Where students abroad actually end up")
+                .font(.serif(.title3)).foregroundStyle(Theme.ink)
+            Text("The spots that keep coming up in study-abroad blogs, Reddit threads and TikTok and Instagram posts, with why people love them. Popular means busy: go early or off-peak.")
+                .font(.footnote).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 8) {
+                Chip(title: "All", selected: lovedFilter == nil) { lovedFilter = nil }
+                Chip(title: "Students love it", selected: lovedFilter == "s") { lovedFilter = lovedFilter == "s" ? nil : "s" }
+                Chip(title: "TikTok & Instagram", selected: lovedFilter == "v") { lovedFilter = lovedFilter == "v" ? nil : "v" }
+            }
+            .padding(.top, 6)
+        }
+        .padding(20)
+        Hairline()
+        if all.isEmpty {
+            EmptyNote(title: "No student favourites for \(ctx.city?.name ?? "this place") yet.", detail: "Smaller destinations get them next. For now, try The scene.").padding(.horizontal, 20)
+        }
+        placeList(list, ctx)
+    }
 
     @ViewBuilder
     private func scene(_ ctx: Ctx) -> some View {

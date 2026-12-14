@@ -54,6 +54,14 @@ struct PlaceDetailView: View {
                 Hairline()
 
                 if let city = ctx.city, !Deals.forPlace(place, city: city).isEmpty {
+                    if let why = place.buzz, let label = place.buzzLabel {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Kicker(label)
+                            Text(why).font(.subheadline).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 20).padding(.top, 20)
+                    }
                     PlaceDealsBlock(place: place, ctx: ctx).padding(20)
                     Hairline()
                 }

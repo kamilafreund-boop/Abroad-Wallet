@@ -22,11 +22,15 @@ struct Place: Identifiable, Hashable, Decodable {
     let flags: String
     let group: String?
     let tokens: String?
+    /// Why students and young travellers love it, when it's one of their favourites.
+    let buzz: String?
+    /// "s": students abroad keep recommending it; "v": big on TikTok and Instagram.
+    let buzzTag: String?
     /// Accent- and case-folded name + kind + tokens, for search.
     let searchKey: String
     let foldedName: String
 
-    private enum K: String, CodingKey { case i, n, l, c, k, a, y, x, d, p, e, r, q, h, w, f, g, t }
+    private enum K: String, CodingKey { case i, n, l, c, k, a, y, x, d, p, e, r, q, h, w, f, g, t, b, z }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: K.self)
@@ -48,6 +52,8 @@ struct Place: Identifiable, Hashable, Decodable {
         flags = try c.decodeIfPresent(String.self, forKey: .f) ?? ""
         group = try c.decodeIfPresent(String.self, forKey: .g)
         tokens = try c.decodeIfPresent(String.self, forKey: .t)
+        buzz = try c.decodeIfPresent(String.self, forKey: .b)
+        buzzTag = try c.decodeIfPresent(String.self, forKey: .z)
         foldedName = name.folded
         searchKey = [name, localName ?? "", kind, tokens ?? ""].joined(separator: " ").folded
     }
@@ -56,6 +62,10 @@ struct Place: Identifiable, Hashable, Decodable {
     func hash(into h: inout Hasher) { h.combine(id) }
 
     var wellKnown: Bool { flags.contains("W") }
+    var loved: Bool { buzz != nil }
+    var viral: Bool { buzzTag == "v" }
+    /// "Big on TikTok & Instagram" or "Students love it".
+    var buzzLabel: String? { buzz == nil ? nil : (viral ? "Big on TikTok & Instagram" : "Students love it") }
     var scene: Bool { flags.contains("S") }
     var groupFriendly: Bool { flags.contains("G") }
     var soloFriendly: Bool { flags.contains("O") }
