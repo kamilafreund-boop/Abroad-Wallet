@@ -351,6 +351,30 @@ struct Trip: Codable, Identifiable, Hashable {
     var startDay: String
     var endDay: String
     var transport: Double
+    // Added with the trip planner. Optional so older saved trips still load.
+    /// The whole-trip budget, in the currency of the city you live in (the app's local currency).
+    var budget: Double?
+    /// Where to sleep: "shoestring", "comfortable" or "treat".
+    var style: String?
+    /// The day-by-day plan.
+    var stops: [TripStop]?
+    /// Estimated total, in the same currency as the budget.
+    var estimate: Double?
+}
+
+struct TripStop: Codable, Identifiable, Hashable {
+    var id = UUID()
+    var day: String
+    var start: Int
+    var end: Int
+    var slot: String
+    var placeId: String
+    var name: String
+    var kind: String
+    var area: String?
+    var reason: String
+    /// Estimated spend here, in the budget's currency.
+    var cost: Double
 }
 
 enum Appearance: String, Codable, CaseIterable {

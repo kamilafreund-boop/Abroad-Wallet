@@ -145,6 +145,10 @@ struct DayPlanner {
         var id: String { slot.rawValue + place.id }
     }
 
+    /// Places (and names) to leave out, e.g. ones already used on earlier days of a trip.
+    var alreadyUsed: Set<String> = []
+    var alreadyNames: Set<String> = []
+
     init(city: CityData, data: AppData, rec: Recommender, clock: CityClock, home: (lat: Double, lon: Double), cap: Double?) {
         self.city = city
         self.data = data
@@ -371,8 +375,8 @@ struct DayPlanner {
         slots = slots.filter { s in !busy.contains { b in min(s.end, b.1) - max(s.start, b.0) > 30 } }
 
         var stops: [Stop] = []
-        var used = Set<String>()
-        var usedNames = Set<String>()   // two branches of the same chain still count as a repeat
+        var used = alreadyUsed
+        var usedNames = alreadyNames    // two branches of the same chain still count as a repeat
         var here = home
         var dayCategories: [DaySlot: PlaceCategory] = [:]
         for s in slots {
@@ -401,8 +405,8 @@ struct DayPlanner {
             guard let i = stops.indices.max(by: { spend(stops[$0].place, day: day, minute: stops[$0].start) < spend(stops[$1].place, day: day, minute: stops[$1].start) }) else { break }
             let s = stops[i]
             let prev: (lat: Double, lon: Double) = i > 0 ? (lat: stops[i - 1].place.lat, lon: stops[i - 1].place.lon) : home
-            let used = Set(stops.map(\.place.id))
-            let names = Set(stops.map(\.place.foldedName))
+            let used = Set(stops.map(\.place.id)).union(alreadyUsed)
+            let names = Set(stops.map(\.place.foldedName)).union(alreadyNames)
             let cheaper = candidates(for: s.slot, day: day, minute: s.start, from: prev, avoid: used, avoidNames: names)
                 .prefix(25)
                 .first { spend($0.0, day: day, minute: s.start) < spend(s.place, day: day, minute: s.start) * 0.75 }
