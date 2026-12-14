@@ -37,6 +37,7 @@ struct PlanView: View {
                 if day == ctx.clock.todayKey && showCheckIn(ctx) { checkIn(ctx); Hairline() }
                 if day >= ctx.clock.todayKey { fullDay(ctx, day: day); Hairline() }
                 if day == ctx.clock.todayKey { StreakStrip(); Hairline() }
+                if day == ctx.clock.todayKey { TripCard(); Hairline() }
                 // everything else waits behind one button, so Today stays calm
                 Button {
                     withAnimation(.calm) { showMore.toggle() }
@@ -761,7 +762,7 @@ struct PlanView: View {
                 }
                 .frame(minHeight: 36)
             }
-            Button { showTrips = true } label: { Text("Plan a weekend trip").frame(maxWidth: .infinity) }
+            Button { showTrips = true } label: { Text("Plan a trip").frame(maxWidth: .infinity) }
                 .buttonStyle(InkButtonStyle(filled: false))
         }
     }
