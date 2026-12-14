@@ -328,13 +328,27 @@ struct DayPlanner {
             if slot == .lunch && p.price >= 3 { s -= 0.08 }
             if let n = noticed[p.id], n >= 2, slot == .breakfast || slot == .pause || slot == .night { s += min(0.1, 0.03 * Double(n)) }
             if Self.isOpen(p, weekday: wd, minute: minute + 15) == true { s += 0.03 }
+            if let date = clock.date(fromKey: day), Deals.freeAt(p, city: city, date: date, minute: minute + 15, clock: clock, young: false) != nil { s += 0.15 }
             if vary { s += Double.random(in: 0...0.07) }
             return (p, s)
         }
         .sorted { $0.1 > $1.1 }
     }
 
-    private func reason(_ p: Place, slot: DaySlot) -> String {
+    /// What a stop costs at that time: nothing during a free slot, the token price during a €1 one.
+    func spend(_ p: Place, day: String, minute: Int) -> Double {
+        if p.free { return 0 }
+        if let date = clock.date(fromKey: day), let deal = Deals.freeAt(p, city: city, date: date, minute: minute + 15, clock: clock, young: false) {
+            return deal.price ?? 0
+        }
+        return p.spend
+    }
+
+    private func reason(_ p: Place, slot: DaySlot, day: String? = nil, minute: Int? = nil) -> String {
+        if let day, let minute, let date = clock.date(fromKey: day),
+           let deal = Deals.freeAt(p, city: city, date: date, minute: minute + 15, clock: clock, young: false) {
+            return deal.price == nil ? "It's free at this time: \(deal.title.lowercased())." : "Only \(MoneyFormat.string(deal.price ?? 0, code: city.currency)) at this time."
+        }
         if data.saved.contains(where: { $0.placeId == p.id }) { return "It's on your Want list." }
         let times = (data.detectedVisits ?? []).filter { $0.placeId == p.id && $0.notMe != true }.count
         if times >= 2 { return "You keep going back here." }
@@ -366,7 +380,7 @@ struct DayPlanner {
             if s.slot == .afternoon, let c = dayCategories[.morning] { avoidCats.insert(c) }
             let ranked = candidates(for: s.slot, day: day, minute: s.start, from: here, avoid: used, avoidCategories: avoidCats, avoidNames: usedNames, vary: vary)
             guard let best = (vary ? ranked.prefix(4).randomElement() : ranked.first)?.0 else { continue }
-            stops.append(Stop(slot: s.slot, place: best, start: s.start, end: s.end, reason: reason(best, slot: s.slot)))
+            stops.append(Stop(slot: s.slot, place: best, start: s.start, end: s.end, reason: reason(best, slot: s.slot, day: day, minute: s.start)))
             used.insert(best.id)
             usedNames.insert(best.foldedName)
             dayCategories[s.slot] = best.category
@@ -380,20 +394,20 @@ struct DayPlanner {
     private func fitToBudget(_ input: [Stop], day: String) -> [Stop] {
         guard let cap else { return input }
         var stops = input
-        func total() -> Double { stops.reduce(0) { $0 + ($1.place.free ? 0 : $1.place.spend) } }
+        func total() -> Double { stops.reduce(0) { $0 + spend($1.place, day: day, minute: $1.start) } }
         var tries = 0
         while total() > cap * 1.05 && tries < 8 {
             tries += 1
-            guard let i = stops.indices.max(by: { stops[$0].place.spend < stops[$1].place.spend }) else { break }
+            guard let i = stops.indices.max(by: { spend(stops[$0].place, day: day, minute: stops[$0].start) < spend(stops[$1].place, day: day, minute: stops[$1].start) }) else { break }
             let s = stops[i]
             let prev: (lat: Double, lon: Double) = i > 0 ? (lat: stops[i - 1].place.lat, lon: stops[i - 1].place.lon) : home
             let used = Set(stops.map(\.place.id))
             let names = Set(stops.map(\.place.foldedName))
             let cheaper = candidates(for: s.slot, day: day, minute: s.start, from: prev, avoid: used, avoidNames: names)
                 .prefix(25)
-                .first { $0.0.spend < s.place.spend * 0.75 || $0.0.free }
+                .first { spend($0.0, day: day, minute: s.start) < spend(s.place, day: day, minute: s.start) * 0.75 }
             if let c = cheaper?.0 {
-                stops[i] = Stop(slot: s.slot, place: c, start: s.start, end: s.end, reason: reason(c, slot: s.slot))
+                stops[i] = Stop(slot: s.slot, place: c, start: s.start, end: s.end, reason: reason(c, slot: s.slot, day: day, minute: s.start))
             } else {
                 break
             }

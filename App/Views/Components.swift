@@ -6,6 +6,7 @@ struct TopBar: View {
     let ctx: Ctx
     var onMoney: () -> Void
     var onSettings: () -> Void
+    var onConvert: (() -> Void)? = nil
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
@@ -39,6 +40,16 @@ struct TopBar: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("\(ctx.leftLabel) \(ctx.budget.left < 0 ? "over" : "left") this week. Opens Money.")
+            if let onConvert {
+                Button(action: onConvert) {
+                    Image(systemName: "arrow.left.arrow.right.circle")
+                        .font(.system(size: 18, weight: .regular))
+                        .foregroundStyle(Theme.inkSoft)
+                        .frame(width: 36, height: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Currency converter")
+            }
             Button(action: onSettings) {
                 Image(systemName: "slider.horizontal.3")
                     .font(.system(size: 17, weight: .regular))

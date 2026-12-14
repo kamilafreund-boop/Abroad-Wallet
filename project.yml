@@ -17,9 +17,18 @@ targets:
     platform: iOS
     sources:
       - path: App
+        excludes:
+          - "*.entitlements"
       - path: PlaceData
         type: folder
         buildPhase: resources
+    dependencies:
+      - target: SemesterWalletWidgets
+        embed: true
+    entitlements:
+      path: App/SemesterWallet.entitlements
+      properties:
+        com.apple.security.application-groups: [group.app.semesterwallet]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.semesterwallet.ios
@@ -49,3 +58,24 @@ targets:
         NSLocationWhenInUseUsageDescription: Semester Wallet uses your location to notice the places you spend time at, so its suggestions learn what you like. It stays on this phone.
         NSLocationAlwaysAndWhenInUseUsageDescription: Allow "Always" so Semester Wallet can notice the cafés, restaurants and bars you spend time at, even when the app is closed, and learn from them. Nothing leaves this phone.
         NSCalendarsFullAccessUsageDescription: Semester Wallet reads your calendar so Plan my day can work around your classes and plans. Events are never stored or sent anywhere.
+  SemesterWalletWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+        excludes:
+          - "*.entitlements"
+          - Info.plist
+      - path: App/WidgetSnapshot.swift
+    entitlements:
+      path: Widgets/Widgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.app.semesterwallet]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.semesterwallet.ios.widgets
+        INFOPLIST_FILE: Widgets/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Semester Wallet
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES

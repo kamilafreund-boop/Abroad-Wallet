@@ -391,6 +391,8 @@ struct AppData: Codable {
     var planFeedback: [PlanFeedback]?
     /// Stops the phone noticed (only when "Learn from where I go" is on).
     var detectedVisits: [DetectedVisit]?
+    /// Side quests: bingo squares ticked by hand and what's been celebrated.
+    var quests: QuestState?
 }
 
 // MARK: - Firsts

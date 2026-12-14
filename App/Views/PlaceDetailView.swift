@@ -53,6 +53,11 @@ struct PlaceDetailView: View {
                 facts(ctx, group: group).padding(20)
                 Hairline()
 
+                if let city = ctx.city, !Deals.forPlace(place, city: city).isEmpty {
+                    PlaceDealsBlock(place: place, ctx: ctx).padding(20)
+                    Hairline()
+                }
+
                 visitsBlock(ctx).padding(20)
                 Hairline()
 
