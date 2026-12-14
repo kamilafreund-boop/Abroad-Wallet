@@ -251,7 +251,7 @@ struct DayPlanner {
             default: return p.category == .coffee || (p.category == .food && Self.morningFoodKinds.contains(p.kind))
             }
         case .morning:
-            if profile?.morning == .active { return p.category == .outdoors && p.kind != "viewpoint" }
+            if profile?.allMornings.contains(.active) == true { return p.category == .outdoors && p.kind != "viewpoint" }
             return [.culture, .outdoors, .shops].contains(p.category) && p.kind != "cinema" && p.kind != "theatre"
         case .lunch:
             return p.category == .food && !Self.morningFoodKinds.contains(p.kind) && p.kind != "fine dining"
