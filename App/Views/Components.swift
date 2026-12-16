@@ -36,10 +36,12 @@ struct TopBar: View {
                     Text(ctx.leftLabel)
                         .font(.serif(.title3, weight: .medium))
                         .monospacedDigit()
+                        .fixedSize()
                         .foregroundStyle(ctx.budget.left < 0 ? Theme.rose : Theme.ink)
                     Text(ctx.budget.left < 0 ? "over this week" : "left this week")
                         .font(.caption2)
                         .foregroundStyle(Theme.inkSoft)
+                        .fixedSize()
                 }
                 .frame(minHeight: 44)
                 .background { if planMarks { GuillocheRosette(size: 64) } }

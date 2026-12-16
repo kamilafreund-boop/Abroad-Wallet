@@ -42,23 +42,29 @@ struct WeekDots: View {
 
     var body: some View {
         if total > 0 {
-            HStack(spacing: total > 24 ? dot * 0.35 : dot * 0.8) {   // a long semester still fits on one line
-                ForEach(1...total, id: \.self) { week in
-                    ZStack {
-                        if week < current {
-                            Circle().fill(Theme.ink)
-                        } else {
-                            Circle().strokeBorder(Theme.rule, lineWidth: 1)
+            // takes whatever width the line above leaves and shrinks the dots to fit, so it never
+            // pushes the figures beside it
+            GeometryReader { geo in
+                let d = max(2, min(dot, geo.size.width / (CGFloat(total) * 1.8)))
+                HStack(spacing: d * 0.8) {
+                    ForEach(1...total, id: \.self) { week in
+                        ZStack {
+                            if week < current {
+                                Circle().fill(Theme.ink)
+                            } else {
+                                Circle().strokeBorder(Theme.rule, lineWidth: 1)
+                            }
+                            if week == current {
+                                Circle().fill(Theme.ink).frame(width: d * 0.6, height: d * 0.6)
+                                Circle().strokeBorder(Theme.ink, lineWidth: 1).frame(width: d * 1.8, height: d * 1.8)
+                            }
                         }
-                        if week == current {
-                            Circle().fill(Theme.ink).frame(width: dot * 0.6, height: dot * 0.6)
-                            Circle().strokeBorder(Theme.ink, lineWidth: 1).frame(width: dot * 1.8, height: dot * 1.8)
-                        }
+                        .frame(width: d, height: d)
                     }
-                    .frame(width: dot, height: dot)
                 }
+                .frame(height: geo.size.height)
             }
-            .padding(.vertical, dot * 0.5)
+            .frame(height: dot * 2)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(current > 0 ? "Week \(min(current, total)) of \(total)" : "\(total) weeks")
         }
