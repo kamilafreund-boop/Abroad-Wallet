@@ -304,11 +304,14 @@ struct SectionBlock<Content: View>: View {
     var title: String? = nil
     var trailing: AnyView? = nil
     @ViewBuilder let content: Content
+    // room to breathe, and it grows a little with the text size so big text never feels cramped
+    @ScaledMetric(relativeTo: .body) private var gap: CGFloat = 16
+    @ScaledMetric(relativeTo: .body) private var edge: CGFloat = 30
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: gap) {
             HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: 6) {
                     Kicker(kicker)
                     if let title {
                         Text(title).font(.serif(.title2)).foregroundStyle(Theme.ink)
@@ -320,8 +323,8 @@ struct SectionBlock<Content: View>: View {
             }
             content
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 22)
+        .padding(.horizontal, 22)
+        .padding(.vertical, edge)
     }
 }
 

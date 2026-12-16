@@ -66,9 +66,9 @@ struct TopBar: View {
             .buttonStyle(.plain)
             .accessibilityLabel("You: profile, groups and settings")
         }
-        .padding(.leading, 20)
+        .padding(.leading, 22)
         .padding(.trailing, 8)
-        .padding(.vertical, 6)
+        .padding(.vertical, 10)
         .background(Theme.paper)
         .overlay(alignment: .bottom) { Hairline() }
     }
@@ -191,7 +191,7 @@ struct PlaceRow: View {
                 badges
             }
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, 15)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }

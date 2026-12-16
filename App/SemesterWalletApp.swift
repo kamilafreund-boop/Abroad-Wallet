@@ -20,6 +20,8 @@ struct SemesterWalletApp: App {
                 .preferredColorScheme(store.data.settings.appearance.scheme)
                 .tint(Theme.accent)
                 .font(.jost(.body))   // body text that doesn't set its own font: Jost Light
+                .lineSpacing(2)       // a little air between lines of longer text
+                .dynamicTypeSize((store.data.settings.textSize ?? .phone).range)
                 .onOpenURL { url in
                     if let p = SharePayload.decode(url) { store.pendingShare = p }
                 }

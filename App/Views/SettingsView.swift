@@ -58,6 +58,7 @@ struct SettingsView: View {
                         }
                         .pickerStyle(.segmented)
                         .padding(.vertical, 8)
+                        TextSizeControl()
                     }
                     group("Reminders") {
                         Toggle(isOn: Binding(get: { store.data.settings.reminders }, set: { on in
@@ -282,4 +283,59 @@ struct ActivityView: UIViewControllerRepresentable {
         UIActivityViewController(activityItems: items, applicationActivities: nil)
     }
     func updateUIViewController(_ vc: UIActivityViewController, context: Context) {}
+}
+
+
+/// Text size, with a live preview so it's easy to see what each step looks like.
+struct TextSizeControl: View {
+    @Environment(AppStore.self) private var store
+
+    var body: some View {
+        let current = store.data.settings.textSize ?? .phone
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text("Text size").font(.subheadline).foregroundStyle(Theme.ink)
+                Spacer()
+                Text(current.title).font(.footnote).foregroundStyle(Theme.inkSoft)
+            }
+            HStack(spacing: 6) {
+                ForEach(TextSize.allCases, id: \.self) { size in
+                    let on = size == current
+                    Button {
+                        store.data.settings.textSize = size == .phone ? nil : size
+                    } label: {
+                        Text(size.short)
+                            .font(.jost(.footnote, on ? .medium : .regular))
+                            .dynamicTypeSize(.large)          // the buttons stay the same size, so they always fit
+                            .frame(maxWidth: .infinity, minHeight: 40)
+                            .foregroundStyle(on ? Theme.paper : Theme.ink)
+                            .background {
+                                RoundedRectangle(cornerRadius: 2).fill(on ? Theme.ink : Color.clear)
+                                RoundedRectangle(cornerRadius: 2).strokeBorder(on ? Theme.ink : Theme.ruleStrong, lineWidth: 0.75)
+                            }
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(size.title)
+                    .accessibilityAddTraits(on ? .isSelected : [])
+                }
+            }
+            // preview, at the chosen size
+            VStack(alignment: .leading, spacing: 6) {
+                Kicker("Preview")
+                Text("Mercado de San Antón").font(.serif(.headline, weight: .semibold)).foregroundStyle(Theme.ink)
+                Text("Market downstairs, rooftop terrace upstairs. About €12 a head.")
+                    .font(.footnote).foregroundStyle(Theme.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 2).fill(Theme.paperRaised))
+            .dynamicTypeSize(current.range)
+            Text(current == .phone ? "Follows your iPhone's text size, up to the largest size the app is laid out for." : "Changes text everywhere in the app. Layouts adjust so nothing gets cut off.")
+                .font(.caption).foregroundStyle(Theme.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.vertical, 8)
+    }
 }

@@ -382,6 +382,40 @@ enum Appearance: String, Codable, CaseIterable {
     var title: String { rawValue.capitalized }
 }
 
+/// The app's own text size. Every font scales from it (they all use Dynamic Type), and the
+/// biggest step is the largest size the layouts are designed for, so nothing clips or piles up.
+enum TextSize: String, Codable, CaseIterable {
+    case phone, standard, large, larger, largest
+    var title: String {
+        switch self {
+        case .phone: return "Match my iPhone"
+        case .standard: return "Standard"
+        case .large: return "Large"
+        case .larger: return "Larger"
+        case .largest: return "Largest"
+        }
+    }
+    var short: String {
+        switch self {
+        case .phone: return "iPhone"
+        case .standard: return "A"
+        case .large: return "A+"
+        case .larger: return "A++"
+        case .largest: return "A+++"
+        }
+    }
+    /// What the screens get: a fixed size, or the phone's own setting kept within the range that lays out well.
+    var range: ClosedRange<DynamicTypeSize> {
+        switch self {
+        case .phone: return .xSmall ... .accessibility1
+        case .standard: return .large ... .large
+        case .large: return .xLarge ... .xLarge
+        case .larger: return .xxLarge ... .xxLarge
+        case .largest: return .xxxLarge ... .xxxLarge
+        }
+    }
+}
+
 struct Settings: Codable, Hashable {
     var cityId: String?
     var startDay: String = ""
@@ -401,6 +435,8 @@ struct Settings: Codable, Hashable {
     var useCalendar: Bool?
     /// Where the home base is (lat, lon), so it stays put if a data update renumbers the city's neighbourhoods.
     var homeAt: [Double]?
+    /// Text size inside the app. Optional so older data loads; nil means match the iPhone.
+    var textSize: TextSize?
 }
 
 struct AppData: Codable {
@@ -552,7 +588,7 @@ extension AppData {
 extension Settings {
     enum CodingKeys: String, CodingKey {
         case cityId, startDay, endDay, totalBudget, homeCurrency, customRate, showHome, homeArea, groupMode,
-             reminders, appearance, onboarded, learnFromPlaces, useCalendar, homeAt
+             reminders, appearance, onboarded, learnFromPlaces, useCalendar, homeAt, textSize
     }
 
     init(from decoder: Decoder) throws {
@@ -573,5 +609,6 @@ extension Settings {
         learnFromPlaces = c.soft(Bool.self, .learnFromPlaces)
         useCalendar = c.soft(Bool.self, .useCalendar)
         homeAt = c.soft([Double].self, .homeAt)
+        textSize = c.soft(TextSize.self, .textSize)
     }
 }
