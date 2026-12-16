@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 // MARK: - Static place data (built by pipeline/build.mjs from OpenStreetMap, © OpenStreetMap contributors)
 
