@@ -24,7 +24,7 @@ struct Avatar: View {
                     .background(Theme.roseWash)
             } else {
                 Text(initials(name))
-                    .font(.system(size: size * 0.36, weight: .semibold, design: .serif))
+                    .font(.custom(BrandFont.medium, size: size * 0.36))
                     .foregroundStyle(Theme.rose)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Theme.roseWash)
@@ -559,7 +559,7 @@ struct GroupView: View {
         let me = Groups.shared.me
         return HStack(alignment: .top, spacing: 10) {
             Text(hhmm(p.start))
-                .font(.system(.footnote, design: .serif).monospacedDigit())
+                .font(.serif(.footnote).monospacedDigit())
                 .foregroundStyle(Theme.inkSoft)
                 .frame(width: 44, alignment: .leading)
                 .padding(.top, 2)

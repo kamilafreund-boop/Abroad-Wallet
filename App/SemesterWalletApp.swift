@@ -19,6 +19,11 @@ struct SemesterWalletApp: App {
                 .environment(cities)
                 .preferredColorScheme(store.data.settings.appearance.scheme)
                 .tint(Theme.accent)
+                .font(.jost(.body))   // body text that doesn't set its own font: Jost Light
+                .lineSpacing(2)       // a little air between lines of longer text
+                .dynamicTypeSize((store.data.settings.textSize ?? .phone).range)
+                // sheets live in their own windows layer, so set the size on the scene too
+                .onChange(of: store.data.settings.textSize, initial: true) { _, size in TextSizeBridge.apply(size) }
                 .onOpenURL { url in
                     if let p = SharePayload.decode(url) { store.pendingShare = p }
                 }
@@ -102,7 +107,7 @@ struct RootView: View {
     private var main: some View {
         let ctx = Ctx(store, cities)
         return VStack(spacing: 0) {
-            TopBar(ctx: ctx, onMoney: { tab.wrappedValue = .money }, onYou: { showSettings = true }, onConvert: { showConverter = true })
+            TopBar(ctx: ctx, onMoney: { tab.wrappedValue = .money }, onYou: { showSettings = true }, onConvert: { showConverter = true }, planMarks: tab.wrappedValue == .plan)
             if store.data.hasSample {
                 SampleBanner { confirmClear = true }
             }
@@ -186,5 +191,31 @@ struct RootView: View {
         }
         let keep = Set(store.data.journal.compactMap(\.photo))
         Task.detached(priority: .background) { PhotoStore.prune(keeping: keep) }
+    }
+}
+
+
+/// Applies the in-app text size to the whole window scene, so every sheet and popup follows it too.
+enum TextSizeBridge {
+    @MainActor static func apply(_ size: TextSize?) {
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            if let category = size?.category {
+                scene.traitOverrides.preferredContentSizeCategory = category
+            } else {
+                scene.traitOverrides.remove(UITraitPreferredContentSizeCategory.self)
+            }
+        }
+    }
+}
+
+extension TextSize {
+    var category: UIContentSizeCategory? {
+        switch self {
+        case .phone: return nil
+        case .standard: return .large
+        case .large: return .extraLarge
+        case .larger: return .extraExtraLarge
+        case .largest: return .extraExtraExtraLarge
+        }
     }
 }

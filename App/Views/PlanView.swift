@@ -196,7 +196,7 @@ struct PlanView: View {
             ForEach(list) { e in
                 HStack(alignment: .top, spacing: 12) {
                     Text(hhmm(e.start))
-                        .font(.system(.footnote, design: .serif).monospacedDigit())
+                        .font(.serif(.footnote).monospacedDigit())
                         .foregroundStyle(Theme.inkSoft)
                         .frame(width: 44, alignment: .leading)
                         .padding(.top, 2)
@@ -477,7 +477,7 @@ struct PlanView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(existing) { i in
                         HStack(spacing: 10) {
-                            Text(hhmm(i.start)).font(.system(.footnote, design: .serif).monospacedDigit()).foregroundStyle(Theme.inkSoft).frame(width: 44, alignment: .leading)
+                            Text(hhmm(i.start)).font(.serif(.footnote).monospacedDigit()).foregroundStyle(Theme.inkSoft).frame(width: 44, alignment: .leading)
                             Text(i.kind == .wander ? "Wander · \(i.areaName ?? "")" : i.title).font(.subheadline).foregroundStyle(Theme.ink)
                             Spacer()
                             Text(i.note).font(.caption).foregroundStyle(Theme.inkSoft)
@@ -593,7 +593,7 @@ struct PlanView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(existing) { i in
                         HStack(spacing: 10) {
-                            Text(hhmm(i.start)).font(.system(.footnote, design: .serif).monospacedDigit()).foregroundStyle(Theme.inkSoft).frame(width: 44, alignment: .leading)
+                            Text(hhmm(i.start)).font(.serif(.footnote).monospacedDigit()).foregroundStyle(Theme.inkSoft).frame(width: 44, alignment: .leading)
                             Text(i.title).font(.subheadline).foregroundStyle(i.done ? Theme.inkSoft : Theme.ink).strikethrough(i.done, color: Theme.inkSoft).lineLimit(1)
                             Spacer()
                             Text(i.note).font(.caption).foregroundStyle(Theme.inkSoft)
@@ -744,6 +744,9 @@ struct PlanView: View {
                                     .font(.system(size: 20)).foregroundStyle(isDone ? Theme.accent : Theme.ruleStrong)
                                 Text(f.title).font(.subheadline).foregroundStyle(isDone ? Theme.inkSoft : Theme.ink)
                                 Spacer()
+                                if isDone {
+                                    StampView(top: "First", word: f.title.replacingOccurrences(of: "First ", with: ""), seed: f.id, size: 38)
+                                }
                             }
                             .frame(minHeight: 44)
                             .contentShape(Rectangle())

@@ -75,7 +75,7 @@ struct ImportedShareView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(Array(payload.items.enumerated()), id: \.offset) { _, i in
                         HStack(spacing: 12) {
-                            if let t = i.t { Text(hhmm(t)).font(.system(.footnote, design: .serif).monospacedDigit()).foregroundStyle(Theme.inkSoft).frame(width: 44, alignment: .leading) }
+                            if let t = i.t { Text(hhmm(t)).font(.serif(.footnote).monospacedDigit()).foregroundStyle(Theme.inkSoft).frame(width: 44, alignment: .leading) }
                             if let p = i.p.flatMap({ cities.places[$0] }), sameCity { CategoryTile(category: p.category, size: 30) }
                             Text(i.w.map { "Wander · \($0)" } ?? i.n).font(.serif(.body)).foregroundStyle(Theme.ink)
                             Spacer()

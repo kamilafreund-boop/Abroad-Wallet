@@ -7,6 +7,8 @@ struct TopBar: View {
     var onMoney: () -> Void
     var onYou: () -> Void
     var onConvert: (() -> Void)? = nil
+    /// On Plan: week dots under the week line and a rosette behind the weekly figure.
+    var planMarks: Bool = false
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
@@ -23,6 +25,9 @@ struct TopBar: View {
                 }
                 .font(.caption)
                 .foregroundStyle(Theme.inkSoft)
+                if planMarks {
+                    WeekDots(current: ctx.budget.weekNumber, total: ctx.budget.weekCount)
+                }
             }
             .accessibilityElement(children: .combine)
             Spacer(minLength: 4)
@@ -31,12 +36,15 @@ struct TopBar: View {
                     Text(ctx.leftLabel)
                         .font(.serif(.title3, weight: .medium))
                         .monospacedDigit()
+                        .fixedSize()
                         .foregroundStyle(ctx.budget.left < 0 ? Theme.rose : Theme.ink)
                     Text(ctx.budget.left < 0 ? "over this week" : "left this week")
                         .font(.caption2)
                         .foregroundStyle(Theme.inkSoft)
+                        .fixedSize()
                 }
                 .frame(minHeight: 44)
+                .background { if planMarks { GuillocheRosette(size: 64) } }
             }
             .buttonStyle(.plain)
             .accessibilityLabel("\(ctx.leftLabel) \(ctx.budget.left < 0 ? "over" : "left") this week. Opens Money.")
@@ -58,9 +66,11 @@ struct TopBar: View {
             .buttonStyle(.plain)
             .accessibilityLabel("You: profile, groups and settings")
         }
-        .padding(.leading, 20)
+        .padding(.leading, 22)
         .padding(.trailing, 8)
-        .padding(.vertical, 6)
+        .padding(.vertical, 10)
+        // the bar is chrome, like iOS's own bars: it grows a step with the text, then holds
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .background(Theme.paper)
         .overlay(alignment: .bottom) { Hairline() }
     }
@@ -155,7 +165,7 @@ struct PlaceRow: View {
                     Spacer(minLength: 4)
                     if let match {
                         Text("\(match)%")
-                            .font(.system(.caption, design: .serif).monospacedDigit())
+                            .font(.serif(.caption).monospacedDigit())
                             .foregroundStyle(Theme.accent)
                             .accessibilityLabel("\(match) percent match")
                     }
@@ -183,7 +193,7 @@ struct PlaceRow: View {
                 badges
             }
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, 15)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -315,6 +325,8 @@ struct SampleBanner: View {
             Button(action: onClear) {
                 Text("Start with my own")
                     .font(.footnote.weight(.semibold))
+                    .lineLimit(1)
+                    .fixedSize()
                     .foregroundStyle(Theme.rose)
                     .padding(.horizontal, 10)
                     .frame(minHeight: 44)
@@ -324,6 +336,7 @@ struct SampleBanner: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 4)
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .background(Theme.roseWash)
         .overlay(alignment: .bottom) { Hairline() }
     }
@@ -336,10 +349,10 @@ struct PlaceholderArt: View {
     var body: some View {
         Canvas { ctx, size in
             let w = size.width, h = size.height
-            let paper = Color.dynamic(0xEEF0F5, 0x1A2134)
-            let ink = Color.dynamic(0x5B6275, 0x8D94A8)
-            let sun = Color.dynamic(0xE2A9A3, 0xB9707E)
-            let soft = Color.dynamic(0xDDE1E9, 0x262E45)
+            let paper = Theme.paperRaised
+            let ink = Theme.inkSoft
+            let sun = Theme.roseWash
+            let soft = Theme.paperSunk
             ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(paper))
             switch variant % 4 {
             case 0: // sun going down over rooftops

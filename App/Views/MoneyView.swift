@@ -78,11 +78,12 @@ struct MoneyView: View {
             Kicker("Week \(b.weekNumber) · \(range)")
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(ctx.money(abs(b.left)))
-                    .font(.system(size: 52, weight: .regular, design: .serif))
+                    .font(.custom(BrandFont.medium, size: 52, relativeTo: .largeTitle))
                     .monospacedDigit()
                     .foregroundStyle(b.left < 0 ? Theme.rose : Theme.ink)
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
+                    .background { GuillocheRosette(size: 120) }
                 Text(b.left < 0 ? "over this week" : "left this week").font(.subheadline).foregroundStyle(Theme.inkSoft)
             }
             .accessibilityElement(children: .combine)
@@ -372,7 +373,7 @@ struct LogExpenseSheet: View {
                         .buttonStyle(.plain)
                         .accessibilityLabel("Currency: \(code). Double-tap to switch.")
                         TextField("0", text: $amount)
-                            .font(.system(size: 44, weight: .regular, design: .serif))
+                            .font(.custom(BrandFont.medium, size: 44, relativeTo: .largeTitle))
                             .keyboardType(.decimalPad)
                             .focused($focused)
                     }

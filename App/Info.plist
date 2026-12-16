@@ -47,6 +47,14 @@
 	<string>Allow "Always" so Semester Wallet can notice the cafés, restaurants and bars you spend time at, even when the app is closed, and learn from them. Nothing leaves this phone.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Semester Wallet reads your calendar so Plan my day can work around your classes and plans. Events are never stored or sent anywhere.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Jost-Light.ttf</string>
+		<string>Jost-Regular.ttf</string>
+		<string>Jost-Medium.ttf</string>
+		<string>Marcellus-Regular.ttf</string>
+		<string>CormorantGaramond-Italic.ttf</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

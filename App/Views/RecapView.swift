@@ -66,7 +66,7 @@ struct RecapCard: View {
         VStack(alignment: .leading, spacing: 0) {
             Kicker("My semester")
             Text(ctx.city?.name ?? "")
-                .font(.system(size: 46, weight: .regular, design: .serif))
+                .font(.custom(BrandFont.medium, size: 46, relativeTo: .largeTitle))
                 .foregroundStyle(Theme.ink)
                 .lineLimit(1).minimumScaleFactor(0.6)
             Text(ctx.budget.weekCount > 0 ? "\(weeksSoFar) of \(ctx.budget.weekCount) weeks" : "")
@@ -123,7 +123,7 @@ struct RecapCard: View {
 
     private func stat(_ v: String, _ label: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(v).font(.system(size: 30, design: .serif)).foregroundStyle(Theme.ink).lineLimit(1).minimumScaleFactor(0.6)
+            Text(v).font(.custom(BrandFont.medium, size: 30, relativeTo: .largeTitle)).foregroundStyle(Theme.ink).lineLimit(1).minimumScaleFactor(0.6)
             Text(label).font(.caption).foregroundStyle(Theme.inkSoft)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

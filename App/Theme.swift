@@ -1,11 +1,13 @@
 import SwiftUI
 import UIKit
 
-// Crisp and editorial: white paper and navy-black ink in light mode, deep navy in dark mode,
-// Klein Blue for accents, a rose wash with rose text for warm highlights, hairline rules
-// instead of borders, a serif for headings and numbers (New York) and a grotesk for body
-// text (SF Pro). Both palettes are designed, not inverted, and every text colour below
-// meets WCAG AA on its background.
+// "Ink and type": Klein Blue ink on warm bone paper in light mode, pale blue ink on deep navy
+// in dark mode, like an engraved banknote or a passport page. A soft postmark tint and
+// postmark red for warm highlights and warnings, hairline rules in pale blue instead of
+// borders. Type is Jost (a geometric sans) for headings, numbers and body text, Marcellus in
+// wide capitals for small labels, and Cormorant Garamond Italic only inside stamps. Both
+// palettes are designed, not inverted, and every text colour below meets WCAG AA (4.5:1) on
+// paper, raised and sunk paper and the rose wash.
 
 extension UIColor {
     convenience init(hex: UInt32, alpha: CGFloat = 1) {
@@ -23,30 +25,75 @@ extension Color {
 }
 
 enum Theme {
-    static let paper = Color.dynamic(0xFFFFFF, 0x0A0F1E)          // background
-    static let paperRaised = Color.dynamic(0xF4F5F7, 0x121A2E)    // sections
-    static let paperSunk = Color.dynamic(0xECEEF2, 0x070B16)
-    static let ink = Color.dynamic(0x0B1533, 0xEEF0F6)            // text (navy-black)
-    static let inkSoft = Color.dynamic(0x5B6275, 0xA3AABC)        // secondary text
-    static let inkFaint = Color.dynamic(0x656C80, 0x8D94A8)
-    static let rule = Color.dynamic(0xE3E6EC, 0x222A40)           // lines
-    static let ruleStrong = Color.dynamic(0xC5CBD6, 0x39425C)
+    static let paper = Color.dynamic(0xF3EFE7, 0x0A1238)          // background (bone / deep navy)
+    static let paperRaised = Color.dynamic(0xEAE4D8, 0x121A3A)    // sections
+    static let paperSunk = Color.dynamic(0xE4DDCF, 0x070B26)
+    static let ink = Color.dynamic(0x002FA7, 0xC8D3F5)            // text (Klein Blue ink)
+    static let inkSoft = Color.dynamic(0x485DA4, 0xA9B8EE)        // secondary text (brief: 4A5FA8, darkened for AA on paperSunk)
+    static let inkFaint = Color.dynamic(0x4C5D9F, 0x8E9CD0)       // brief: 6B7BB8, darkened for AA
+    static let rule = Color.dynamic(0xC8D3F5, 0x2A3566)           // lines
+    static let ruleStrong = Color.dynamic(0x9FB0E6, 0x3A4680)
     static let accent = Color.dynamic(0x002FA7, 0x8EA6FF)         // Klein Blue
     static let accentFill = Color.dynamic(0x002FA7, 0x5B7CFF)
-    static let roseWash = Color.dynamic(0xF6E3E1, 0x3A2229)
-    static let rose = Color.dynamic(0x8A3446, 0xF0A9B6)           // rose text; also warnings
-    static let positive = Color.dynamic(0x3B6532, 0x93C287)
-    static let onAccent = Color.dynamic(0xFFFFFF, 0x0A0F1E)
+    static let roseWash = Color.dynamic(0xF1E3DF, 0x3A2226)       // soft postmark tint
+    static let rose = Color.dynamic(0xAE3528, 0xF0A9A0)           // postmark red; also warnings (brief: B8382A, darkened for AA)
+    static let positive = Color.dynamic(0x3B6532, 0x93C287)       // muted green, passes AA on the new paper
+    static let onAccent = Color.dynamic(0xF3EFE7, 0x0A1238)
 }
 
 // MARK: - Type
 
-extension Font {
-    static func serif(_ style: Font.TextStyle, weight: Font.Weight = .regular) -> Font {
-        .system(style, design: .serif, weight: weight)
+/// The bundled typefaces (App/Fonts, all SIL Open Font License).
+enum BrandFont {
+    static let light = "Jost-Light"
+    static let regular = "Jost-Regular"
+    static let medium = "Jost-Medium"
+    static let caps = "Marcellus-Regular"
+    static let stamp = "CormorantGaramond-Italic"
+
+    /// Apple's default point size for each text style; Dynamic Type scales from here.
+    static func size(_ style: Font.TextStyle) -> CGFloat {
+        switch style {
+        case .largeTitle: return 34
+        case .title: return 28
+        case .title2: return 22
+        case .title3: return 20
+        case .headline, .body: return 17
+        case .callout: return 16
+        case .subheadline: return 15
+        case .footnote: return 13
+        case .caption: return 12
+        case .caption2: return 11
+        @unknown default: return 17
+        }
     }
-    static let kicker = Font.system(.caption2, design: .default, weight: .semibold)
-    static let numeral = Font.system(.largeTitle, design: .serif, weight: .regular)
+}
+
+extension Font {
+    /// Headings and place names. Was New York; now Jost: Medium for titles and medium-or-heavier
+    /// weights, Regular otherwise. The name stays so every call site picks up the new look.
+    static func serif(_ style: Font.TextStyle, weight: Font.Weight = .regular) -> Font {
+        let titles: [Font.TextStyle] = [.largeTitle, .title, .title2, .title3]
+        let heavy: [Font.Weight] = [.medium, .semibold, .bold, .heavy, .black]
+        let name = titles.contains(style) || heavy.contains(weight) ? BrandFont.medium : BrandFont.regular
+        return .custom(name, size: BrandFont.size(style), relativeTo: style)
+    }
+    /// Jost at a text style: .light for regular body text, .regular for emphasis, .medium for strong.
+    static func jost(_ style: Font.TextStyle, _ weight: Font.Weight = .light) -> Font {
+        let name: String
+        switch weight {
+        case .ultraLight, .thin, .light: name = BrandFont.light
+        case .regular: name = BrandFont.regular
+        default: name = BrandFont.medium
+        }
+        return .custom(name, size: BrandFont.size(style), relativeTo: style)
+    }
+    /// Small labels: Marcellus, set in wide capitals by Kicker.
+    static let kicker = Font.custom(BrandFont.caps, size: 11, relativeTo: .caption2)
+    /// Big figures: Jost Medium with tabular digits (pair with `.tracking(Font.numeralTracking)`).
+    static let numeral = Font.custom(BrandFont.medium, size: 34, relativeTo: .largeTitle).monospacedDigit()
+    /// About -0.02em at the numeral size.
+    static let numeralTracking: CGFloat = -0.7
 }
 
 struct Kicker: View {
@@ -59,7 +106,7 @@ struct Kicker: View {
     var body: some View {
         Text(text.uppercased())
             .font(.kicker)
-            .tracking(1.6)
+            .tracking(3.3)   // about 0.3em
             .foregroundStyle(color)
             .accessibilityAddTraits(.isHeader)
     }
@@ -178,7 +225,7 @@ struct InkButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(.subheadline, weight: .semibold))
+            .font(.jost(.subheadline, .medium))
             .padding(.horizontal, 18)
             .frame(minHeight: 46)
             .foregroundStyle(filled ? Theme.paper : tint)
@@ -198,7 +245,7 @@ struct QuietButtonStyle: ButtonStyle {
     var tint: Color = Theme.accent
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(.subheadline, weight: .medium))
+            .font(.jost(.subheadline, .regular))
             .foregroundStyle(tint)
             .frame(minHeight: 44)
             .contentShape(Rectangle())
@@ -217,7 +264,7 @@ struct Chip: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 if let icon { Image(systemName: icon).font(.caption) }
-                Text(title).font(.system(.footnote, weight: selected ? .semibold : .regular))
+                Text(title).font(.jost(.footnote, selected ? .medium : .regular))
             }
             .padding(.horizontal, 12)
             .frame(minHeight: 34)
@@ -241,7 +288,7 @@ struct Badge: View {
     var body: some View {
         HStack(spacing: 3) {
             if let icon { Image(systemName: icon).font(.system(size: 9, weight: .semibold)) }
-            Text(text.uppercased()).font(.system(size: 10, weight: .semibold)).tracking(0.8)
+            Text(text.uppercased()).font(.custom(BrandFont.medium, size: 10, relativeTo: .caption2)).tracking(0.8)
         }
         .foregroundStyle(tint)
         .padding(.horizontal, 6)
@@ -257,11 +304,14 @@ struct SectionBlock<Content: View>: View {
     var title: String? = nil
     var trailing: AnyView? = nil
     @ViewBuilder let content: Content
+    // room to breathe, and it grows a little with the text size so big text never feels cramped
+    @ScaledMetric(relativeTo: .body) private var gap: CGFloat = 16
+    @ScaledMetric(relativeTo: .body) private var edge: CGFloat = 30
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: gap) {
             HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: 6) {
                     Kicker(kicker)
                     if let title {
                         Text(title).font(.serif(.title2)).foregroundStyle(Theme.ink)
@@ -273,8 +323,8 @@ struct SectionBlock<Content: View>: View {
             }
             content
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 22)
+        .padding(.horizontal, 22)
+        .padding(.vertical, edge)
     }
 }
 

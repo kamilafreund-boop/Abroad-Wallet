@@ -60,7 +60,7 @@ struct OnboardingView: View {
                 .padding(.bottom, 20)
             Kicker("Semester Wallet", color: Theme.accent)
             Text("Make the most of your semester, not just your money.")
-                .font(.system(size: 38, weight: .regular, design: .serif))
+                .font(.custom(BrandFont.medium, size: 38, relativeTo: .largeTitle))
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 12)
@@ -134,7 +134,7 @@ struct OnboardingView: View {
                     Kicker("Total budget for the semester")
                     HStack(alignment: .firstTextBaseline) {
                         TextField("0", text: $budget)
-                            .font(.system(size: 40, design: .serif))
+                            .font(.custom(BrandFont.medium, size: 40, relativeTo: .largeTitle))
                             .keyboardType(.decimalPad)
                         if home != local {
                             Picker("", selection: $budgetInHome) {
