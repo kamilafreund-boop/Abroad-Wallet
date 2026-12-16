@@ -38,6 +38,7 @@ struct SettingsView: View {
                                         Text("Home base: \(ctx.homeName)")
                                         Text("Walking times are measured from here.").font(.caption).foregroundStyle(Theme.inkSoft)
                                     }
+                                    .multilineTextAlignment(.leading)
                                     Spacer()
                                     Image(systemName: "chevron.up.chevron.down").font(.caption)
                                 }
