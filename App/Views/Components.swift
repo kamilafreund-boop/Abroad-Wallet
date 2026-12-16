@@ -69,6 +69,8 @@ struct TopBar: View {
         .padding(.leading, 22)
         .padding(.trailing, 8)
         .padding(.vertical, 10)
+        // the bar is chrome, like iOS's own bars: it grows a step with the text, then holds
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .background(Theme.paper)
         .overlay(alignment: .bottom) { Hairline() }
     }
@@ -323,6 +325,8 @@ struct SampleBanner: View {
             Button(action: onClear) {
                 Text("Start with my own")
                     .font(.footnote.weight(.semibold))
+                    .lineLimit(1)
+                    .fixedSize()
                     .foregroundStyle(Theme.rose)
                     .padding(.horizontal, 10)
                     .frame(minHeight: 44)
@@ -332,6 +336,7 @@ struct SampleBanner: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 4)
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .background(Theme.roseWash)
         .overlay(alignment: .bottom) { Hairline() }
     }
