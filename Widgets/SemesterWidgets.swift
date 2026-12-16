@@ -6,11 +6,11 @@ import UIKit
 // paper-and-ink look. They read the snapshot the app writes to the shared app group.
 
 private enum Ink {
-    static let paper = Color(light: 0xFFFFFF, dark: 0x0A0F1E)
-    static let ink = Color(light: 0x0B1533, dark: 0xEEF0F6)
-    static let soft = Color(light: 0x5B6275, dark: 0xA3AABC)
+    static let paper = Color(light: 0xF3EFE7, dark: 0x0A1238)
+    static let ink = Color(light: 0x002FA7, dark: 0xC8D3F5)
+    static let soft = Color(light: 0x485DA4, dark: 0xA9B8EE)
     static let accent = Color(light: 0x002FA7, dark: 0x8EA6FF)
-    static let rose = Color(light: 0x8A3446, dark: 0xF0A9B6)
+    static let rose = Color(light: 0xAE3528, dark: 0xF0A9A0)
     static let positive = Color(light: 0x3B6532, dark: 0x93C287)
 }
 
@@ -80,7 +80,7 @@ struct TodayWidgetView: View {
     private var money: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(s.left)
-                .font(.system(.title, design: .serif).weight(.medium))
+                .font(.custom("Jost-Medium", size: 28, relativeTo: .title))
                 .monospacedDigit()
                 .foregroundStyle(s.over ? Ink.rose : Ink.ink)
                 .minimumScaleFactor(0.6)
@@ -96,8 +96,8 @@ struct TodayWidgetView: View {
             Spacer(minLength: 0)
             if let first = s.items.first {
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(first.time).font(.system(.caption2, design: .serif).monospacedDigit()).foregroundStyle(Ink.soft)
-                    Text(first.title).font(.system(.footnote, design: .serif).weight(.medium)).foregroundStyle(Ink.ink).lineLimit(2)
+                    Text(first.time).font(.custom("Jost-Regular", size: 11, relativeTo: .caption2).monospacedDigit()).foregroundStyle(Ink.soft)
+                    Text(first.title).font(.custom("Jost-Medium", size: 13, relativeTo: .footnote)).foregroundStyle(Ink.ink).lineLimit(2)
                 }
             } else {
                 Text("Nothing planned. Free time is allowed.").font(.caption2).foregroundStyle(Ink.soft).lineLimit(2)
@@ -125,8 +125,8 @@ struct TodayWidgetView: View {
                 } else {
                     ForEach(s.items.prefix(3), id: \.self) { item in
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
-                            Text(item.time).font(.system(.caption2, design: .serif).monospacedDigit()).foregroundStyle(Ink.soft)
-                            Text(item.title).font(.system(.caption, design: .serif).weight(.medium)).foregroundStyle(Ink.ink).lineLimit(1)
+                            Text(item.time).font(.custom("Jost-Regular", size: 11, relativeTo: .caption2).monospacedDigit()).foregroundStyle(Ink.soft)
+                            Text(item.title).font(.custom("Jost-Medium", size: 12, relativeTo: .caption)).foregroundStyle(Ink.ink).lineLimit(1)
                         }
                     }
                 }

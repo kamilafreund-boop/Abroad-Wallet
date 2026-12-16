@@ -54,6 +54,12 @@ targets:
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "1"
         CKSharingSupported: true
+        UIAppFonts:
+          - Jost-Light.ttf
+          - Jost-Regular.ttf
+          - Jost-Medium.ttf
+          - Marcellus-Regular.ttf
+          - CormorantGaramond-Italic.ttf
         UILaunchScreen:
           UIColorName: LaunchPaper
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
@@ -74,6 +80,10 @@ targets:
           - "*.entitlements"
           - Info.plist
       - path: App/WidgetSnapshot.swift
+      - path: App/Fonts/Jost-Regular.ttf
+        buildPhase: resources
+      - path: App/Fonts/Jost-Medium.ttf
+        buildPhase: resources
     entitlements:
       path: Widgets/Widgets.entitlements
       properties:

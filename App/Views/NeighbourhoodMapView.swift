@@ -258,7 +258,7 @@ struct NeighbourhoodMapView: View {
     private func card(_ n: Neighbourhood) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(n.name).font(.system(.title3, design: .serif, weight: .medium)).foregroundStyle(Theme.ink)
+                Text(n.name).font(.serif(.title3, weight: .medium)).foregroundStyle(Theme.ink)
                     .lineLimit(1).minimumScaleFactor(0.8)
                 if n.id == here { Badge(text: "You're here", tint: Theme.accent) }
             }
@@ -396,7 +396,7 @@ struct NeighbourhoodMapView: View {
                                 RoundedRectangle(cornerRadius: 3).fill(v.color.opacity(0.75)).frame(width: 6).frame(minHeight: 36)
                                 VStack(alignment: .leading, spacing: 3) {
                                     HStack(spacing: 6) {
-                                        Text(n.name).font(.system(.body, design: .serif, weight: .medium)).foregroundStyle(Theme.ink)
+                                        Text(n.name).font(.serif(.body, weight: .medium)).foregroundStyle(Theme.ink)
                                         if n.id == here { Badge(text: "You're here", tint: Theme.accent) }
                                         if explored.contains(n.id) { Image(systemName: "checkmark").font(.caption2.weight(.bold)).foregroundStyle(Theme.positive) }
                                     }

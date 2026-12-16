@@ -19,6 +19,7 @@ struct SemesterWalletApp: App {
                 .environment(cities)
                 .preferredColorScheme(store.data.settings.appearance.scheme)
                 .tint(Theme.accent)
+                .font(.jost(.body))   // body text that doesn't set its own font: Jost Light
                 .onOpenURL { url in
                     if let p = SharePayload.decode(url) { store.pendingShare = p }
                 }
@@ -102,7 +103,7 @@ struct RootView: View {
     private var main: some View {
         let ctx = Ctx(store, cities)
         return VStack(spacing: 0) {
-            TopBar(ctx: ctx, onMoney: { tab.wrappedValue = .money }, onYou: { showSettings = true }, onConvert: { showConverter = true })
+            TopBar(ctx: ctx, onMoney: { tab.wrappedValue = .money }, onYou: { showSettings = true }, onConvert: { showConverter = true }, planMarks: tab.wrappedValue == .plan)
             if store.data.hasSample {
                 SampleBanner { confirmClear = true }
             }

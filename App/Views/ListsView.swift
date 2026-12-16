@@ -111,6 +111,7 @@ struct ListsView: View {
                                     .font(.footnote).foregroundStyle(Theme.inkSoft)
                             }
                             Spacer()
+                            if good >= 3 { StampView(top: "Your spot", word: "★", style: .red, seed: last.placeId, size: 36) }
                             if r != .meh { ProgressDots(filled: good) }
                         }
                         .padding(.vertical, 10)
@@ -212,7 +213,7 @@ struct ListsView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Kicker("Neighbourhoods")
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text("\(done.count)").font(.system(size: 44, design: .serif)).foregroundStyle(Theme.ink)
+                    Text("\(done.count)").font(.custom(BrandFont.medium, size: 44, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
                     Text("of \(city.areas.count) explored").font(.subheadline).foregroundStyle(Theme.inkSoft)
                 }
                 ExploredMapView(city: city, explored: done, home: home, highlight: next?.offset)

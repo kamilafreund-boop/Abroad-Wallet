@@ -53,6 +53,14 @@
 		EC5BFBDDFB1757B4359065BB /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15B33144CB22987D54D67C95 /* Models.swift */; };
 		F63EC8A226A24740B6CDF2F8 /* Time.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4E566D533C2168AFBF1A2FA /* Time.swift */; };
 		F84F33FCE036ED71460B35A9 /* DealsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B293A4554751B459E76B851 /* DealsView.swift */; };
+		747C4E15B6400900322AA5D6 /* Jost-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B6B2959C94800D0B9EEB4368 /* Jost-Light.ttf */; };
+		CAD09130D13693FDAABBCD2A /* Jost-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1DC2BE41161B81EED3DEB76F /* Jost-Regular.ttf */; };
+		9478AD2FAA9B4EB910D2D105 /* Jost-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1D2B7704D079973A66826401 /* Jost-Medium.ttf */; };
+		8178797870A898256B96AD61 /* Marcellus-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0BDBABFF8F2B9B7BAD7C2BD3 /* Marcellus-Regular.ttf */; };
+		24615AA06B062896C6523999 /* CormorantGaramond-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1E69D11C4C9BCB88E92B1489 /* CormorantGaramond-Italic.ttf */; };
+		570A58E4601BF276D1661A47 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EB7817F2C82D1BCCEC47D86 /* Brand.swift */; };
+		5529F499840C40A85274FBFC /* Jost-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1DC2BE41161B81EED3DEB76F /* Jost-Regular.ttf */; };
+		EFEC1133B66AF955E02E6420 /* Jost-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1D2B7704D079973A66826401 /* Jost-Medium.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -130,6 +138,12 @@
 		F78A6439A68371923057E8DB /* JSONMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONMerge.swift; sourceTree = "<group>"; };
 		F91EF4BE4162A3B16B6844D6 /* SemesterWalletWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SemesterWalletWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		FBD1C5C8E92F6FA70573CF2A /* Widgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widgets.entitlements; sourceTree = "<group>"; };
+		B6B2959C94800D0B9EEB4368 /* Jost-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Jost-Light.ttf"; sourceTree = "<group>"; };
+		1DC2BE41161B81EED3DEB76F /* Jost-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Jost-Regular.ttf"; sourceTree = "<group>"; };
+		1D2B7704D079973A66826401 /* Jost-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Jost-Medium.ttf"; sourceTree = "<group>"; };
+		0BDBABFF8F2B9B7BAD7C2BD3 /* Marcellus-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Marcellus-Regular.ttf"; sourceTree = "<group>"; };
+		1E69D11C4C9BCB88E92B1489 /* CormorantGaramond-Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "CormorantGaramond-Italic.ttf"; sourceTree = "<group>"; };
+		4EB7817F2C82D1BCCEC47D86 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -147,6 +161,7 @@
 			isa = PBXGroup;
 			children = (
 				1B293A4554751B459E76B851 /* DealsView.swift */,
+				4EB7817F2C82D1BCCEC47D86 /* Brand.swift */,
 				7A7B3E79DB8336883971A6CD /* QuestsView.swift */,
 				A11958BED3D7C41178D94AB7 /* ConverterView.swift */,
 				F1A765B5D279FF7E2BBDF3E6 /* Components.swift */,
@@ -176,6 +191,7 @@
 				248129B117563AD8DA5FFDC6 /* Deals.swift */,
 				BB53454939D7D4BC73163442 /* Quests.swift */,
 				0497E2FA3D9141A486C5B156 /* Assets.xcassets */,
+				721DC81F368B502294E58C3C /* Fonts */,
 				1C8115A513DDAC02721EB761 /* Budget.swift */,
 				87EF5517501010E3E95B98A5 /* Context.swift */,
 				03CA386B28C0354CDE5A1669 /* Info.plist */,
@@ -229,6 +245,18 @@
 				386EC6B4AAF6F3E8055787D2 /* SemesterWidgets.swift */,
 			);
 			path = Widgets;
+			sourceTree = "<group>";
+		};
+		721DC81F368B502294E58C3C /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				B6B2959C94800D0B9EEB4368 /* Jost-Light.ttf */,
+				1DC2BE41161B81EED3DEB76F /* Jost-Regular.ttf */,
+				1D2B7704D079973A66826401 /* Jost-Medium.ttf */,
+				0BDBABFF8F2B9B7BAD7C2BD3 /* Marcellus-Regular.ttf */,
+				1E69D11C4C9BCB88E92B1489 /* CormorantGaramond-Italic.ttf */,
+			);
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -316,6 +344,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				8CC735610C5CD50821A49A79 /* Assets.xcassets in Resources */,
+				747C4E15B6400900322AA5D6 /* Jost-Light.ttf in Resources */,
+				CAD09130D13693FDAABBCD2A /* Jost-Regular.ttf in Resources */,
+				9478AD2FAA9B4EB910D2D105 /* Jost-Medium.ttf in Resources */,
+				8178797870A898256B96AD61 /* Marcellus-Regular.ttf in Resources */,
+				24615AA06B062896C6523999 /* CormorantGaramond-Italic.ttf in Resources */,
 				0F67D624E9BB5938A2B88822 /* PlaceData in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -324,6 +357,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5529F499840C40A85274FBFC /* Jost-Regular.ttf in Resources */,
+				EFEC1133B66AF955E02E6420 /* Jost-Medium.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -356,6 +391,7 @@
 				9F7283E38689A8DE201F9B42 /* OnboardingView.swift in Sources */,
 				A63DF158119789936251B180 /* PlaceDetailView.swift in Sources */,
 				84A5C35F1CDC16402ABCCEB9 /* PlanView.swift in Sources */,
+				570A58E4601BF276D1661A47 /* Brand.swift in Sources */,
 				29C4699A35BA31649F37CC4D /* QuizView.swift in Sources */,
 				1BBFA71234E17E58C1FE6778 /* RecapView.swift in Sources */,
 				581C152BF40449B5F20BC4A4 /* Recommender.swift in Sources */,

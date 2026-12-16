@@ -4,6 +4,11 @@
 <dict>
 	<key>CFBundleDisplayName</key>
 	<string>Semester Wallet</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Jost-Regular.ttf</string>
+		<string>Jost-Medium.ttf</string>
+	</array>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>

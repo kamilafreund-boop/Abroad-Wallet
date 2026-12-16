@@ -7,6 +7,8 @@ struct TopBar: View {
     var onMoney: () -> Void
     var onYou: () -> Void
     var onConvert: (() -> Void)? = nil
+    /// On Plan: week dots under the week line and a rosette behind the weekly figure.
+    var planMarks: Bool = false
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
@@ -23,6 +25,9 @@ struct TopBar: View {
                 }
                 .font(.caption)
                 .foregroundStyle(Theme.inkSoft)
+                if planMarks {
+                    WeekDots(current: ctx.budget.weekNumber, total: ctx.budget.weekCount)
+                }
             }
             .accessibilityElement(children: .combine)
             Spacer(minLength: 4)
@@ -37,6 +42,7 @@ struct TopBar: View {
                         .foregroundStyle(Theme.inkSoft)
                 }
                 .frame(minHeight: 44)
+                .background { if planMarks { GuillocheRosette(size: 64) } }
             }
             .buttonStyle(.plain)
             .accessibilityLabel("\(ctx.leftLabel) \(ctx.budget.left < 0 ? "over" : "left") this week. Opens Money.")
@@ -155,7 +161,7 @@ struct PlaceRow: View {
                     Spacer(minLength: 4)
                     if let match {
                         Text("\(match)%")
-                            .font(.system(.caption, design: .serif).monospacedDigit())
+                            .font(.serif(.caption).monospacedDigit())
                             .foregroundStyle(Theme.accent)
                             .accessibilityLabel("\(match) percent match")
                     }
@@ -336,10 +342,10 @@ struct PlaceholderArt: View {
     var body: some View {
         Canvas { ctx, size in
             let w = size.width, h = size.height
-            let paper = Color.dynamic(0xEEF0F5, 0x1A2134)
-            let ink = Color.dynamic(0x5B6275, 0x8D94A8)
-            let sun = Color.dynamic(0xE2A9A3, 0xB9707E)
-            let soft = Color.dynamic(0xDDE1E9, 0x262E45)
+            let paper = Theme.paperRaised
+            let ink = Theme.inkSoft
+            let sun = Theme.roseWash
+            let soft = Theme.paperSunk
             ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(paper))
             switch variant % 4 {
             case 0: // sun going down over rooftops

@@ -99,7 +99,7 @@ struct QuizView: View {
         VStack(alignment: .leading, spacing: 18) {
             Kicker("Taste quiz", color: Theme.accent)
             Text("Fifteen quick questions about how you actually spend your time.")
-                .font(.system(size: 32, design: .serif)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+                .font(.custom(BrandFont.medium, size: 32, relativeTo: .largeTitle)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
             Text("About three minutes. Pick more than one answer where it fits; the more honest you are, the better your first suggestions. After that the app learns from what you rate, save, skip, finish and spend. All of it stays on this phone.")
                 .font(.subheadline).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
             Button { q = 0 } label: { Text("Start the quiz").frame(maxWidth: .infinity) }
@@ -204,7 +204,7 @@ struct QuizView: View {
     private func result(_ currency: String) -> some View {
         VStack(alignment: .leading, spacing: 18) {
             Kicker("Your profile", color: Theme.accent)
-            Text(p.summary(currency: currency)).font(.system(size: 30, design: .serif)).foregroundStyle(Theme.ink)
+            Text(p.summary(currency: currency)).font(.custom(BrandFont.medium, size: 30, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             Text(details).font(.subheadline).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
             Text("This is just the starting point. Every rating, save, skip, finished plan and expense makes the suggestions better, all on this phone. You can retake the quiz any time from Settings.")
