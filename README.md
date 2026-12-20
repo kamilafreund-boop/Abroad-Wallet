@@ -287,6 +287,15 @@ node pipeline/build.mjs --partial         # also build cities still downloading,
   shows it under the title (what the sign over the door says), search finds either, and
   Google Maps is searched with it. A place left with no readable name (in Tokyo, kanji with
   no romaji mapped) is skipped unless it's on the curated list, where the list's name is used.
+- **Places to sleep**: hostels, guesthouses, apartments and hotels are kept apart from the
+  places to go, in each city file's `stays` list, so they never turn up in suggestions or day
+  plans. Up to 30 per trip style in a big city (20 mid, 12 small), best documented first:
+  `s` is 0 shoestring (hostels), 1 comfortable (guesthouses, apartments, hotels up to 3★),
+  2 treat (4★ and up, and hotels with no stars mapped). The trip planner suggests the
+  neighbourhood nearest the middle of the plan and up to three stays of the chosen style near
+  it, each with a Booking.com search for the trip's dates (prices and availability are never
+  in the data). To add stays to cities already fetched, run `node pipeline/fetch.mjs --stays`
+  (it downloads only the new pieces while the cached ones are still there), then build.
 - **Neighbourhoods**: places are given the nearest neighbourhood within 3.5 km. On the phone,
   Explore › Map shades each one by its vibe (`App/Neighbourhoods.swift`): its shape is the part
   of the city nearer its centre than any other's, cut to a circle around its places, and its

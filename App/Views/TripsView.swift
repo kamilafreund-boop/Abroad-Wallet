@@ -19,6 +19,22 @@ enum TripStyle: String, CaseIterable, Identifiable {
         case .treat: return "A nice hotel room"
         }
     }
+    /// Matches a stay's style in the city data: 0 shoestring, 1 comfortable, 2 treat.
+    var level: Int {
+        switch self {
+        case .shoestring: return 0
+        case .comfortable: return 1
+        case .treat: return 2
+        }
+    }
+    /// What to look for on a booking site.
+    var lookFor: String {
+        switch self {
+        case .shoestring: return "Find a hostel bed"
+        case .comfortable: return "Find a room"
+        case .treat: return "Find a hotel"
+        }
+    }
     var nightEUR: Double {
         switch self {
         case .shoestring: return 28
@@ -33,6 +49,25 @@ enum TripStyle: String, CaseIterable, Identifiable {
         case .comfortable: return 40
         case .treat: return 70
         }
+    }
+}
+
+/// Booking.com searches for a trip's dates, for one person. Prices and availability live there, not in the app;
+/// the link opens only when someone taps it.
+enum StayLinks {
+    static func search(_ query: String, checkin: String, checkout: String, style: TripStyle?) -> URL? {
+        var c = URLComponents(string: "https://www.booking.com/searchresults.html")
+        c?.queryItems = [
+            URLQueryItem(name: "ss", value: query),
+            URLQueryItem(name: "checkin", value: checkin),
+            URLQueryItem(name: "checkout", value: checkout),
+            URLQueryItem(name: "group_adults", value: "1"),
+            URLQueryItem(name: "no_rooms", value: "1"),
+            URLQueryItem(name: "group_children", value: "0"),
+        ]
+        // shoestring: only hostels
+        if style == .shoestring, let q = c?.percentEncodedQuery { c?.percentEncodedQuery = q + "&nflt=ht_id%3D203" }
+        return c?.url
     }
 }
 
@@ -71,6 +106,9 @@ struct TripsView: View {
         var total: Double { travel + stay + gettingAround + doing }
         var left: Double { budget - total }
         var savings: [Tip]
+        /// The neighbourhood closest to most of the plan, and a few places to sleep there that suit the style.
+        var stayArea: String?
+        var stays: [Stay]
     }
 
     struct TripDay: Identifiable { let key: String; let title: String; let stops: [TripStop]; var id: String { key } }
@@ -209,8 +247,9 @@ struct TripsView: View {
         } ?? .shoestring)
         let dayMoney = max(0, (total - travel - around - stay(chosen)) / Double(days))
 
+        let byId = Dictionary(city.places.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let rec = Recommender(city: city, data: store.data, budget: ctx.budget, clock: clock, money: ctx.money,
-                              places: Dictionary(city.places.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a }))
+                              places: byId)
         let centre = (lat: city.center.first ?? 0, lon: city.center.count > 1 ? city.center[1] : 0)
         var used = Set<String>(), names = Set<String>()
         var out: [TripDay] = []
@@ -236,8 +275,19 @@ struct TripsView: View {
             out.append(TripDay(key: key, title: title, stops: tstops))
         }
 
+        // where to sleep: the middle of the plan, the neighbourhood nearest it, and the best mapped places to
+        // sleep of the chosen style within a short ride of it
+        let planned = out.flatMap(\.stops).compactMap { byId[$0.placeId] }
+        let mid = planned.isEmpty ? centre
+            : (lat: planned.map(\.lat).reduce(0, +) / Double(planned.count), lon: planned.map(\.lon).reduce(0, +) / Double(planned.count))
+        let stayArea = city.areas.min { Geo.metres(mid.lat, mid.lon, $0.y, $0.x) < Geo.metres(mid.lat, mid.lon, $1.y, $1.x) }?.n
+        let ofStyle = (city.stays ?? []).filter { $0.s == chosen.level }
+        let near = ofStyle.filter { Geo.metres(mid.lat, mid.lon, $0.y, $0.x) <= 2000 }.sorted { ($0.r ?? 9999) < ($1.r ?? 9999) }
+        let rest = ofStyle.filter { s in !near.contains(s) }.sorted { Geo.metres(mid.lat, mid.lon, $0.y, $0.x) < Geo.metres(mid.lat, mid.lon, $1.y, $1.x) }
+        let picks = Array((near + rest).prefix(3))
+
         var r = TripResult(city: city, entry: entry, style: chosen, autoStyle: auto, nights: nights, budget: total, travel: travel,
-                           stay: stay(chosen), gettingAround: around, days: out, savings: [])
+                           stay: stay(chosen), gettingAround: around, days: out, savings: [], stayArea: stayArea, stays: picks)
         // ways to close a gap, biggest first
         var tips: [Tip] = []
         if chosen != .shoestring {
@@ -275,6 +325,7 @@ struct TripsView: View {
             Text("I picked \(r.style.title.lowercased()) so there's enough left for each day. Change it above if you'd rather.")
                 .font(.footnote).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
         }
+        whereToSleep(r, ctx)
         if r.left < 0, !r.savings.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
                 Kicker("Ways to make it fit")
@@ -299,6 +350,45 @@ struct TripsView: View {
         } label: { Label("Save this trip", systemImage: "suitcase").frame(maxWidth: .infinity) }
         .buttonStyle(InkButtonStyle())
         Text("Places © OpenStreetMap contributors").font(.caption2).foregroundStyle(Theme.inkSoft)
+    }
+
+    @ViewBuilder
+    private func whereToSleep(_ r: TripResult, _ ctx: Ctx) -> some View {
+        let checkin = r.days.first?.key ?? ctx.clock.dayKey(start)
+        let checkout = r.days.last?.key ?? ctx.clock.dayKey(end)
+        VStack(alignment: .leading, spacing: 10) {
+            Kicker("Where to sleep")
+            if let area = r.stayArea {
+                Text("Stay around \(area). It's the closest neighbourhood to most of your plan.")
+                    .font(.subheadline).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+            }
+            ForEach(r.stays) { s in
+                HStack(alignment: .center, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(s.name).font(.serif(.body, weight: .semibold)).foregroundStyle(Theme.ink)
+                        Text(s.line(in: r.city))
+                            .font(.caption).foregroundStyle(Theme.inkSoft)
+                    }
+                    Spacer()
+                    if let url = StayLinks.search("\(s.name), \(r.entry.name)", checkin: checkin, checkout: checkout, style: nil) {
+                        Button("Prices") { openURL(url) }
+                            .font(.footnote).foregroundStyle(Theme.accent).frame(minHeight: 44)
+                            .accessibilityLabel("Check prices for \(s.name) on Booking.com")
+                    }
+                }
+                .accessibilityElement(children: .combine)
+            }
+            if let url = StayLinks.search([r.stayArea, r.entry.name].compactMap { $0 }.joined(separator: ", "),
+                                          checkin: checkin, checkout: checkout, style: r.style) {
+                Button { openURL(url) } label: {
+                    Label("\(r.style.lookFor)\(r.stayArea.map { " in \($0)" } ?? "")", systemImage: "bed.double").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(InkButtonStyle(filled: false))
+            }
+            Text("\(r.stays.isEmpty ? "" : "Picked from the map, not by price. ")Prices and free beds are on Booking.com, which opens outside the app.")
+                .font(.caption).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.vertical, 6)
     }
 
     private func costRow(_ title: String, _ amount: Double, _ ctx: Ctx, note: String?) -> some View {
@@ -344,7 +434,8 @@ struct TripsView: View {
     private func save(_ r: TripResult, _ ctx: Ctx) {
         let trip = Trip(cityId: r.city.id, cityName: r.entry.name,
                         startDay: r.days.first?.key ?? ctx.clock.dayKey(start), endDay: r.days.last?.key ?? ctx.clock.dayKey(end),
-                        transport: r.travel, budget: r.budget, style: r.style.rawValue, stops: r.days.flatMap(\.stops), estimate: r.total)
+                        transport: r.travel, budget: r.budget, style: r.style.rawValue, stops: r.days.flatMap(\.stops), estimate: r.total,
+                        stayArea: r.stayArea)
         store.data.trips.append(trip)
         store.moment = Moment(kicker: "Trip saved", title: "\(r.entry.name) is on the calendar.")
         result = nil
@@ -402,6 +493,14 @@ struct TripsView: View {
             } else {
                 Text("\(t.startDay) → \(t.endDay)").font(.footnote).foregroundStyle(Theme.inkSoft)
             }
+        }
+        if t.endDay >= ctx.clock.todayKey, let style = t.style.flatMap({ TripStyle(rawValue: $0) }),
+           let url = StayLinks.search([t.stayArea, t.cityName].compactMap { $0 }.joined(separator: ", "),
+                                      checkin: t.startDay, checkout: t.endDay, style: style) {
+            Button { openURL(url) } label: {
+                Label("\(style.lookFor)\(t.stayArea.map { " in \($0)" } ?? "")", systemImage: "bed.double").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(InkButtonStyle(filled: false))
         }
         let stops = t.stops ?? []
         if stops.isEmpty {

@@ -4,6 +4,7 @@
 //   node pipeline/fetch.mjs                 fetch every city not yet cached
 //   node pipeline/fetch.mjs madrid lisbon   fetch only these cities (in this order)
 //   node pipeline/fetch.mjs --force madrid  refetch even if cached
+//   node pipeline/fetch.mjs --stays         add the places-to-sleep pieces to cities already cached
 //
 // Each city is fetched as several small queries: nightlife & culture and outdoors & shops
 // per area, and the dense categories (cafés, restaurants) in tiles of about 3 km. Every
@@ -75,6 +76,12 @@ export function buildQueries(city) {
       qs.push(wrap(`nwr["amenity"="restaurant"]["name"](${tb});`));
     }
   }
+  // places to sleep, for the trip planner (kept apart from the places to go). Last, so the cached pieces of the
+  // queries above keep their numbers: to add stays to a city already fetched, delete only cache/<id>.json
+  // and fetch it again; just these new pieces are downloaded.
+  for (const c of city.circles) {
+    qs.push(wrap(`nwr["tourism"~"^(hostel|guest_house|hotel|motel|apartment)$"]["name"](${fmt(bbox(c))});`));
+  }
   return qs;
 }
 
@@ -138,6 +145,9 @@ async function fetchCity(city, force) {
 async function main() {
   const args = process.argv.slice(2);
   const force = args.includes('--force');
+  // --stays: rebuild every cached city from its saved pieces, downloading only the pieces it's missing
+  // (all of them for a city whose pieces were deleted)
+  const stays = args.includes('--stays');
   const ids = args.filter((a) => !a.startsWith('--'));
   const list = ids.length ? ids.map((id) => CITIES.find((c) => c.id === id)).filter(Boolean) : CITIES;
   await fs.mkdir(CACHE, { recursive: true });
@@ -145,7 +155,7 @@ async function main() {
   const failed = [];
   for (const city of list) {
     const file = path.join(CACHE, `${city.id}.json`);
-    if (!force) {
+    if (!force && !stays) {
       try { await fs.access(file); done++; console.log(`= ${city.id} cached`); continue; } catch {}
     }
     const t0 = Date.now();

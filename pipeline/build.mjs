@@ -18,6 +18,7 @@
 //   7. estimate price level and spend per head, scaled by the city's cost multiplier
 //   8. parse OSM opening_hours into weekly intervals where the syntax is simple enough
 //   9. tag the student favourites (curated/<id>.json "favourites") and add the ones the map is missing
+//  10. keep the best documented hostels, guesthouses and hotels per trip style in "stays" (for the trip planner)
 //
 // Output: PlaceData/<id>.json, PlaceData/index.json, pipeline/reports/coverage.md,
 //         pipeline/reports/unmatched.json
@@ -41,6 +42,25 @@ const QUOTA = {
   mid: { coffee: 160, food: 380, sweet: 80, bars: 280, clubs: 130, culture: 110, outdoors: 110, shops: 100 },
   small: { coffee: 90, food: 220, sweet: 50, bars: 170, clubs: 70, culture: 60, outdoors: 80, shops: 60 },
 };
+// Places to sleep kept per city for each trip style (shoestring, comfortable, treat), best documented first.
+const STAY_QUOTA = { big: 30, mid: 20, small: 12 };
+
+// A place to sleep: its kind and the trip style it suits (0 shoestring, 1 comfortable, 2 treat), or null.
+export function stayKind(t) {
+  const stars = parseFloat(String(t.stars || '').replace(',', '.'));
+  switch (t.tourism) {
+    case 'hostel': return { k: 'hostel', s: 0 };
+    case 'guest_house': return { k: 'guesthouse', s: 1 };
+    case 'apartment': return { k: 'apartment', s: 1 };
+    case 'motel': return { k: 'motel', s: 1 };
+    case 'hotel':
+      if (/hostel/i.test(t.name || '')) return { k: 'hostel', s: 0 };
+      // a hotel with no stars mapped is usually mid-to-upper range, so it's offered as a treat
+      return { k: 'hotel', s: !(stars > 0) || stars >= 4 ? 2 : 1, ...(stars > 0 ? { st: Math.min(5, Math.round(stars)) } : {}) };
+    default: return null;
+  }
+}
+
 // Estimated spend per head in euros at Madrid prices, by category and price level 0–4.
 const SPEND = {
   coffee: [0, 3, 6, 10, 16],
@@ -660,6 +680,7 @@ async function buildCity(city, cityNames) {
   const [cLat, cLon] = city.circles[0];
   const placeNodes = [];
   const candidates = [];
+  const stayCands = [];
   let disused = 0, outside = 0;
   for (const el of raw.elements) {
     const t = el.tags || {};
@@ -672,6 +693,13 @@ async function buildCity(city, cityNames) {
     if (areaNode) { placeNodes.push({ tags: t, lat, lon }); continue; }
     if (!inside) { outside++; continue; }
     if (isDisused(t)) { disused++; continue; }
+    const sk = stayKind(t);
+    if (sk) {
+      if (readable(readableName(t))) {
+        stayCands.push({ id: el.type[0] + el.id, name: readableName(t).trim(), norm: normalize(t.name) || t.name.toLowerCase(), tags: t, lat, lon, ...sk, pop: popularity(t, 'stays', null) });
+      }
+      continue;
+    }
     const cls = classify(t);
     if (!cls) continue;
     const intervals = safeParseHours(t.opening_hours);
@@ -781,6 +809,22 @@ async function buildCity(city, cityNames) {
     });
   }
 
+  // places to sleep: the same hostel mapped as a point and a building counts once; best documented per style
+  stayCands.sort((a, b) => b.pop - a.pop);
+  const stayKept = [];
+  for (const p of stayCands) {
+    if (stayKept.some((q) => q.norm === p.norm && dist(q.lat, q.lon, p.lat, p.lon) < 80)) continue;
+    stayKept.push(p);
+  }
+  const stays = [0, 1, 2].flatMap((style) => stayKept.filter((p) => p.s === style).slice(0, STAY_QUOTA[city.size]))
+    .map((p, i) => {
+      const rec = { i: p.id, n: p.name, k: p.k, s: p.s, a: nearest(p.lat, p.lon), y: +p.lat.toFixed(5), x: +p.lon.toFixed(5), r: i + 1 };
+      if (p.st) rec.st = p.st;
+      const web = p.tags.website || p.tags['contact:website'] || p.tags.url;
+      if (web && /^https:\/\/[^\s]+$/.test(web)) rec.w = web;
+      return rec;
+    });
+
   const hoursKnown = selected.filter((p) => p.tags.opening_hours).length;
   const hoursParsed = selected.filter((p) => p.intervals).length;
   const out = {
@@ -788,6 +832,7 @@ async function buildCity(city, cityNames) {
     cost: city.cost, center: [cLat, cLon], circles: city.circles, built: new Date().toISOString().slice(0, 10),
     fetched: raw._fetched?.at?.slice(0, 10) ?? null, credit: '© OpenStreetMap contributors', license: 'ODbL',
     bands, areas, nightlife, places,
+    ...(stays.length ? { stays } : {}),
   };
   await fs.writeFile(path.join(OUT, `${city.id}.json`), JSON.stringify(out));
   const size = Buffer.byteLength(JSON.stringify(out));
