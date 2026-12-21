@@ -442,6 +442,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				BOOKING_AFFILIATE_ID = "";
 				GOOGLE_CLIENT_ID = "17435217537-8urit8nhp2etmq9rqrko5k576ns77khm.apps.googleusercontent.com";
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Semester Wallet";
@@ -509,6 +510,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				BOOKING_AFFILIATE_ID = "";
 				GOOGLE_CLIENT_ID = "17435217537-8urit8nhp2etmq9rqrko5k576ns77khm.apps.googleusercontent.com";
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Semester Wallet";
