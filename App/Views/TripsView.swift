@@ -54,8 +54,35 @@ enum TripStyle: String, CaseIterable, Identifiable {
 
 /// Booking.com searches for a trip's dates, for one person. Prices and availability live there, not in the app;
 /// the link opens only when someone taps it.
+///
+/// With a Booking.com Affiliate Partner ID set (`BOOKING_AFFILIATE_ID` in project.yml), every link carries it as
+/// `aid`, plus a `label` saying which button was tapped, so bookings made from the app earn a commission and show up
+/// in the partner dashboard by placement. Nothing about the person is added; with no ID the links are plain.
 enum StayLinks {
-    static func search(_ query: String, checkin: String, checkout: String, style: TripStyle?) -> URL? {
+    /// Where in the app a link was tapped, sent as Booking.com's `label` to compare placements.
+    enum Placement: String {
+        case stay = "trip-stay"      // "Prices" next to a suggested stay
+        case area = "trip-area"      // "Find a room in …" for the whole area
+    }
+
+    static let affiliateID: String? = {
+        let id = (Bundle.main.object(forInfoDictionaryKey: "BookingAffiliateID") as? String)?
+            .trimmingCharacters(in: .whitespaces) ?? ""
+        // an unexpanded "$(…)" means the build setting is missing
+        return id.isEmpty || id.hasPrefix("$(") ? nil : id
+    }()
+
+    static var isAffiliate: Bool { affiliateID != nil }
+
+    /// Appended to Settings' privacy text when links earn a commission.
+    static var privacyNote: String {
+        isAffiliate
+            ? " Booking.com links carry Semester Wallet's partner ID, so if you book through one, Booking.com may pay us a commission. It costs you nothing extra, and nothing about you is added to the link."
+            : ""
+    }
+
+    static func search(_ query: String, checkin: String, checkout: String, style: TripStyle?,
+                       placement: Placement = .area) -> URL? {
         var c = URLComponents(string: "https://www.booking.com/searchresults.html")
         c?.queryItems = [
             URLQueryItem(name: "ss", value: query),
@@ -65,6 +92,10 @@ enum StayLinks {
             URLQueryItem(name: "no_rooms", value: "1"),
             URLQueryItem(name: "group_children", value: "0"),
         ]
+        if let aid = affiliateID {
+            c?.queryItems?.append(URLQueryItem(name: "aid", value: aid))
+            c?.queryItems?.append(URLQueryItem(name: "label", value: "semesterwallet-\(placement.rawValue)"))
+        }
         // shoestring: only hostels
         if style == .shoestring, let q = c?.percentEncodedQuery { c?.percentEncodedQuery = q + "&nflt=ht_id%3D203" }
         return c?.url
@@ -370,7 +401,7 @@ struct TripsView: View {
                             .font(.caption).foregroundStyle(Theme.inkSoft)
                     }
                     Spacer()
-                    if let url = StayLinks.search("\(s.name), \(r.entry.name)", checkin: checkin, checkout: checkout, style: nil) {
+                    if let url = StayLinks.search("\(s.name), \(r.entry.name)", checkin: checkin, checkout: checkout, style: nil, placement: .stay) {
                         Button("Prices") { openURL(url) }
                             .font(.footnote).foregroundStyle(Theme.accent).frame(minHeight: 44)
                             .accessibilityLabel("Check prices for \(s.name) on Booking.com")
@@ -379,13 +410,13 @@ struct TripsView: View {
                 .accessibilityElement(children: .combine)
             }
             if let url = StayLinks.search([r.stayArea, r.entry.name].compactMap { $0 }.joined(separator: ", "),
-                                          checkin: checkin, checkout: checkout, style: r.style) {
+                                          checkin: checkin, checkout: checkout, style: r.style, placement: .area) {
                 Button { openURL(url) } label: {
                     Label("\(r.style.lookFor)\(r.stayArea.map { " in \($0)" } ?? "")", systemImage: "bed.double").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(InkButtonStyle(filled: false))
             }
-            Text("\(r.stays.isEmpty ? "" : "Picked from the map, not by price. ")Prices and free beds are on Booking.com, which opens outside the app.")
+            Text("\(r.stays.isEmpty ? "" : "Picked from the map, not by price. ")Prices and free beds are on Booking.com, which opens outside the app.\(StayLinks.isAffiliate ? " If you book through these links, Semester Wallet may earn a commission. It costs you nothing extra and doesn't change what we suggest." : "")")
                 .font(.caption).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
         }
         .padding(.vertical, 6)
