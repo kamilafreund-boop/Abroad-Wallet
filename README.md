@@ -63,6 +63,25 @@ pick a home base in the part you're living in.
   Contacts permission, the app only gets the people you pick, uses their number or email to
   address the message you send, and keeps nothing.
 
+### Earning from booking links
+
+The trip planner's Booking.com links ("Prices" next to a stay, and "Find a room in …") can earn
+a commission through the [Booking.com Affiliate Partner Programme](https://www.booking.com/affiliate-program/v2/index.html).
+Once you're approved, put your partner ID in `project.yml`:
+
+```yaml
+BOOKING_AFFILIATE_ID: "1234567"
+```
+
+(or set it under the SemesterWallet target's Build Settings in Xcode), then build. Every
+Booking.com link then carries `aid=<your ID>` and a `label` naming the button
+(`semesterwallet-trip-stay` or `semesterwallet-trip-area`), so the partner dashboard shows
+which placement earns. Nothing about the person is added to the link. With the ID set, the
+trip planner says under the links that the app may earn a commission, and Settings' privacy
+text says the same; with it empty the links are plain and neither line shows. Before you
+ship, read the programme's terms on disclosure and on where links may appear, and add the
+partnership to the App Store listing's privacy answers if it changes them.
+
 ### Accounts and sync
 
 An account is Sign in with Apple or Sign in with Google (Settings › Account, or "Used it on
@@ -294,7 +313,7 @@ node pipeline/build.mjs --partial         # also build cities still downloading,
   2 treat (4★ and up, and hotels with no stars mapped). The trip planner suggests the
   neighbourhood nearest the middle of the plan and up to three stays of the chosen style near
   it, each with a Booking.com search for the trip's dates (prices and availability are never
-  in the data). To add stays to cities already fetched, run `node pipeline/fetch.mjs --stays`
+  in the data; the links can carry an affiliate ID, see *Earning from booking links*). To add stays to cities already fetched, run `node pipeline/fetch.mjs --stays`
   (it downloads only the new pieces while the cached ones are still there), then build.
 - **Neighbourhoods**: places are given the nearest neighbourhood within 3.5 km. On the phone,
   Explore › Map shades each one by its vibe (`App/Neighbourhoods.swift`): its shape is the part

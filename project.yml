@@ -44,12 +44,15 @@ targets:
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         GENERATE_INFOPLIST_FILE: YES
         ENABLE_PREVIEWS: YES
+        # your Booking.com Affiliate Partner ID ("aid"); empty sends plain links with no commission
+        BOOKING_AFFILIATE_ID: ""
         # an OAuth client ID for iOS from Google Cloud (see README › Accounts and sync); empty hides Google sign-in
         GOOGLE_CLIENT_ID: "17435217537-8urit8nhp2etmq9rqrko5k576ns77khm.apps.googleusercontent.com"
     info:
       path: App/Info.plist
       properties:
         GoogleClientID: $(GOOGLE_CLIENT_ID)
+        BookingAffiliateID: $(BOOKING_AFFILIATE_ID)
         CFBundleDisplayName: Semester Wallet
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "1"
