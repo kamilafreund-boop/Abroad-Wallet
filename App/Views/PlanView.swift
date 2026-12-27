@@ -4,6 +4,7 @@ struct PlanView: View {
     @Environment(AppStore.self) private var store
     @Environment(CityStore.self) private var cities
     @Environment(\.openPlace) private var openPlace
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showMore = false
     @State private var selectedDay: String?
     @State private var showAdd = false
@@ -11,6 +12,8 @@ struct PlanView: View {
     @State private var mood: Mood?
     @State private var moodNote = ""
     @State private var showTrips = false
+    @State private var showQuests = false
+    @State private var showEvents = false
     @State private var slowDayKey: String?
     @State private var showAllFirsts = false
     @State private var dayPace: DayPace = .full
@@ -20,6 +23,7 @@ struct PlanView: View {
     var body: some View {
         let ctx = Ctx(store, cities)
         let day = selectedDay ?? ctx.clock.todayKey
+        ScrollViewReader { scroller in
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 if let id = ctx.city?.id, InkArt.exists("cover-\(id)") {
@@ -30,27 +34,36 @@ struct PlanView: View {
                         .padding(.bottom, -8) // the drawing fades out at its foot; let "Today" sit closer
                 }
                 dayStrip(ctx, day: day)
+                shortcuts
+                if day == ctx.clock.todayKey { StartCard() }
                 if day == ctx.clock.todayKey { DailyPickCard(); Hairline() }
-                timeline(ctx, day: day)
+                timeline(ctx, day: day).id(PlanAnchor.timeline)
                 Hairline()
                 // things that only show up when they're relevant
                 if day == ctx.clock.todayKey { noticedCard(ctx) }
                 if day == ctx.clock.todayKey && showCheckIn(ctx) { checkIn(ctx); Hairline() }
-                if day >= ctx.clock.todayKey { fullDay(ctx, day: day); Hairline() }
+                if day >= ctx.clock.todayKey { fullDay(ctx, day: day).id(PlanAnchor.planMyDay); Hairline() }
                 if day == ctx.clock.todayKey { StreakStrip(); Hairline() }
-                if day == ctx.clock.todayKey { TripCard(); Hairline() }
+                // the shortcut at the top plans a new trip; this card is for one that's coming up
+                if day == ctx.clock.todayKey && store.data.trips.contains(where: { $0.endDay >= ctx.clock.todayKey }) { TripCard(); Hairline() }
                 // everything else waits behind one button, so Today stays calm
                 Button {
                     withAnimation(.calm) { showMore.toggle() }
                 } label: {
                     HStack {
-                        Text(showMore ? "Fewer ideas" : "More ideas for this week")
-                            .font(.system(.body, weight: .medium))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(showMore ? "Fewer ideas" : "More ideas").font(.system(.body, weight: .medium))
+                            if !showMore {
+                                Text("What's good now, a slow day, your firsts and weekends left")
+                                    .font(.footnote).foregroundStyle(Theme.inkSoft).multilineTextAlignment(.leading)
+                            }
+                        }
                         Spacer()
                         Image(systemName: showMore ? "chevron.up" : "chevron.down").font(.footnote)
                     }
                     .foregroundStyle(Theme.ink)
                     .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
                     .frame(minHeight: 52)
                     .contentShape(Rectangle())
                 }
@@ -58,21 +71,69 @@ struct PlanView: View {
                 .accessibilityHint(showMore ? "Hides extra ideas" : "Shows what's on now, a slow day, the season and weekends left")
                 if showMore {
                     Hairline()
-                    if day == ctx.clock.todayKey { tonight(ctx); Hairline() }
-                    slowDay(ctx)
+                    if day == ctx.clock.todayKey { tonight(ctx).id(PlanAnchor.now); Hairline() }
+                    slowDay(ctx).id(PlanAnchor.slowDay)
                     Hairline()
-                    season(ctx)
+                    season(ctx).id(PlanAnchor.firsts)
                     Hairline()
-                    weekends(ctx)
+                    weekends(ctx).id(PlanAnchor.weekends)
                 }
                 OSMCredit().padding(.horizontal, 20).padding(.vertical, 24)
             }
         }
         .scrollIndicators(.hidden)
+        .task(id: Navigator.shared.planAnchor) { await jump(to: Navigator.shared.planAnchor, scroller) }
+        }
+        .sheet(isPresented: $showQuests) { QuestsSheet() }
+        .sheet(isPresented: $showEvents) { EventsSheet() }
         .sheet(isPresented: $showAdd) { AddPlanSheet(day: day).presentationDetents([.large]) }
         .sheet(item: $memoryDraft) { JournalEditor(draft: $0) }
         .sheet(isPresented: $showTrips) { TripsView() }
         .sheet(item: $openGroup) { GroupSheet(zone: $0.zone) }
+    }
+
+    // MARK: Shortcuts, and jumps from the Menu
+
+    private var shortcuts: some View {
+        HStack(alignment: .top, spacing: 8) {
+            shortcut("Plan my day", icon: "wand.and.stars") { Navigator.shared.planAnchor = .planMyDay }
+            shortcut("Plan a trip", icon: "suitcase.rolling") { showTrips = true }
+            shortcut("Quests", icon: "flame") { showQuests = true }
+            shortcut("Events", icon: "calendar") { showEvents = true }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 14)
+        .padding(.bottom, 6)
+    }
+
+    private func shortcut(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 6) {
+                Image(systemName: icon).font(.system(size: 18)).foregroundStyle(Theme.accent).frame(height: 22)
+                Text(title).font(.caption).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
+                    .lineLimit(2).minimumScaleFactor(0.8)
+            }
+            .padding(.horizontal, 4)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, minHeight: 68, maxHeight: .infinity)
+            .background(RoundedRectangle(cornerRadius: 4).fill(Theme.paperRaised))
+            .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(Theme.rule, lineWidth: 0.75))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func jump(to anchor: PlanAnchor?, _ scroller: ScrollViewProxy) async {
+        guard let anchor else { return }
+        // "Plan my day" works on any day ahead; the rest, and past days, go back to today
+        if anchor.isExtra || (selectedDay ?? "") < Ctx(store, cities).clock.todayKey { selectedDay = nil }
+        if anchor.isExtra { showMore = true }
+        if anchor == .firsts { showAllFirsts = true }
+        // let the page lay out what was just opened before scrolling to it
+        try? await Task.sleep(nanoseconds: 250_000_000)
+        guard !Task.isCancelled else { return }
+        withAnimation(reduceMotion ? nil : .calm) { scroller.scrollTo(anchor, anchor: .top) }
+        Navigator.shared.planAnchor = nil
     }
 
     // MARK: Day strip (this week)
@@ -345,7 +406,7 @@ struct PlanView: View {
         let area = nextArea(ctx)
         return VStack(alignment: .leading, spacing: 6) {
             Text("Free \(hhmm(a))–\(hhmm(b))").font(.serif(.body)).foregroundStyle(Theme.inkSoft)
-            HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 8) {
                 if let area, !evening {
                     Button {
                         store.addPlan(PlanItem(day: day, start: a, end: min(b, a + 150), kind: .wander, title: "Wander", areaName: area.name))
@@ -390,7 +451,7 @@ struct PlanView: View {
         return SectionBlock(kicker: label, title: "Worth going to now") {
             Text(line).font(.footnote).foregroundStyle(Theme.inkSoft)
             if recs.isEmpty {
-                EmptyNote(title: "Not much is open right now.", detail: "Try Discover for tomorrow, or have an early night.")
+                EmptyNote(title: "Not much is open right now.", detail: "Try Explore for tomorrow, or have an early night.")
             }
             ForEach(recs) { r in
                 Button { openPlace(r.place) } label: { PlaceRow(place: r.place, ctx: ctx, reason: r.reason) }
@@ -526,6 +587,8 @@ struct PlanView: View {
                      areaName: city.areaName(st.place.area), note: st.slot.title, fullDay: true, slot: st.slot.rawValue)
         })
         selectedDay = day
+        // the stops land in the timeline, so show it
+        Navigator.shared.planAnchor = .timeline
     }
 
     private func swapStop(_ ctx: Ctx, _ item: PlanItem) {
@@ -590,16 +653,6 @@ struct PlanView: View {
                 }
                 .buttonStyle(InkButtonStyle())
             } else {
-                VStack(alignment: .leading, spacing: 8) {
-                    ForEach(existing) { i in
-                        HStack(spacing: 10) {
-                            Text(hhmm(i.start)).font(.serif(.footnote).monospacedDigit()).foregroundStyle(Theme.inkSoft).frame(width: 44, alignment: .leading)
-                            Text(i.title).font(.subheadline).foregroundStyle(i.done ? Theme.inkSoft : Theme.ink).strikethrough(i.done, color: Theme.inkSoft).lineLimit(1)
-                            Spacer()
-                            Text(i.note).font(.caption).foregroundStyle(Theme.inkSoft)
-                        }
-                    }
-                }
                 Text(cap.map { spend <= $0 * 1.05 ? "About \(ctx.money(spend)) a head, within \(ctx.money($0)) for \(name)." : "About \(ctx.money(spend)) a head, more than \(ctx.money($0)) for \(name). Swap a stop or drop the night out." }
                      ?? "About \(ctx.money(spend)) a head. Set a budget and the day will fit it.")
                     .font(.footnote).foregroundStyle(Theme.inkSoft)
@@ -609,7 +662,7 @@ struct PlanView: View {
                     Spacer()
                     Button("Clear") { store.data.plan.removeAll { $0.day == day && $0.fullDay == true } }.buttonStyle(QuietButtonStyle(tint: Theme.inkSoft))
                 }
-                Text("Tap ··· on a stop in the timeline to swap it, mark it done or remove it.")
+                Text("Your stops are in the timeline above. Tap ··· on one to swap it, mark it done or remove it.")
                     .font(.caption).foregroundStyle(Theme.inkSoft)
             }
             let calendarCount = Signals.shared.busy(day: day, clock: ctx.clock).count

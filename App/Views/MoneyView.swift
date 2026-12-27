@@ -8,6 +8,8 @@ struct MoneyView: View {
     @State private var showSetup = false
     @State private var showJarGoal = false
     @State private var explain = false
+    @State private var showConverter = false
+    @State private var showData = false
 
     var body: some View {
         let ctx = Ctx(store, cities)
@@ -29,22 +31,20 @@ struct MoneyView: View {
                     Hairline()
                     jar(ctx, b)
                     Hairline()
-                    howItWorks(ctx, b)
-                    Hairline()
                     semester(ctx, b)
+                    Hairline()
+                    howItWorks(ctx, b)
                     Hairline()
                 }
                 GroupMoneyCard()
                 currencyRow(ctx)
                 Hairline()
                 VStack(alignment: .leading, spacing: 0) {
-                    Button { showSetup = true } label: {
-                        HStack { Image(systemName: "slider.horizontal.3").frame(width: 24); Text("Budget, dates and currency"); Spacer(); Image(systemName: "chevron.right").font(.caption) }
-                            .font(.subheadline).foregroundStyle(Theme.ink).frame(minHeight: 48).contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
+                    link("Currency converter", icon: "arrow.left.arrow.right.circle") { showConverter = true }
                     Hairline()
-                    DataExportRows()
+                    link("Budget, dates and currency", icon: "slider.horizontal.3") { showSetup = true }
+                    Hairline()
+                    link("Export and back up", icon: "square.and.arrow.up") { showData = true }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 30)
@@ -67,6 +67,16 @@ struct MoneyView: View {
         .sheet(isPresented: $showTreat) { LogExpenseSheet(prefill: .init(fromJar: true)) }
         .sheet(isPresented: $showSetup) { BudgetSetupSheet() }
         .sheet(isPresented: $showJarGoal) { JarGoalSheet() }
+        .sheet(isPresented: $showConverter) { ConverterSheet().presentationDetents([.medium, .large]) }
+        .sheet(isPresented: $showData) { DataSheet() }
+    }
+
+    private func link(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack { Image(systemName: icon).frame(width: 24); Text(title); Spacer(); Image(systemName: "chevron.right").font(.caption) }
+                .font(.subheadline).foregroundStyle(Theme.ink).frame(minHeight: 48).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: This week

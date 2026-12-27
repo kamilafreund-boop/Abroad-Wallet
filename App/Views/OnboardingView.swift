@@ -1,48 +1,77 @@
 import SwiftUI
 
-/// Under 60 seconds: pick a city, set the budget and dates, optionally take the quiz.
+/// Who you are, your city and part of town, the budget and dates, then the taste quiz, now or later, so the first
+/// suggestions can already fit. Everything else (planning a day, friends) waits on Plan in the Get started card. Someone who'd rather look first can open an example semester.
 struct OnboardingView: View {
     @Environment(AppStore.self) private var store
     @Environment(CityStore.self) private var cities
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// Room the welcome words need at this text size; the picture takes what's left.
+    @ScaledMetric(relativeTo: .body) private var wordsRoom: CGFloat = 250
     @State private var step = 0
     @State private var cityId: String?
     @State private var start = Date()
     @State private var end = Calendar.current.date(byAdding: .weekOfYear, value: 16, to: Date()) ?? Date()
     @State private var budget = ""
+    @FocusState private var typingBudget: Bool
     @State private var home = Locale.current.currency?.identifier ?? "USD"
     @State private var budgetInHome = true
     @State private var showRestore = false
+    /// Looking around an example semester: only the city is asked for.
+    @State private var example = false
+
+    @State private var me = MyProfile()
+    /// Their part of town, and which city it's in: picking another city leaves it behind.
+    @State private var livesIn: HomePick?
+
+    /// The quiz is the last step, unless it was already taken while looking around the example.
+    private var steps: Int { store.data.profile == nil ? 4 : 3 }
 
     var body: some View {
         VStack(spacing: 0) {
-            if step > 0 && step < 3 {
+            if step > 0, step < 4 {
                 HStack {
-                    Button { step -= 1 } label: {
+                    Button { step = example ? 0 : step - 1 } label: {
                         Image(systemName: "chevron.left").font(.system(size: 16, weight: .medium)).foregroundStyle(Theme.inkSoft).frame(width: 44, height: 44)
                     }
                     .accessibilityLabel("Back")
                     Spacer()
-                    Text("\(step) of 3").font(.caption).foregroundStyle(Theme.inkSoft)
+                    Text(example ? "Example semester" : "Step \(step) of \(steps)").font(.jost(.subheadline, .regular)).foregroundStyle(Theme.inkSoft)
                     Spacer()
                     Color.clear.frame(width: 44, height: 44)
                 }
                 .padding(.horizontal, 8)
                 GeometryReader { g in
-                    Rectangle().fill(Theme.accentFill).frame(width: g.size.width * CGFloat(step) / 3, height: 1.5)
+                    Rectangle().fill(Theme.accentFill).frame(width: g.size.width * (example ? 1 : CGFloat(step) / CGFloat(steps)), height: 2)
                 }
-                .frame(height: 1.5)
+                .frame(height: 2)
+                .accessibilityHidden(true)
                 .background(Theme.rule)
             }
             switch step {
             case 0: welcome
-            case 1: CityPicker(selected: $cityId) { step = 2 }
-            case 2: budgetStep
-            default: quizOffer
+            case 1: profileStep
+            case 2: CityPicker(selected: $cityId, confirmTitle: example ? "Open the example" : "Continue", showsPicture: true,
+                               livesIn: example ? nil : $livesIn) {
+                if example { openExample() } else { step = 3 }
+            }
+            case 3: budgetStep
+            default:
+                // no way back once the app was closed: the budget is saved, and Settings can change it
+                QuizView(setup: .init(title: "Step 4 of 4", back: budget.isEmpty ? nil : { step = 3 }, done: { store.ownSetupDone() }))
             }
         }
         .paperBackground()
         .onAppear {
             if !FX.homeCurrencies.contains(home) { home = "USD" }
+            if store.quizLeftInSetup { step = 4; return }
+            // done looking at the example: its city is filled in, and the rest is theirs to say
+            if store.settingUpOwn, step == 0 {
+                cityId = store.data.settings.cityId
+                home = store.data.settings.homeCurrency
+                me = store.data.me ?? MyProfile()
+                step = me.isSet ? 2 : 1
+            }
         }
         .sheet(isPresented: $showRestore) {
             RestoreSheet().presentationDetents([.height(400), .large]).paperBackground()
@@ -51,52 +80,107 @@ struct OnboardingView: View {
 
     // MARK: Welcome
 
+    /// One picture, one line, one button. The picture is the brand's banknote: the engraved rosette with the
+    /// figure that matters inside it, over an engraved city. Everything else waits until it's useful.
     private var welcome: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Spacer(minLength: 8)
-            // shrinks to whatever room the small phones leave; the words always come first
-            InkArt(name: "art-welcome")
-                .frame(maxWidth: .infinity, maxHeight: 230, alignment: .leading)
-                .padding(.bottom, 20)
-            Kicker("Semester Wallet", color: Theme.accent)
-            Text("Make the most of your semester, not just your money.")
-                .font(.custom(BrandFont.medium, size: 38, relativeTo: .largeTitle))
-                .foregroundStyle(Theme.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 12)
-            Hairline().padding(.vertical, 24)
-            VStack(alignment: .leading, spacing: 14) {
-                point("tab-plan", "A plan for today, a slow day when you need one, and what's worth going to tonight.")
-                point("tab-discover", "The places that make a city worth living in, including the ones everyone talks about.")
-                point("tab-money", "A weekly figure that's honest, and a treat jar for what you don't spend.")
-                point("lock", "Everything stays on this phone, or in your own iCloud if you sign in. No tracking.")
+        GeometryReader { geo in
+            ScrollView {
+                VStack(spacing: 0) {
+                    Kicker("Semester Wallet", color: Theme.accent)
+                        .padding(.top, 16)
+                    if typeSize.isAccessibilitySize {
+                        // at the largest text sizes the words get the room
+                        BanknoteRosette(open: true).frame(width: 120, height: 120).padding(.vertical, 20)
+                    } else {
+                        Spacer(minLength: 12)
+                        WelcomeBanknote(width: geo.size.width, height: max(150, min(geo.size.height * 0.59, geo.size.height - wordsRoom)))
+                        Spacer(minLength: 16)
+                    }
+                    VStack(spacing: 12) {
+                        Text("Spend your semester well.")
+                            .font(.custom(BrandFont.medium, size: 36, relativeTo: .largeTitle))
+                            .tracking(-0.6)
+                            .lineSpacing(-8)
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Know what you can spend each week, and find the best of your city to spend it on.")
+                            .font(.jost(.body, .regular))
+                    }
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 28)
+                    if typeSize.isAccessibilitySize { otherWaysIn.padding(.top, 24) }
+                }
+                .frame(maxWidth: .infinity, minHeight: geo.size.height)
             }
-            Spacer()
-            Button { step = 1 } label: { Text("Begin").frame(maxWidth: .infinity) }
-                .buttonStyle(InkButtonStyle())
-            Button { showRestore = true } label: {
-                Text("Used it on another phone? Bring your semester back").font(.footnote).frame(maxWidth: .infinity)
-            }
-            .buttonStyle(QuietButtonStyle())
-            .padding(.top, 10)
-            Text("Places © OpenStreetMap contributors")
-                .font(.caption2).foregroundStyle(Theme.inkFaint).frame(maxWidth: .infinity).padding(.top, 12)
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .padding(28)
+        // the button never scrolls away, whatever the text size
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 4) {
+                Button { example = false; step = 1 } label: {
+                    Text("Set up my semester")
+                        .font(.jost(.body, .medium))
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity, minHeight: 56)
+                }
+                .buttonStyle(InkButtonStyle())
+                if !typeSize.isAccessibilitySize { otherWaysIn }
+            }
+            .padding(.horizontal, 28)
+            .padding(.top, 20)
+            .padding(.bottom, 8)
+            .background(Theme.paper)
+        }
     }
 
-    private func point(_ icon: String, _ text: String) -> some View {
-        HStack(alignment: .top, spacing: 14) {
-            // the app's own line icons where there is one (they match the tab bar), a system symbol otherwise
-            Group {
-                if InkArt.exists(icon) {
-                    Image(icon).resizable().renderingMode(.template).scaledToFit().frame(width: 18, height: 18)
-                } else {
-                    Image(systemName: icon).font(.system(size: 16))
-                }
+    private var otherWaysIn: some View {
+        VStack(spacing: 0) {
+            Text("Four quick steps. Private, with no account.")
+                .font(.jost(.subheadline, .regular)).foregroundStyle(Theme.inkSoft)
+                .multilineTextAlignment(.center)
+                .padding(.vertical, 8)
+            Button { example = true; step = 2 } label: {
+                Text("Look around an example first").font(.jost(.body, .medium)).frame(maxWidth: .infinity)
             }
-            .foregroundStyle(Theme.accent).frame(width: 22).accessibilityHidden(true)
-            Text(text).font(.subheadline).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+            .buttonStyle(QuietButtonStyle())
+            Button { showRestore = true } label: {
+                Text("Bring back a saved semester").font(.jost(.body, .regular)).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(QuietButtonStyle())
+        }
+    }
+
+    // MARK: You
+
+    /// The profile friends see in groups. Nobody has to: without a name it's simply skipped.
+    private var profileStep: some View {
+        ScrollViewReader { page in ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Kicker("Your profile")
+                    Text("Who's going?")
+                        .font(.serif(.largeTitle)).tracking(-0.5).foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Only friends you share a group with see this.")
+                        .font(.jost(.body, .regular)).foregroundStyle(Theme.inkSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                ProfileFields(draft: $me) { id in withAnimation(.calm) { page.scrollTo(id, anchor: .top) } }
+            }
+            .padding(.horizontal, 28)
+            .padding(.vertical, 20)
+        } }
+        .scrollDismissesKeyboard(.interactively)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            Button { step = 2 } label: {
+                Text(me.isSet ? "Continue" : "Skip for now").font(.jost(.body, .medium)).frame(maxWidth: .infinity, minHeight: 56)
+            }
+            .buttonStyle(InkButtonStyle(filled: me.isSet))
+            .padding(.horizontal, 28)
+            .padding(.vertical, 12)
+            .background(Theme.paper)
+            .overlay(alignment: .top) { Hairline() }
         }
     }
 
@@ -108,16 +192,83 @@ struct OnboardingView: View {
         let rate = FX.referenceRate(local: local, home: home, perEur: cities.index?.fxPerEur ?? [:])
         let total: Double? = parseAmount(budget).map { budgetInHome && home != local ? $0 / max(rate, 0.000001) : $0 }
         let days = max(1, (Calendar.current.dateComponents([.day], from: start, to: end).day ?? 0) + 1)
+        let ready = (total ?? 0) > 0
+        let perDay = (total ?? 0) / Double(days)
+        let week = MoneyFormat.string((perDay * 7).rounded(), code: local)
         return ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 8) {
                     Kicker(entry?.name ?? "Your semester")
-                    Text("Budget and dates").font(.serif(.largeTitle)).foregroundStyle(Theme.ink)
+                    Text("What can you spend?")
+                        .font(.serif(.largeTitle)).tracking(-0.5).foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("For the whole semester, not counting rent you've already paid.")
+                        .font(.jost(.body, .regular)).foregroundStyle(Theme.inkSoft)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(alignment: .center, spacing: 12) {
+                        TextField("0", text: $budget)
+                            .font(.custom(BrandFont.medium, size: 44, relativeTo: .largeTitle))
+                            .foregroundStyle(Theme.ink)
+                            .keyboardType(.decimalPad)
+                            .focused($typingBudget)
+                            .accessibilityLabel("Total budget for the semester, in \(budgetInHome ? home : local)")
+                        if home != local {
+                            Picker("Budget currency", selection: $budgetInHome) {
+                                Text(home).tag(true)
+                                Text(local).tag(false)
+                            }
+                            .pickerStyle(.segmented)
+                            .labelsHidden()
+                            .frame(width: 128)
+                        } else {
+                            Text(local).font(.jost(.title3, .regular)).foregroundStyle(Theme.inkSoft)
+                        }
+                    }
+                    .padding(.bottom, 6)
+                    .overlay(alignment: .bottom) { Rectangle().fill(Theme.accent).frame(height: 1.5).accessibilityHidden(true) }
+                    if !ready, let entry {
+                        let guess = startingBudget(entry, days: days)
+                        Button {
+                            budgetInHome = home == local
+                            budget = String(Int(guess))
+                        } label: {
+                            Text("Not sure? Start with \(MoneyFormat.string(guess, code: local))")
+                                .font(.jost(.body, .medium)).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(InkButtonStyle(filled: false))
+                        .padding(.top, 4)
+                        .accessibilityHint("A rough figure for \(entry.name). You can change it any time.")
+                    }
+                }
+                // before the picture: the dates change the weekly figure, so they have to be seen
                 VStack(spacing: 0) {
                     DatePicker("Semester starts", selection: $start, displayedComponents: .date).frame(minHeight: 50)
                     Hairline()
                     DatePicker("Semester ends", selection: $end, in: start..., displayedComponents: .date).frame(minHeight: 50)
+                    Hairline()
+                }
+                .font(.jost(.body, .regular))
+                .foregroundStyle(Theme.ink)
+                // what it comes to: the first useful thing the app tells you
+                VStack(spacing: 14) {
+                    if !typeSize.isAccessibilitySize {
+                        RosetteFigure(title: ready ? week : MoneyFormat.string(0, code: local), caption: "a week", side: 176, faint: !ready)
+                    }
+                    if ready {
+                        Text("About \(week) a week, or \(MoneyFormat.string(perDay.rounded(), code: local)) a day, for \(days) days.")
+                            .font(.jost(.body, .regular)).foregroundStyle(Theme.ink)
+                        if home != local, budgetInHome {
+                            Text("Converted at an approximate rate.")
+                                .font(.jost(.subheadline, .regular)).foregroundStyle(Theme.inkSoft)
+                        }
+                    }
+                }
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                VStack(spacing: 0) {
                     Hairline()
                     HStack {
                         Text("Home currency")
@@ -127,69 +278,145 @@ struct OnboardingView: View {
                         }
                         .labelsHidden()
                     }
-                    .frame(minHeight: 50)
+                    .frame(minHeight: 56)
                     Hairline()
                 }
-                VStack(alignment: .leading, spacing: 8) {
-                    Kicker("Total budget for the semester")
-                    HStack(alignment: .firstTextBaseline) {
-                        TextField("0", text: $budget)
-                            .font(.custom(BrandFont.medium, size: 40, relativeTo: .largeTitle))
-                            .keyboardType(.decimalPad)
-                        if home != local {
-                            Picker("", selection: $budgetInHome) {
-                                Text(home).tag(true)
-                                Text(local).tag(false)
-                            }
-                            .pickerStyle(.segmented)
-                            .frame(width: 120)
-                        } else {
-                            Text(local).foregroundStyle(Theme.inkSoft)
-                        }
-                    }
-                    .overlay(alignment: .bottom) { Hairline() }
-                    Text("What you'll spend while you're there: food, going out, transport, trips. Leave out rent if it's already paid.")
-                        .font(.footnote).foregroundStyle(Theme.inkSoft)
-                    if let total, total > 0 {
-                        let perDay = total / Double(days)
-                        Text("That's about \(MoneyFormat.string((perDay * 7).rounded(), code: local)) a week, \(MoneyFormat.string(perDay.rounded(), code: local)) a day, over \(days) days.")
-                            .font(.subheadline).foregroundStyle(Theme.ink)
-                        if home != local {
-                            Text("Converted at an approximate reference rate. You can set your own later.").font(.caption).foregroundStyle(Theme.inkSoft)
-                        }
-                    }
-                }
-                Button {
-                    guard let cityId, let city = cities.entry(cityId) else { return }
-                    let clock = CityClock(tz: TimeZone(identifier: city.tz) ?? .current)
-                    var s = store.data.settings
-                    s.cityId = cityId
-                    s.startDay = clock.dayKey(start)
-                    s.endDay = clock.dayKey(max(start, end))
-                    s.totalBudget = ((total ?? 0) * 100).rounded() / 100
-                    s.homeCurrency = home
-                    store.data.settings = s
-                    step = 3
-                } label: { Text("Continue").frame(maxWidth: .infinity) }
-                .buttonStyle(InkButtonStyle())
-                .disabled((total ?? 0) <= 0)
-                .opacity((total ?? 0) <= 0 ? 0.5 : 1)
+                .font(.jost(.body, .regular))
+                .foregroundStyle(Theme.ink)
             }
-            .padding(24)
+            .padding(.horizontal, 28)
+            .padding(.vertical, 20)
         }
         .scrollDismissesKeyboard(.interactively)
+        // always in reach, above the keyboard too
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 10) {
+                // the keyboard covers the picture, so the figure comes along while they type
+                if typingBudget, ready, !typeSize.isAccessibilitySize {
+                    Text("That's \(week) a week").font(.jost(.body, .medium)).monospacedDigit().foregroundStyle(Theme.ink)
+                }
+                Button { openOwn(total ?? 0) } label: {
+                    Text(steps == 4 ? "Continue" : "Open my semester").font(.jost(.body, .medium)).frame(maxWidth: .infinity, minHeight: 56)
+                }
+                .buttonStyle(InkButtonStyle())
+                .disabled(!ready)
+            }
+            .padding(.horizontal, 28)
+            .padding(.vertical, 12)
+            .background(Theme.paper)
+            .overlay(alignment: .top) { Hairline() }
+        }
     }
 
-    // MARK: Quiz offer
-
-    @ViewBuilder
-    private var quizOffer: some View {
-        QuizView(isOnboarding: true) { finish() }
+    private func openOwn(_ total: Double) {
+        guard let cityId, let city = cities.entry(cityId) else { return }
+        let clock = CityClock(tz: TimeZone(identifier: city.tz) ?? .current)
+        // someone who added things of their own while looking around keeps them, in the new city's currency
+        if let old = store.data.settings.cityId, old != cityId {
+            store.moveCity(to: cityId, from: cities.entry(old), to: city, perEur: cities.index?.fxPerEur ?? [:])
+        }
+        var s = store.data.settings
+        s.cityId = cityId
+        s.startDay = clock.dayKey(start)
+        s.endDay = clock.dayKey(max(start, end))
+        s.totalBudget = (total * 100).rounded() / 100
+        s.homeCurrency = home
+        if let livesIn, livesIn.cityId == cityId {
+            s.homeArea = livesIn.area
+            s.homeAt = livesIn.at
+        }
+        s.onboarded = true
+        let quizNext = store.data.profile == nil
+        if quizNext { store.quizLeftInSetup = true }
+        store.data.settings = s
+        if me.isSet {
+            store.data.me = me.trimmed
+            Groups.shared.profileChanged()
+        }
+        if quizNext { step = 4 } else { store.ownSetupDone() }
     }
 
-    private func finish() {
-        store.data.settings.onboarded = true
-        store.loadSampleWhenReady = true
+    // MARK: The example, and a first guess at a budget
+
+    /// About €120 a week at average-city prices, scaled by the city's cost level: only somewhere to start from.
+    private func startingBudget(_ city: CityEntry, days: Int) -> Double {
+        let raw = 120 * city.cost * (cities.index?.fxPerEur[city.currency] ?? 1) * Double(days) / 7
+        guard raw > 0 else { return 0 }
+        let step = pow(10, floor(log10(raw)) - 1)
+        return max(1, (raw / step).rounded() * step)
+    }
+
+    /// A made-up semester three weeks in, so there's something on every page. Clearly labelled, and gone in one tap.
+    private func openExample() {
+        guard let cityId, let city = cities.entry(cityId) else { return }
+        let clock = CityClock(tz: TimeZone(identifier: city.tz) ?? .current)
+        let from = clock.addDays(-21, to: clock.now)
+        var s = store.data.settings
+        s.cityId = cityId
+        s.startDay = clock.dayKey(from)
+        s.endDay = clock.dayKey(clock.addDays(16 * 7 - 1, to: from))
+        s.totalBudget = startingBudget(city, days: 16 * 7)
+        s.homeCurrency = home
+        s.onboarded = true
+        store.data.settings = s
+        store.openExample()
+    }
+}
+
+/// The first few things worth doing, on Plan until they're done or put away.
+struct StartCard: View {
+    @Environment(AppStore.self) private var store
+    @AppStorage(AppStore.startCardKey) private var show = false
+    @AppStorage("root.tab") private var tabRaw = AppTab.plan.rawValue
+    @State private var showQuiz = false
+
+    var body: some View {
+        let planned = store.data.plan.contains { !$0.sample }
+        let quiz = store.data.profile != nil
+        let friends = !Groups.shared.groups.isEmpty
+        if show, !store.data.hasSample, !(planned && quiz && friends) {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack {
+                    Kicker("Get started")
+                    Spacer()
+                    Button { withAnimation(.calm) { show = false } } label: {
+                        Image(systemName: "xmark").font(.footnote).foregroundStyle(Theme.inkSoft).frame(width: 44, height: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Hide Get started")
+                }
+                row("Plan today", "A whole day that fits your money, in one tap", done: planned) { Navigator.shared.planAnchor = .planMyDay }
+                Hairline()
+                row("Say what you like", "A three-minute quiz, for better suggestions", done: quiz) { showQuiz = true }
+                Hairline()
+                row("Bring your friends", "Plan together and split costs", done: friends) { tabRaw = AppTab.groups.rawValue }
+                Hairline()
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 8)
+            .sheet(isPresented: $showQuiz) { QuizView() }
+        }
+    }
+
+    private func row(_ title: String, _ detail: String, done: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: done ? "checkmark.circle.fill" : "circle").font(.system(size: 20))
+                    .foregroundStyle(done ? Theme.accent : Theme.ruleStrong)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title).font(.body).foregroundStyle(done ? Theme.inkSoft : Theme.ink)
+                    if !done { Text(detail).font(.footnote).foregroundStyle(Theme.inkSoft) }
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 4)
+                if !done { Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.inkSoft) }
+            }
+            .frame(minHeight: 56)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(done)
+        .accessibilityValue(done ? "Done" : "")
     }
 }
 
@@ -200,12 +427,18 @@ struct OnboardingView: View {
 struct CityPicker: View {
     @Binding var selected: String?
     var confirmTitle = "Continue"
+    /// Setting up: the picked city is printed in the brand's rosette, over its drawing where there is one.
+    var showsPicture = false
+    /// Setting up: also asks which part of town they live in.
+    var livesIn: Binding<HomePick?>? = nil
     var onPick: () -> Void
     @Environment(CityStore.self) private var cities
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var query = ""
     @State private var open = false
     @State private var showRequest = false
+    @State private var showAreas = false
     @FocusState private var focused: Bool
 
     private struct Match: Identifiable {
@@ -221,11 +454,14 @@ struct CityPicker: View {
     var body: some View {
         let results = matches()
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 6) {
-                Kicker("Where are you spending the semester?")
-                Text("Pick your city").font(.serif(.largeTitle)).foregroundStyle(Theme.ink)
+            VStack(alignment: .leading, spacing: 8) {
+                Kicker("Your city")
+                Text("Pick your city")
+                    .font(.serif(.largeTitle)).tracking(-0.5).foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
             }
-            .padding(.horizontal, 24).padding(.top, 16).padding(.bottom, 20)
+            .padding(.horizontal, 28).padding(.top, 24).padding(.bottom, 20)
 
             VStack(spacing: 0) {
                 field
@@ -236,26 +472,36 @@ struct CityPicker: View {
             }
             .background(Theme.paperRaised)
             .overlay(Rectangle().strokeBorder(open ? Theme.ink.opacity(0.55) : Theme.ruleStrong, lineWidth: 1))
-            .padding(.horizontal, 24)
+            .padding(.horizontal, 28)
             .padding(.bottom, open ? 12 : 0)
 
             if !open {
                 if let c = chosen {
                     Text("\(c.country) · \(c.places.formatted()) places · \(c.areas) neighbourhoods")
-                        .font(.footnote).foregroundStyle(Theme.inkSoft)
-                        .padding(.horizontal, 24).padding(.top, 10)
+                        .font(.jost(.subheadline, .regular)).foregroundStyle(Theme.inkSoft)
+                        .padding(.horizontal, 28).padding(.top, 12)
                 }
-                Button { showRequest = true } label: {
-                    Label("Don't see your city? Request it", systemImage: "plus.circle").font(.subheadline)
+                if let livesIn, let c = chosen {
+                    areaRow(c, livesIn.wrappedValue)
+                        .padding(.horizontal, 28).padding(.top, 24)
+                } else {
+                    Button { showRequest = true } label: {
+                        Label("Don't see your city? Request it", systemImage: "plus.circle").font(.jost(.body, .regular))
+                    }
+                    .buttonStyle(QuietButtonStyle())
+                    .padding(.horizontal, 28).padding(.top, 8)
                 }
-                .buttonStyle(QuietButtonStyle())
-                .padding(.horizontal, 24).padding(.top, 8)
                 Spacer(minLength: 0)
-                Button { onPick() } label: { Text(confirmTitle).frame(maxWidth: .infinity) }
-                    .buttonStyle(InkButtonStyle())
-                    .disabled(chosen == nil)
-                    .opacity(chosen == nil ? 0.5 : 1)
-                    .padding(24)
+                if showsPicture, let c = chosen, !typeSize.isAccessibilitySize {
+                    picture(c).frame(maxWidth: .infinity)
+                    Spacer(minLength: 0)
+                }
+                Button { onPick() } label: {
+                    Text(confirmTitle).font(.jost(.body, .medium)).frame(maxWidth: .infinity, minHeight: 56)
+                }
+                .buttonStyle(InkButtonStyle())
+                .disabled(chosen == nil)
+                .padding(.horizontal, 28).padding(.vertical, 20)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -276,6 +522,57 @@ struct CityPicker: View {
             focused = true
         }
         .sheet(isPresented: $showRequest) { RequestCitySheet(initial: trimmed) }
+        .sheet(isPresented: $showAreas) {
+            if let c = chosen, let livesIn { AreaPicker(city: c, picked: livesIn) }
+        }
+    }
+
+    private func areaRow(_ c: CityEntry, _ pick: HomePick?) -> some View {
+        let area = pick?.cityId == c.id ? pick?.name : nil
+        return VStack(alignment: .leading, spacing: 8) {
+            Kicker("Where you live")
+            Button { showAreas = true } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "house").font(.system(size: 15)).foregroundStyle(Theme.inkSoft).accessibilityHidden(true)
+                    Text(area ?? "Which part of town?").font(.serif(.title3)).foregroundStyle(area == nil ? Theme.inkSoft : Theme.ink)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 4)
+                    Image(systemName: "chevron.right").font(.system(size: 14, weight: .medium)).foregroundStyle(Theme.inkSoft).accessibilityHidden(true)
+                }
+                .padding(.horizontal, 14)
+                .frame(minHeight: 54)
+                .background(Theme.paperRaised)
+                .overlay(Rectangle().strokeBorder(Theme.ruleStrong, lineWidth: 1))
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(area.map { "You live in \($0). Change" } ?? "Which part of town do you live in?")
+            Text(area == nil ? "Walking times start here. Not sure yet? Add it later." : "Walking times start here.")
+                .font(.jost(.subheadline, .regular)).foregroundStyle(Theme.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// Only where there's room for it; the line under the field already says everything it does.
+    private func picture(_ c: CityEntry) -> some View {
+        let cover = "cover-\(c.id)"
+        let area = livesIn?.wrappedValue
+        let caption = area?.cityId == c.id ? area?.name ?? c.country : c.country
+        return ViewThatFits(in: .vertical) {
+            VStack(spacing: -34) {
+                RosetteFigure(title: c.name, caption: caption, side: 230)
+                if InkArt.exists(cover) { InkArt(name: cover).frame(height: 118) }
+            }
+            VStack(spacing: -26) {
+                RosetteFigure(title: c.name, caption: caption, side: 176)
+                if InkArt.exists(cover) { InkArt(name: cover).frame(height: 90) }
+            }
+            RosetteFigure(title: c.name, caption: caption, side: 150)
+            Color.clear.frame(height: 0)
+        }
+        .id(c.id)
+        .transition(.opacity)
     }
 
     // MARK: The field
@@ -284,7 +581,7 @@ struct CityPicker: View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").font(.system(size: 15)).foregroundStyle(Theme.inkSoft)
                 .accessibilityHidden(true)
-            TextField("Type a city or country", text: $query)
+            TextField("City", text: $query, prompt: Text("Type a city or country").font(.jost(.title3, .light)).foregroundStyle(Theme.inkSoft))
                 .font(.serif(.title3))
                 .foregroundStyle(Theme.ink)
                 .focused($focused)
@@ -447,6 +744,94 @@ struct CityPicker: View {
         guard chosen == nil, !trimmed.isEmpty,
               let m = matches().first(where: { $0.ready && $0.name.folded == trimmed.folded }) else { return }
         pick(m)
+    }
+}
+
+/// A part of town someone said they live in.
+struct HomePick: Equatable {
+    let cityId: String
+    let area: Int
+    let name: String
+    let at: [Double]
+}
+
+/// The city's neighbourhoods, A to Z, with a search. "Not sure yet" leaves it at the centre.
+private struct AreaPicker: View {
+    let city: CityEntry
+    @Binding var picked: HomePick?
+    @Environment(CityStore.self) private var cities
+    @Environment(\.dismiss) private var dismiss
+    @State private var areas: [HomePick] = []
+    @State private var loaded = false
+    @State private var query = ""
+
+    var body: some View {
+        let q = query.trimmingCharacters(in: .whitespaces).folded
+        let shown = q.isEmpty ? areas : areas.filter { $0.name.folded.contains(q) }
+        VStack(alignment: .leading, spacing: 0) {
+            SheetHeader(kicker: city.name, title: "Where do you live?") { dismiss() }
+            HStack(spacing: 10) {
+                Image(systemName: "magnifyingglass").font(.system(size: 15)).foregroundStyle(Theme.inkSoft).accessibilityHidden(true)
+                TextField("Search parts of town", text: $query, prompt: Text("Search parts of town").font(.jost(.body, .light)).foregroundStyle(Theme.inkSoft))
+                    .font(.serif(.body)).foregroundStyle(Theme.ink)
+                    .autocorrectionDisabled()
+                    .submitLabel(.done)
+            }
+            .padding(.horizontal, 14)
+            .frame(minHeight: 50)
+            .background(Theme.paperRaised)
+            .overlay(Rectangle().strokeBorder(Theme.ruleStrong, lineWidth: 1))
+            .padding(.horizontal, 20).padding(.vertical, 12)
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    if q.isEmpty {
+                        row("Not sure yet", detail: "Walking times start from the centre", on: picked?.cityId != city.id) { picked = nil }
+                    }
+                    ForEach(shown, id: \.area) { a in
+                        row(a.name, detail: nil, on: picked == a) { picked = a }
+                    }
+                    if loaded {
+                        Text(shown.isEmpty ? "Not on the list. Pick the closest one you know." : "Can't find yours? Pick the closest one.")
+                            .font(.jost(.subheadline, .regular)).foregroundStyle(Theme.inkSoft).padding(.vertical, 16)
+                    } else {
+                        ProgressView().frame(maxWidth: .infinity).padding(.vertical, 24)
+                    }
+                }
+                .padding(.horizontal, 20)
+            }
+            .scrollDismissesKeyboard(.immediately)
+        }
+        .paperBackground()
+        .presentationDetents([.large])
+        .task {
+            if let data = await cities.data(for: city.id) {
+                areas = data.areas.enumerated()
+                    .map { HomePick(cityId: city.id, area: $0.offset, name: $0.element.name, at: [$0.element.y, $0.element.x]) }
+                    .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+            }
+            loaded = true
+        }
+    }
+
+    private func row(_ name: String, detail: String?, on: Bool, action: @escaping () -> Void) -> some View {
+        Button { action(); dismiss() } label: {
+            VStack(spacing: 0) {
+                HStack {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(name).font(.jost(.body, .regular)).foregroundStyle(Theme.ink)
+                        if let detail { Text(detail).font(.jost(.subheadline, .regular)).foregroundStyle(Theme.inkSoft) }
+                    }
+                    .multilineTextAlignment(.leading)
+                    Spacer(minLength: 8)
+                    if on { Image(systemName: "checkmark").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.accent) }
+                }
+                .frame(minHeight: 52)
+                Hairline()
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
 

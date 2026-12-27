@@ -6,7 +6,7 @@ struct TopBar: View {
     let ctx: Ctx
     var onMoney: () -> Void
     var onYou: () -> Void
-    var onConvert: (() -> Void)? = nil
+    var onMenu: () -> Void
     /// On Plan: week dots under the week line and a rosette behind the weekly figure.
     var planMarks: Bool = false
 
@@ -48,23 +48,24 @@ struct TopBar: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("\(ctx.leftLabel) \(ctx.budget.left < 0 ? "over" : "left") this week. Opens Money.")
-            if let onConvert {
-                Button(action: onConvert) {
-                    Image(systemName: "arrow.left.arrow.right.circle")
-                        .font(.system(size: 18, weight: .regular))
-                        .foregroundStyle(Theme.inkSoft)
-                        .frame(width: 36, height: 44)
+            Button(action: onMenu) {
+                VStack(spacing: 3) {
+                    Image(systemName: "square.grid.2x2").font(.system(size: 17))
+                    Text("Menu").font(.caption2).fixedSize()
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Currency converter")
+                .foregroundStyle(Theme.ink)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Menu: every feature")
             Button(action: onYou) {
                 let me = ctx.store.data.me
                 Avatar(name: me?.name ?? "", photo: me?.photo, size: 30)
                     .frame(width: 44, height: 44)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("You: profile, groups and settings")
+            .accessibilityLabel("You: profile and settings")
         }
         .padding(.leading, 22)
         .padding(.trailing, 8)
@@ -101,6 +102,7 @@ struct TabBar: View {
             HStack(spacing: 0) {
                 ForEach(AppTab.allCases) { t in
                     let on = t == tab
+                    let news = t == .groups && Groups.shared.unseen > 0
                     Button {
                         tab = t
                     } label: {
@@ -111,6 +113,9 @@ struct TabBar: View {
                                 .renderingMode(.template)
                                 .scaledToFit()
                                 .frame(width: 22, height: 22)
+                                .overlay(alignment: .topTrailing) {
+                                    if news { Circle().fill(Theme.rose).frame(width: 8, height: 8).offset(x: 5, y: -2) }
+                                }
                                 .accessibilityHidden(true)
                             Text(t.title).font(.system(.caption, weight: on ? .semibold : .regular)).tracking(0.3)
                                 .lineLimit(1).minimumScaleFactor(0.8)
@@ -121,6 +126,7 @@ struct TabBar: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(t.title)
+                    .accessibilityValue(news ? "New from friends" : "")
                     .accessibilityAddTraits(on ? [.isSelected] : [])
                 }
             }

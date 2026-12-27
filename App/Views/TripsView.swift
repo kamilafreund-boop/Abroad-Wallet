@@ -209,7 +209,7 @@ struct TripsView: View {
             Kicker("Where to sleep")
             Picker("Where to sleep", selection: $style) {
                 Text("Best fit").tag(TripStyle?.none)
-                ForEach(TripStyle.allCases) { s in Text(s.title).tag(TripStyle?.some(s)) }
+                ForEach(TripStyle.allCases) { s in Text(s == .treat ? "Treat" : s.title).tag(TripStyle?.some(s)) }
             }
             .pickerStyle(.segmented)
             .onChange(of: style) { _, _ in if result != nil { Task { await plan(ctx) } } }

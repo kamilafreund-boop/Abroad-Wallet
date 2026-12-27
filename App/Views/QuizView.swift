@@ -3,8 +3,13 @@ import SwiftUI
 /// Fifteen questions, about three minutes. Designed to reveal real habits, not just preferences;
 /// many take up to three answers, because most people are more than one thing.
 struct QuizView: View {
-    var isOnboarding = false
-    var onDone: (() -> Void)? = nil
+    /// The last step of setting up: now or later, and either way it ends by opening the semester.
+    struct Setup {
+        let title: String
+        var back: (() -> Void)?
+        let done: () -> Void
+    }
+    var setup: Setup?
     @Environment(AppStore.self) private var store
     @Environment(CityStore.self) private var cities
     @Environment(\.dismiss) private var dismiss
@@ -35,6 +40,24 @@ struct QuizView: View {
                 GeometryReader { g in Rectangle().fill(Theme.accentFill).frame(width: g.size.width * CGFloat(q + 1) / CGFloat(count), height: 1.5) }
                     .frame(height: 1.5).background(Theme.rule)
             }
+            if let setup, q < 0 || q >= count {
+                HStack {
+                    if let back = q < 0 ? setup.back : { q = count - 1 } {
+                        Button(action: back) {
+                            Image(systemName: "chevron.left").font(.system(size: 16, weight: .medium)).foregroundStyle(Theme.inkSoft).frame(width: 44, height: 44)
+                        }
+                        .accessibilityLabel("Back")
+                    } else {
+                        Color.clear.frame(width: 44, height: 44)
+                    }
+                    Spacer()
+                    Text(setup.title).font(.jost(.subheadline, .regular)).foregroundStyle(Theme.inkSoft)
+                    Spacer()
+                    Color.clear.frame(width: 44, height: 44)
+                }
+                .padding(.horizontal, 8)
+                Rectangle().fill(Theme.accentFill).frame(height: 2).accessibilityHidden(true)
+            }
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     switch q {
@@ -61,6 +84,18 @@ struct QuizView: View {
                 // each question replaces the last outright: no cross-fade, nothing left behind
                 .id(q)
                 .transition(.identity)
+            }
+            // always in reach, however long the list; one-answer questions move on by themselves
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if [0, 3, 5, 6, 7, 8, 13, 14].contains(q) {
+                    Button { advance() } label: {
+                        Text(q == count - 1 ? "See my profile" : "Next").font(.jost(.body, .medium)).frame(maxWidth: .infinity, minHeight: 56)
+                    }
+                    .buttonStyle(InkButtonStyle())
+                    .padding(.horizontal, 24).padding(.vertical, 12)
+                    .background(Theme.paper)
+                    .overlay(alignment: .top) { Hairline() }
+                }
             }
         }
         .paperBackground()
@@ -98,16 +133,25 @@ struct QuizView: View {
     private var intro: some View {
         VStack(alignment: .leading, spacing: 18) {
             Kicker("Taste quiz", color: Theme.accent)
-            Text("Fifteen quick questions about how you actually spend your time.")
+            Text(setup == nil ? "Fifteen quick questions about how you actually spend your time." : "Now, what do you like?")
                 .font(.custom(BrandFont.medium, size: 32, relativeTo: .largeTitle)).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
-            Text("About three minutes. Pick more than one answer where it fits; the more honest you are, the better your first suggestions. After that the app learns from what you rate, save, skip, finish and spend. All of it stays on this phone.")
+            Text(setup == nil
+                 ? "About three minutes. Pick more than one answer where it fits; the more honest you are, the better your first suggestions. After that the app learns from what you rate, save, skip, finish and spend. All of it stays on this phone."
+                 : "Fifteen quick questions, about three minutes. Your answers shape your first suggestions. After that, the app learns from what you save, rate and skip.")
                 .font(.subheadline).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
             Button { q = 0 } label: { Text("Start the quiz").frame(maxWidth: .infinity) }
                 .buttonStyle(InkButtonStyle())
-            Button {
-                if isOnboarding { onDone?() } else { dismiss() }
-            } label: { Text(isOnboarding ? "Skip for now" : "Not now").frame(maxWidth: .infinity) }
-            .buttonStyle(QuietButtonStyle(tint: Theme.inkSoft))
+            if let setup {
+                Button { setup.done() } label: { Text("Do it later").frame(maxWidth: .infinity) }
+                    .buttonStyle(InkButtonStyle(filled: false))
+                Text("It'll be waiting under Get started on Plan, and in the menu.")
+                    .font(.footnote).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
+            } else {
+                Button {
+                    dismiss()
+                } label: { Text("Not now").frame(maxWidth: .infinity) }
+                .buttonStyle(QuietButtonStyle(tint: Theme.inkSoft))
+            }
         }
         .padding(.top, 40)
     }
@@ -166,8 +210,6 @@ struct QuizView: View {
                 }
                 Hairline()
             }
-            Button { advance() } label: { Text("Next").frame(maxWidth: .infinity) }
-                .buttonStyle(InkButtonStyle()).padding(.top, 20)
         }
     }
 
@@ -180,14 +222,12 @@ struct QuizView: View {
             }
             Toggle(isOn: $p.stepFree) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("I need step-free access")
+                    Text("I need step-free access").font(.body).foregroundStyle(Theme.ink)
                     Text("Favours places mapped as wheelchair accessible.").font(.caption).foregroundStyle(Theme.inkSoft)
                 }
             }
             .tint(Theme.accentFill)
             .frame(minHeight: 60)
-            Button { advance() } label: { Text("See my profile").frame(maxWidth: .infinity) }
-                .buttonStyle(InkButtonStyle()).padding(.top, 20)
         }
     }
 
@@ -206,13 +246,19 @@ struct QuizView: View {
             Kicker("Your profile", color: Theme.accent)
             Text(p.summary(currency: currency)).font(.custom(BrandFont.medium, size: 30, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(details).font(.subheadline).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+            if !details.isEmpty { Text(details).font(.subheadline).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true) }
             Text("This is just the starting point. Every rating, save, skip, finished plan and expense makes the suggestions better, all on this phone. You can retake the quiz any time from Settings.")
                 .font(.subheadline).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
             Button {
-                store.data.profile = p
-                if isOnboarding { onDone?() } else { dismiss() }
-            } label: { Text(isOnboarding ? "Open my semester" : "Save").frame(maxWidth: .infinity) }
+                if let setup {
+                    // every question skipped says nothing about them, so it isn't kept as if it did
+                    if p != TasteProfile() || !answered.isEmpty { store.data.profile = p }
+                    setup.done()
+                } else {
+                    store.data.profile = p
+                    dismiss()
+                }
+            } label: { Text(setup == nil ? "Save" : "Open my semester").frame(maxWidth: .infinity) }
             .buttonStyle(InkButtonStyle())
             Button("Retake") { q = 0 }.buttonStyle(QuietButtonStyle())
         }
