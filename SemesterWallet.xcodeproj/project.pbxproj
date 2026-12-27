@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		9F09167FCAF6B3D785B44974 /* GroupsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0578BA3130B979FA7E4E7DF6 /* GroupsView.swift */; };
 		7C65F9C8237A8878C79185D6 /* Groups.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E40138157F9B5F668FC525F /* Groups.swift */; };
+		B2F1D5E38C604F7DAE4B9C01 /* GroupNews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2F1D5E38C604F7DAE4B9C02 /* GroupNews.swift */; };
 		052F15B9B815F1A8DAAB3A3B /* Deals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 248129B117563AD8DA5FFDC6 /* Deals.swift */; };
 		0AFC90E55FC82A10487552AF /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5251A56613001C4D51D355C0 /* WidgetSnapshot.swift */; };
 		0F67D624E9BB5938A2B88822 /* PlaceData in Resources */ = {isa = PBXBuildFile; fileRef = 67C12F45E635AA77E0A7A618 /* PlaceData */; };
@@ -44,6 +45,7 @@
 		B5B408828D7FA5CF4BB1833D /* Budget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C8115A513DDAC02721EB761 /* Budget.swift */; };
 		B8DC3C0A3A61A823818E3EA8 /* ICloudStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EEF4C76D334E433B20770E1 /* ICloudStore.swift */; };
 		BDF6C9B8C9DC4D8FB3975F07 /* TripsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1275BEF577F50E3FB68EB8 /* TripsView.swift */; };
+		A1E0C4D27B5F4E6C9D3A8B01 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1E0C4D27B5F4E6C9D3A8B02 /* MenuView.swift */; };
 		C8974CDD33C140C7CCBED4A7 /* ConverterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11958BED3D7C41178D94AB7 /* ConverterView.swift */; };
 		CDC99BBC56D54B63148EFAD3 /* Money.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04955BCBABFEF207AA302270 /* Money.swift */; };
 		D22F002FBA5DBDB459AFF25D /* Signals.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5BEA00451D6C025784CDDF /* Signals.swift */; };
@@ -90,6 +92,7 @@
 /* Begin PBXFileReference section */
 		0578BA3130B979FA7E4E7DF6 /* GroupsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupsView.swift; sourceTree = "<group>"; };
 		9E40138157F9B5F668FC525F /* Groups.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Groups.swift; sourceTree = "<group>"; };
+		B2F1D5E38C604F7DAE4B9C02 /* GroupNews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupNews.swift; sourceTree = "<group>"; };
 		03CA386B28C0354CDE5A1669 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		04955BCBABFEF207AA302270 /* Money.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Money.swift; sourceTree = "<group>"; };
 		0497E2FA3D9141A486C5B156 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -130,6 +133,7 @@
 		6170CB21C47E8F8956D701B3 /* Neighbourhoods.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Neighbourhoods.swift; sourceTree = "<group>"; };
 		C5BB70E88B7EC8F858520A3B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		CA1275BEF577F50E3FB68EB8 /* TripsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripsView.swift; sourceTree = "<group>"; };
+		A1E0C4D27B5F4E6C9D3A8B02 /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
 		D66C1B81476DDB76547C79C9 /* Sync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sync.swift; sourceTree = "<group>"; };
 		DCC26F7452B260E83CD63A17 /* GoogleAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleAuth.swift; sourceTree = "<group>"; };
 		DE0E11603F986547597F7067 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -178,6 +182,7 @@
 				558348B42F950EB8FD98227F /* RecapView.swift */,
 				5B1D15DBD0F27C445E76E030 /* SettingsView.swift */,
 				CA1275BEF577F50E3FB68EB8 /* TripsView.swift */,
+				A1E0C4D27B5F4E6C9D3A8B02 /* MenuView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -197,6 +202,7 @@
 				03CA386B28C0354CDE5A1669 /* Info.plist */,
 				15B33144CB22987D54D67C95 /* Models.swift */,
 				9E40138157F9B5F668FC525F /* Groups.swift */,
+				B2F1D5E38C604F7DAE4B9C02 /* GroupNews.swift */,
 				04955BCBABFEF207AA302270 /* Money.swift */,
 				1714DC9E21A5AC5096E0AB34 /* DayPlanner.swift */,
 				BC5BEA00451D6C025784CDDF /* Signals.swift */,
@@ -386,6 +392,7 @@
 				30AA1E128F765504462E4413 /* MapViews.swift in Sources */,
 				EC5BFBDDFB1757B4359065BB /* Models.swift in Sources */,
 				7C65F9C8237A8878C79185D6 /* Groups.swift in Sources */,
+				B2F1D5E38C604F7DAE4B9C01 /* GroupNews.swift in Sources */,
 				CDC99BBC56D54B63148EFAD3 /* Money.swift in Sources */,
 				8A41AC8B8BE2920EE4601739 /* MoneyView.swift in Sources */,
 				9F7283E38689A8DE201F9B42 /* OnboardingView.swift in Sources */,
@@ -411,6 +418,7 @@
 				31B9CDDF33F4A370F975091F /* Theme.swift in Sources */,
 				F63EC8A226A24740B6CDF2F8 /* Time.swift in Sources */,
 				BDF6C9B8C9DC4D8FB3975F07 /* TripsView.swift in Sources */,
+				A1E0C4D27B5F4E6C9D3A8B01 /* MenuView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -442,6 +450,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				BOOKING_AFFILIATE_ID = "";
 				GOOGLE_CLIENT_ID = "17435217537-8urit8nhp2etmq9rqrko5k576ns77khm.apps.googleusercontent.com";
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Semester Wallet";
@@ -509,6 +518,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				BOOKING_AFFILIATE_ID = "";
 				GOOGLE_CLIENT_ID = "17435217537-8urit8nhp2etmq9rqrko5k576ns77khm.apps.googleusercontent.com";
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Semester Wallet";

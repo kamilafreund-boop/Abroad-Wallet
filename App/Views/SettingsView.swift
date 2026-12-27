@@ -2,7 +2,10 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
+/// City, budget, taste, look, account and data. On its own page, or under the profile in You.
 struct SettingsView: View {
+    /// Just the sections, for a page that brings its own header and scrolling.
+    var embedded = false
     @Environment(AppStore.self) private var store
     @Environment(CityStore.self) private var cities
     @Environment(\.dismiss) private var dismiss
@@ -13,10 +16,33 @@ struct SettingsView: View {
     @State private var convertedNote: String?
 
     var body: some View {
-        let ctx = Ctx(store, cities)
-        VStack(spacing: 0) {
-            SheetHeader(kicker: "Settings", title: "Your semester") { dismiss() }
-            ScrollView {
+        Group {
+            if embedded {
+                sections(Ctx(store, cities))
+            } else {
+                VStack(spacing: 0) {
+                    SheetHeader(kicker: "Settings", title: "Your semester") { dismiss() }
+                    ScrollView { sections(Ctx(store, cities)) }
+                }
+                .paperBackground()
+            }
+        }
+        .sheet(isPresented: $showCity) {
+            CityPicker(selected: $pickedCity, confirmTitle: "Use this city") {
+                if let id = pickedCity, id != store.data.settings.cityId {
+                    let old = store.data.settings.cityId.flatMap { cities.entry($0) }
+                    convertedNote = store.moveCity(to: id, from: old, to: cities.entry(id), perEur: cities.index?.fxPerEur ?? [:])
+                }
+                showCity = false
+            }
+            .paperBackground()
+        }
+        .sheet(isPresented: $showQuiz) { QuizView() }
+        .sheet(isPresented: $showBudget) { BudgetSetupSheet() }
+        .onAppear { pickedCity = store.data.settings.cityId }
+    }
+
+    private func sections(_ ctx: Ctx) -> some View {
                 VStack(alignment: .leading, spacing: 0) {
                     group("City") {
                         row(ctx.city?.name ?? "Choose a city", detail: "Change city", icon: "building.2") { showCity = true }
@@ -119,8 +145,8 @@ struct SettingsView: View {
                     group("Data") { DataExportRows() }
                     group("Privacy") {
                         Text(GoogleAuth.isConfigured
-                             ? "Everything you enter lives on this phone: no analytics, no tracking, and no account unless you sign in. Signed in with Apple or Google, your semester also syncs through your own iCloud, encrypted on the phone so only your devices can read it. Google only learns that you signed in, and nothing comes to us. If you make or join a group, your profile and what you add to it go to the people in that group through iCloud, encrypted so only they can read it; anyone with its invite link can join. Inviting from Contacts uses Apple's contact picker, so the app sees only the people you pick, just to address the message you send, and keeps nothing. Location is used only when you tap Show where I am on Explore's map or turn on Learn from where I go, and calendar only if you turn it on; what they show stays on this phone, even when you sync. Apart from signing in, iCloud sync and groups, a once-a-day check for the newest student deals and the street map on Explore's Map, which Apple Maps draws for the area on screen, the app makes no network requests; every city's place data ships inside it, so the rest works offline. Links out, such as Google Maps, open only when you tap them."
-                             : "Everything you enter lives on this phone: no analytics, no tracking, and no account unless you sign in. Signed in, your semester also syncs through your own iCloud, encrypted on the phone so only your devices can read it; nothing comes to us. If you make or join a group, your profile and what you add to it go to the people in that group through iCloud, encrypted so only they can read it; anyone with its invite link can join. Inviting from Contacts uses Apple's contact picker, so the app sees only the people you pick, just to address the message you send, and keeps nothing. Location is used only when you tap Show where I am on Explore's map or turn on Learn from where I go, and calendar only if you turn it on; what they show stays on this phone, even when you sync. Apart from iCloud sync and groups, a once-a-day check for the newest student deals and the street map on Explore's Map, which Apple Maps draws for the area on screen, the app makes no network requests; every city's place data ships inside it, so the rest works offline. Links out, such as Google Maps, open only when you tap them.")
+                             ? "Everything you enter lives on this phone: no analytics, no tracking, and no account unless you sign in. Signed in with Apple or Google, your semester also syncs through your own iCloud, encrypted on the phone so only your devices can read it. Google only learns that you signed in, and nothing comes to us. If you make or join a group, your profile and what you add to it go to the people in that group through iCloud, encrypted so only they can read it; anyone with its invite link can join. Inviting from Contacts uses Apple's contact picker, so the app sees only the people you pick, just to address the message you send, and keeps nothing. Location is used only when you tap Show where I am on Explore's map or turn on Learn from where I go, and calendar only if you turn it on; what they show stays on this phone, even when you sync. Apart from signing in, iCloud sync and groups, a once-a-day check for the newest student deals and the street map on Explore's Map, which Apple Maps draws for the area on screen, and the university and home town in your profile, where Apple's map search gets what you type to suggest matches, the app makes no network requests; every city's place data ships inside it, so the rest works offline. Links out, such as Google Maps or Booking.com for somewhere to sleep on a trip, open only when you tap them." + StayLinks.privacyNote
+                             : "Everything you enter lives on this phone: no analytics, no tracking, and no account unless you sign in. Signed in, your semester also syncs through your own iCloud, encrypted on the phone so only your devices can read it; nothing comes to us. If you make or join a group, your profile and what you add to it go to the people in that group through iCloud, encrypted so only they can read it; anyone with its invite link can join. Inviting from Contacts uses Apple's contact picker, so the app sees only the people you pick, just to address the message you send, and keeps nothing. Location is used only when you tap Show where I am on Explore's map or turn on Learn from where I go, and calendar only if you turn it on; what they show stays on this phone, even when you sync. Apart from iCloud sync and groups, a once-a-day check for the newest student deals and the street map on Explore's Map, which Apple Maps draws for the area on screen, and the university and home town in your profile, where Apple's map search gets what you type to suggest matches, the app makes no network requests; every city's place data ships inside it, so the rest works offline. Links out, such as Google Maps or Booking.com for somewhere to sleep on a trip, open only when you tap them." + StayLinks.privacyNote)
                             .font(.footnote).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
                             .padding(.vertical, 8)
                     }
@@ -135,22 +161,6 @@ struct SettingsView: View {
                     }
                 }
                 .padding(.bottom, 40)
-            }
-        }
-        .paperBackground()
-        .sheet(isPresented: $showCity) {
-            CityPicker(selected: $pickedCity, confirmTitle: "Use this city") {
-                if let id = pickedCity, id != store.data.settings.cityId {
-                    let old = store.data.settings.cityId.flatMap { cities.entry($0) }
-                    convertedNote = store.moveCity(to: id, from: old, to: cities.entry(id), perEur: cities.index?.fxPerEur ?? [:])
-                }
-                showCity = false
-            }
-            .paperBackground()
-        }
-        .sheet(isPresented: $showQuiz) { QuizView(isOnboarding: false) }
-        .sheet(isPresented: $showBudget) { BudgetSetupSheet() }
-        .onAppear { pickedCity = store.data.settings.cityId }
     }
 
     private func group<C: View>(_ title: String, @ViewBuilder _ content: () -> C) -> some View {
@@ -178,6 +188,18 @@ struct SettingsView: View {
 }
 
 // MARK: - Backup, restore and exports
+
+/// Opened from Money; the same rows are in Settings.
+struct DataSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        VStack(spacing: 0) {
+            SheetHeader(kicker: "Your data", title: "Export and back up") { dismiss() }
+            ScrollView { DataExportRows().padding(.horizontal, 20).padding(.bottom, 30) }
+        }
+        .paperBackground()
+    }
+}
 
 struct DataExportRows: View {
     @Environment(AppStore.self) private var store
@@ -235,8 +257,8 @@ struct DataExportRows: View {
             }
         } message: { Text(Sync.shared.isSignedIn ? "Your current data here and in iCloud will be replaced by the backup." : "Your current data will be replaced by the backup.") }
         .confirmationDialog("Clear the sample semester?", isPresented: $confirmClear, titleVisibility: .visible) {
-            Button("Start with my own") { store.clearSamples() }
-        } message: { Text("Removes the sample places, memories, spending and jar deposits. Your settings and quiz stay.") }
+            Button("Start with my own") { store.startOwn() }
+        } message: { Text("Removes the made-up places, memories, spending and jar deposits. Your own places, plans and spending stay.") }
         .confirmationDialog(Sync.shared.isSignedIn ? "Erase everything on this phone and in iCloud?" : "Erase everything on this phone?", isPresented: $confirmErase, titleVisibility: .visible) {
             Button("Erase everything", role: .destructive) {
                 if Sync.shared.isSignedIn {

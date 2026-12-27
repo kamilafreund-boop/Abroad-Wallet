@@ -1,40 +1,40 @@
 import SwiftUI
 
 enum DiscoverSegment: String, CaseIterable, Identifiable {
-    case forYou, map, loved, deals, goingOut, mine, browse, scene, events
+    case forYou, browse, map, deals, mine, loved, scene, goingOut
     var id: String { rawValue }
     var title: String {
         switch self {
         case .forYou: return "For you"
         case .map: return "Map"
         case .mine: return "My places"
-        case .loved: return "Favourites"
+        case .loved: return "Student favourites"
         case .browse: return "Browse"
-        case .deals: return "Free & deals"
+        case .deals: return "Deals"
         case .scene: return "The scene"
         case .goingOut: return "Going out"
-        case .events: return "Events"
         }
     }
 }
 
 extension DiscoverSegment {
-    /// The tabs always on show; the rest sit under "More".
-    static let main: [DiscoverSegment] = [.forYou, .map, .loved, .deals, .goingOut, .mine]
-    static let more: [DiscoverSegment] = [.browse, .scene, .events]
+    /// The tabs across the top of Explore.
+    static let main: [DiscoverSegment] = [.forYou, .browse, .map, .deals, .mine]
+    /// Ways to browse, picked at the top of the Browse tab.
+    static let collections: [DiscoverSegment] = [.browse, .loved, .goingOut, .scene]
+    /// The tab this one is shown under.
+    var tab: DiscoverSegment { Self.collections.contains(self) ? .browse : self }
 }
 
 enum BrowseFilter: Hashable {
-    case all, scene, goingOut, category(PlaceCategory)
+    case all, category(PlaceCategory)
     var title: String {
         switch self {
         case .all: return "All"
-        case .scene: return "The scene"
-        case .goingOut: return "Going out"
         case .category(let c): return c.title
         }
     }
-    static var chips: [BrowseFilter] { [.all, .scene, .goingOut] + PlaceCategory.allCases.map { .category($0) } }
+    static var chips: [BrowseFilter] { [.all] + PlaceCategory.allCases.map { .category($0) } }
 }
 
 enum PriceFilter: Hashable {
@@ -87,7 +87,6 @@ struct DiscoverView: View {
     @State private var goingOut: GoingOutFilter?
     @State private var nightArea: Int?
     @State private var showQuiz = false
-    @State private var showEvent = false
     @State private var limit = 60
 
     private var segment: DiscoverSegment { DiscoverSegment(rawValue: segmentRaw) ?? .forYou }
@@ -124,6 +123,7 @@ struct DiscoverView: View {
                     } else if query.trimmingCharacters(in: .whitespaces).count >= 2 {
                         searchResults(ctx)
                     } else {
+                        if segment.tab == .browse { collectionBar }
                         switch segment {
                         case .forYou: forYou(ctx)
                         case .loved: lovedView(ctx)
@@ -131,7 +131,6 @@ struct DiscoverView: View {
                         case .deals: DealsSection()
                         case .scene: scene(ctx)
                         case .goingOut: goingOutView(ctx)
-                        case .events: events(ctx)
                         case .mine, .map: EmptyView()
                         }
                     }
@@ -142,8 +141,7 @@ struct DiscoverView: View {
             .scrollIndicators(.hidden)
             }
         }
-        .sheet(isPresented: $showQuiz) { QuizView(isOnboarding: false) }
-        .sheet(isPresented: $showEvent) { EventEditor() }
+        .sheet(isPresented: $showQuiz) { QuizView() }
         .onChange(of: segmentRaw) { _, _ in limit = 60 }
     }
 
@@ -152,7 +150,7 @@ struct DiscoverView: View {
     private func searchBar(_ ctx: Ctx) -> some View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").foregroundStyle(Theme.inkSoft)
-            TextField("Search places, kinds, neighbourhoods", text: $query)
+            TextField("Search places or areas", text: $query)
                 .font(.subheadline)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -189,7 +187,7 @@ struct DiscoverView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 22) {
                 ForEach(DiscoverSegment.main) { s in
-                    let on = s == segment
+                    let on = s == segment.tab
                     Button { segmentRaw = s.rawValue } label: {
                         VStack(spacing: 6) {
                             Text(s.title).font(.system(.subheadline, weight: on ? .semibold : .regular))
@@ -202,27 +200,21 @@ struct DiscoverView: View {
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(on ? .isSelected : [])
                 }
-                Menu {
-                    ForEach(DiscoverSegment.more) { s in
-                        Button(s.title) { segmentRaw = s.rawValue }
-                    }
-                } label: {
-                    VStack(spacing: 6) {
-                        HStack(spacing: 3) {
-                            Text(DiscoverSegment.more.contains(segment) ? segment.title : "More")
-                            Image(systemName: "chevron.down").font(.caption2)
-                        }
-                        .font(.system(.subheadline, weight: DiscoverSegment.more.contains(segment) ? .semibold : .regular))
-                        .foregroundStyle(DiscoverSegment.more.contains(segment) ? Theme.ink : Theme.inkSoft)
-                        Rectangle().fill(DiscoverSegment.more.contains(segment) ? Theme.accentFill : Color.clear).frame(height: 1.5)
-                    }
-                    .frame(minHeight: 44)
-                    .fixedSize()
-                }
-                .accessibilityLabel("More: browse everything, the scene, events")
             }
             .padding(.horizontal, 20)
         }
+    }
+
+    /// Everything, or one of the hand-picked collections.
+    private var collectionBar: some View {
+        FlowLayout(spacing: 8) {
+            ForEach(DiscoverSegment.collections) { s in
+                Chip(title: s == .browse ? "Everything" : s == .loved ? "Favourites" : s.title, selected: segment == s) { segmentRaw = s.rawValue }
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 8)
     }
 
     @ViewBuilder
@@ -334,8 +326,6 @@ struct DiscoverView: View {
     private func filterTest(_ p: Place) -> Bool {
         switch filter {
         case .all: return true
-        case .scene: return p.scene
-        case .goingOut: return p.isGoingOut
         case .category(let c): return p.category == c
         }
     }
@@ -452,7 +442,7 @@ struct DiscoverView: View {
         .padding(20)
         Hairline()
         if all.isEmpty {
-            EmptyNote(title: "No student favourites for \(ctx.city?.name ?? "this place") yet.", detail: "Smaller destinations get them next. For now, try The scene.").padding(.horizontal, 20)
+            EmptyNote(title: "No student favourites for \(ctx.city?.name ?? "this place") yet.", detail: "Smaller destinations get them next. For now, try Everything.").padding(.horizontal, 20)
         }
         placeList(list, ctx)
     }
@@ -513,15 +503,29 @@ struct DiscoverView: View {
         Hairline()
         placeList(list, ctx)
     }
+}
 
-    // MARK: Events (the program's own, entered by the user)
+/// The program's own events, entered by the user. Opened from Plan and the Menu.
+struct EventsSheet: View {
+    @Environment(AppStore.self) private var store
+    @Environment(CityStore.self) private var cities
+    @Environment(\.dismiss) private var dismiss
+    @State private var showEvent = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            SheetHeader(kicker: "Plan", title: "Program events") { dismiss() }
+            ScrollView { VStack(alignment: .leading, spacing: 0) { events(Ctx(store, cities)) } }
+        }
+        .paperBackground()
+        .sheet(isPresented: $showEvent) { EventEditor() }
+    }
 
     @ViewBuilder
     private func events(_ ctx: Ctx) -> some View {
         let list = store.data.events.filter { $0.day >= ctx.clock.todayKey }.sorted { ($0.day, $0.start) < ($1.day, $1.start) }
         VStack(alignment: .leading, spacing: 8) {
-            Kicker("Program events")
-            Text("Your program's own events: orientation, trips, dinners. Add them here and they show up on your plan.")
+            Text("Orientation, trips, dinners. Add them here and they show up on your plan.")
                 .font(.footnote).foregroundStyle(Theme.inkSoft)
             Button { showEvent = true } label: { Label("Add an event", systemImage: "plus").frame(maxWidth: .infinity) }
                 .buttonStyle(InkButtonStyle(filled: false))

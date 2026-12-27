@@ -1,4 +1,5 @@
 import ContactsUI
+import MapKit
 import MessageUI
 import PhotosUI
 import SwiftUI
@@ -62,13 +63,12 @@ struct AvatarStack: View {
 
 // MARK: - You
 
-/// Opened from your picture in the top bar: your profile, a way to your groups, and Settings.
+/// Opened from your picture in the top bar: your profile, a way to your groups, and every setting.
 struct YouView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @AppStorage("root.tab") private var tabRaw = AppTab.plan.rawValue
     @State private var editing = false
-    @State private var showSettings = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -81,17 +81,14 @@ struct YouView: View {
                         tabRaw = AppTab.groups.rawValue
                         dismiss()
                     }
-                    Hairline().padding(.horizontal, 20)
-                    row("Settings", detail: "City, budget, taste, look, account and data", icon: "slider.horizontal.3") {
-                        showSettings = true
-                    }
+                    Hairline()
+                    SettingsView(embedded: true)
                 }
                 .padding(.bottom, 30)
             }
         }
         .paperBackground()
         .sheet(isPresented: $editing) { ProfileEditor() }
-        .sheet(isPresented: $showSettings) { SettingsView() }
     }
 
     private var groupsLine: String {
@@ -172,7 +169,11 @@ struct GroupsTab: View {
         } message: {
             Text("Then invite friends from Contacts or with a link.")
         }
-        .task { await Groups.shared.sync() }
+        .task {
+            await Groups.shared.refreshAlerts()
+            await Groups.shared.sync()
+            await Groups.shared.watch()
+        }
     }
 
     private var groups: some View {
@@ -195,6 +196,7 @@ struct GroupsTab: View {
                     Hairline()
                 }
             }
+            if !all.isEmpty { GroupAlertsRow() }
             Button { startNew() } label: { Label("New group", systemImage: "plus").frame(maxWidth: .infinity) }
                 .buttonStyle(InkButtonStyle(filled: all.isEmpty))
             if let problem { Text(problem).font(.caption).foregroundStyle(Theme.rose).fixedSize(horizontal: false, vertical: true) }
@@ -261,6 +263,34 @@ struct GroupsTab: View {
     }
 }
 
+/// Turning on notifications for what friends add, asked for only once there's a group.
+struct GroupAlertsRow: View {
+    var body: some View {
+        switch Groups.shared.alerts {
+        case .unknown:
+            EmptyView()
+        case .ask:
+            HStack(spacing: 12) {
+                Image(systemName: "bell").foregroundStyle(Theme.accent).frame(width: 24)
+                Text("Hear about it when friends add plans or costs").font(.subheadline).foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                Button("Turn on") { Task { await Groups.shared.setAlerts(true) } }.buttonStyle(QuietButtonStyle())
+            }
+            .frame(minHeight: 52)
+        case .on, .off:
+            Toggle(isOn: Binding(get: { Groups.shared.alerts == .on }, set: { on in Task { await Groups.shared.setAlerts(on) } })) {
+                Text("Notify me when friends add something").font(.subheadline).foregroundStyle(Theme.ink)
+            }
+            .tint(Theme.accentFill)
+            .frame(minHeight: 52)
+        case .blocked:
+            Label("Notifications are off for Semester Wallet. Turn them on in the Settings app to hear when friends add something.", systemImage: "bell.slash")
+                .font(.caption).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
 struct GroupStatusNote: View {
     var body: some View {
         switch Groups.shared.status {
@@ -290,8 +320,16 @@ struct GroupRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(group.name).font(.serif(.body, weight: .medium)).foregroundStyle(Theme.ink)
                 Text(summary).font(.footnote).foregroundStyle(Theme.inkSoft)
+                if group.unseen > 0, let latest = group.news?.first {
+                    Text(latest.text).font(.footnote).foregroundStyle(Theme.accent).lineLimit(2)
+                }
             }
+            .padding(.vertical, 8)
             Spacer(minLength: 4)
+            if group.unseen > 0 {
+                Text("\(group.unseen) new").font(.caption.weight(.semibold)).foregroundStyle(Theme.paper)
+                    .padding(.horizontal, 8).padding(.vertical, 3).background(Capsule().fill(Theme.accentFill))
+            }
             Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.inkSoft)
         }
         .frame(minHeight: 60)
@@ -317,28 +355,13 @@ struct ProfileEditor: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var draft = MyProfile()
-    @State private var pick: PhotosPickerItem?
 
     var body: some View {
         VStack(spacing: 0) {
             SheetHeader(kicker: "Profile", title: "What your groups see") { dismiss() }
-            ScrollView {
+            ScrollViewReader { page in ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    HStack(spacing: 16) {
-                        Avatar(name: draft.name, photo: draft.photo, size: 84)
-                        VStack(alignment: .leading, spacing: 0) {
-                            PhotosPicker(selection: $pick, matching: .images) {
-                                Text(draft.photo == nil ? "Add a photo" : "Change photo")
-                            }
-                            .buttonStyle(QuietButtonStyle())
-                            if draft.photo != nil {
-                                Button("Remove photo") { draft.photo = nil }.buttonStyle(QuietButtonStyle(tint: Theme.inkSoft))
-                            }
-                        }
-                    }
-                    field("Name", prompt: "What friends call you", text: $draft.name)
-                    field("University", prompt: "Your home university", text: $draft.university)
-                    field("From", prompt: "Your home town or country", text: $draft.home)
+                    ProfileFields(draft: $draft) { id in withAnimation(.calm) { page.scrollTo(id, anchor: .top) } }
                     Button { save() } label: { Text("Save").frame(maxWidth: .infinity) }
                         .buttonStyle(InkButtonStyle())
                         .disabled(!draft.isSet)
@@ -346,10 +369,48 @@ struct ProfileEditor: View {
                         .font(.caption).foregroundStyle(Theme.inkSoft).fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(20)
-            }
+            } }
         }
         .paperBackground()
         .onAppear { draft = store.data.me ?? MyProfile() }
+    }
+
+    private func save() {
+        store.data.me = draft.trimmed
+        Groups.shared.profileChanged()
+        dismiss()
+    }
+}
+
+/// Photo, name, university and home town: used in the profile page and while setting up.
+struct ProfileFields: View {
+    static let university = "profile.university"
+    static let homeTown = "profile.homeTown"
+    @Binding var draft: MyProfile
+    /// The page scrolls this into view: the matches drop down where the keyboard would cover them.
+    var reveal: (String) -> Void
+    @State private var pick: PhotosPickerItem?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(spacing: 16) {
+                Avatar(name: draft.name, photo: draft.photo, size: 84)
+                VStack(alignment: .leading, spacing: 0) {
+                    PhotosPicker(selection: $pick, matching: .images) {
+                        Text(draft.photo == nil ? "Add a photo" : "Change photo").font(.jost(.body, .medium))
+                    }
+                    .buttonStyle(QuietButtonStyle())
+                    if draft.photo != nil {
+                        Button("Remove photo") { draft.photo = nil; pick = nil }.buttonStyle(QuietButtonStyle(tint: Theme.inkSoft))
+                    }
+                }
+            }
+            field("Name", prompt: "What friends call you", text: $draft.name).textContentType(.givenName)
+            SuggestField("University", prompt: "Your home university", kind: .university, text: $draft.university) { reveal(Self.university) }
+                .id(Self.university)
+            SuggestField("Home town", prompt: "Where you're from", kind: .town, text: $draft.home) { reveal(Self.homeTown) }
+                .id(Self.homeTown)
+        }
         .onChange(of: pick) { _, item in
             guard let item else { return }
             Task {
@@ -363,21 +424,212 @@ struct ProfileEditor: View {
     private func field(_ label: String, prompt: String, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Kicker(label)
-            TextField(prompt, text: text)
+            TextField(label, text: text, prompt: Text(prompt).font(.jost(.title3, .light)).foregroundStyle(Theme.inkSoft))
                 .font(.serif(.title3))
+                .foregroundStyle(Theme.ink)
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.words)
+                .submitLabel(.done)
+                .accessibilityLabel(label)
                 .padding(.vertical, 8)
-                .overlay(alignment: .bottom) { Hairline() }
+                .overlay(alignment: .bottom) { Hairline(color: Theme.ruleStrong) }
+        }
+    }
+}
+
+// MARK: - Home town and university, anywhere in the world
+
+/// Real places that match what's typed, from Apple's map search: towns with their region and country
+/// ("Lyon, France"), or universities. Only what's typed in the field is sent. Offline there are simply
+/// no suggestions.
+@Observable
+final class ProfileSearch: NSObject, MKLocalSearchCompleterDelegate {
+    enum Kind { case town, university }
+    struct Match: Identifiable, Hashable {
+        let name: String
+        let rest: String
+        /// What goes in the field: a town with its country, a university by name alone.
+        let value: String
+        var id: String { name + "|" + rest }
+    }
+
+    private(set) var matches: [Match] = []
+    @ObservationIgnored private let kind: Kind
+    @ObservationIgnored private let completer = MKLocalSearchCompleter()
+    /// Universities are searched a second time with "university of" added, so "melbourne" is enough.
+    @ObservationIgnored private let wider = MKLocalSearchCompleter()
+
+    init(_ kind: Kind) {
+        self.kind = kind
+        super.init()
+        for c in [completer, wider] {
+            c.delegate = self
+            c.region = MKCoordinateRegion(.world)
+            switch kind {
+            case .town:
+                c.resultTypes = .address
+                if #available(iOS 18.0, *) {
+                    c.addressFilter = MKAddressFilter(including: [.locality, .administrativeArea, .country])
+                }
+            case .university:
+                c.resultTypes = .pointOfInterest
+                c.pointOfInterestFilter = MKPointOfInterestFilter(including: [.university])
+            }
         }
     }
 
-    private func save() {
-        var p = draft
-        p.name = p.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        p.university = p.university.trimmingCharacters(in: .whitespacesAndNewlines)
-        p.home = p.home.trimmingCharacters(in: .whitespacesAndNewlines)
-        store.data.me = p
-        Groups.shared.profileChanged()
-        dismiss()
+    func search(_ text: String) {
+        let q = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard q.count >= 2 else { clear(); return }
+        completer.queryFragment = q
+        guard kind == .university else { return }
+        if q.folded.contains("univ") { wider.queryFragment = "" } else { wider.queryFragment = "university of " + q }
+    }
+
+    func clear() {
+        completer.cancel()
+        wider.cancel()
+        matches = []
+    }
+
+    func completerDidUpdateResults(_ completer: MKLocalSearchCompleter) { update() }
+    func completer(_ completer: MKLocalSearchCompleter, didFailWithError error: Error) { update() }
+
+    private func update() {
+        let found: [Match]
+        switch kind {
+        case .town: found = Self.towns(completer.results.map { ($0.title, $0.subtitle) })
+        case .university:
+            let more = wider.queryFragment.isEmpty ? [] : wider.results
+            found = Self.universities((completer.results + more).map { ($0.title, $0.subtitle) })
+        }
+        matches = Array(found.prefix(4))
+    }
+
+    static func towns(_ results: [(title: String, subtitle: String)]) -> [Match] {
+        var seen = Set<String>()
+        return results
+            // iOS 17 can't ask for towns only: numbers mean an address, and a long second line a street in a town
+            .filter { !$0.title.contains(where: \.isNumber) && $0.subtitle.filter { $0 == "," }.count < 2 }
+            .map { r in
+                let full = r.subtitle.isEmpty ? r.title : "\(r.title), \(r.subtitle)"
+                let parts = full.components(separatedBy: ", ")
+                return Match(name: parts[0], rest: parts.dropFirst().joined(separator: ", "), value: full)
+            }
+            .filter { seen.insert($0.value).inserted }
+    }
+
+    /// The universities themselves, without their law schools, libraries and second campuses.
+    static func universities(_ results: [(title: String, subtitle: String)]) -> [Match] {
+        // the same address can come back under its name in other languages: the English one wins
+        var english: [String: String] = [:]
+        for r in results where r.title.folded.contains("university") && english[r.subtitle] == nil { english[r.subtitle] = r.title }
+        let all = results.map { r -> Match in
+            let known = r.subtitle.contains(where: \.isNumber) ? english[r.subtitle] : nil
+            var name = r.title.folded.contains("university") ? r.title : known ?? r.title
+            // "… - Setagaya Campus" is the university, but "Wisconsin - Madison" keeps its city
+            if let dash = name.range(of: " - "), isPart(String(name[dash.upperBound...])) { name = String(name[..<dash.lowerBound]) }
+            return Match(name: name, rest: town(in: r.subtitle), value: name)
+        }
+        let names = Set(all.map(\.name.folded))
+        var kept: [Match] = []
+        for m in all {
+            let n = m.name.folded
+            if ["librar", "bibliot"].contains(where: n.contains) { continue }
+            if names.contains(where: { n.hasPrefix($0 + " ") && isPart(String(n.dropFirst($0.count))) }) { continue }
+            if kept.contains(where: { $0.name.folded == n && (m.rest.isEmpty || $0.rest.isEmpty || $0.rest == m.rest || (n.contains("universit") && country($0) == country(m))) }) { continue }
+            kept.append(m)
+        }
+        return kept
+    }
+
+    private static func country(_ m: Match) -> String { m.rest.components(separatedBy: ", ").last ?? "" }
+
+    private static func isPart(_ s: String) -> Bool {
+        ["campus", "school", " hall", "facult", "facolt", "fakult", "department", "college of", "institut", "hospital", "museum", "centre", "center"]
+            .contains(where: s.folded.contains)
+    }
+
+    /// "410 Westhampton Way, Richmond, VA 23173, United States" → "Richmond, VA, United States".
+    /// A street on its own says nothing useful, so it's left out.
+    private static func town(in address: String) -> String {
+        var parts = address.components(separatedBy: ",").map { part in
+            part.split(separator: " ").filter { !$0.contains(where: \.isNumber) && $0.lowercased() != "s/n" }.joined(separator: " ")
+        }.filter { !$0.isEmpty }
+        if parts.count > 2 { parts.removeFirst() }
+        return parts.count < 2 ? "" : parts.suffix(3).joined(separator: ", ")
+    }
+}
+
+/// Type and the matches drop down beneath. Anything typed is kept, so nobody's stuck without a match.
+private struct SuggestField: View {
+    let label: String
+    let prompt: String
+    @Binding var text: String
+    var onOpen: () -> Void
+    @State private var search: ProfileSearch
+    @State private var picked: String?
+    @FocusState private var focused: Bool
+
+    init(_ label: String, prompt: String, kind: ProfileSearch.Kind, text: Binding<String>, onOpen: @escaping () -> Void) {
+        self.label = label
+        self.prompt = prompt
+        _text = text
+        self.onOpen = onOpen
+        _search = State(initialValue: ProfileSearch(kind))
+    }
+
+    var body: some View {
+        let open = focused && text != picked && !search.matches.isEmpty
+        VStack(alignment: .leading, spacing: 2) {
+            Kicker(label)
+            TextField(label, text: $text, prompt: Text(prompt).font(.jost(.title3, .light)).foregroundStyle(Theme.inkSoft))
+                .font(.serif(.title3))
+                .foregroundStyle(Theme.ink)
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.words)
+                .submitLabel(.done)
+                .focused($focused)
+                .accessibilityLabel(label)
+                .accessibilityHint("Type to search. Matches appear below.")
+                .padding(.vertical, 8)
+                .overlay(alignment: .bottom) { Hairline(color: open ? Theme.accent : Theme.ruleStrong) }
+                .onSubmit { if open, let m = search.matches.first, m.name.folded.hasPrefix(text.folded) { pick(m) } }
+            if open {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(search.matches) { m in
+                        Button { pick(m) } label: { row(m) }.buttonStyle(.plain)
+                        if m != search.matches.last { Hairline().padding(.leading, 14) }
+                    }
+                }
+                .background(Theme.paperRaised)
+                .overlay(Rectangle().strokeBorder(Theme.ruleStrong, lineWidth: 1))
+            }
+        }
+        .onChange(of: text) { _, now in
+            if focused, now != picked { search.search(now) }
+        }
+        .onChange(of: focused) { _, on in if !on { search.clear() } }
+        .onChange(of: search.matches) { _, now in if !now.isEmpty { onOpen() } }
+    }
+
+    private func row(_ m: ProfileSearch.Match) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(m.name).font(.jost(.body, .medium)).foregroundStyle(Theme.ink)
+            if !m.rest.isEmpty { Text(m.rest).font(.jost(.subheadline, .regular)).foregroundStyle(Theme.inkSoft) }
+        }
+        .multilineTextAlignment(.leading)
+        .padding(.horizontal, 14).padding(.vertical, 6)
+        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    }
+
+    private func pick(_ m: ProfileSearch.Match) {
+        picked = m.value
+        text = m.value
+        focused = false
+        search.clear()
     }
 }
 
@@ -399,6 +651,7 @@ struct GroupView: View {
     @State private var settling: Transfer?
     @State private var renaming = false
     @State private var newName = ""
+    @State private var editingProfile = false
 
     private struct Invite: Identifiable {
         let url: URL
@@ -412,6 +665,7 @@ struct GroupView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     header(g)
+                    latest(g)
                     Picker("Show", selection: $tab) {
                         Text("Plans").tag(0)
                         Text("Costs").tag(1)
@@ -436,6 +690,13 @@ struct GroupView: View {
             .navigationTitle(g.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(.visible, for: .navigationBar)
+            // seen once it's been on screen a moment
+            .task(id: g.unseen) {
+                guard g.unseen > 0 else { return }
+                try? await Task.sleep(nanoseconds: 3_000_000_000)
+                if !Task.isCancelled { Groups.shared.markSeen(zone) }
+            }
+            .sheet(isPresented: $editingProfile) { ProfileEditor() }
             .sheet(isPresented: $addingPlan) { AddPlanSheet(day: ctx.clock.todayKey, group: zone).presentationDetents([.large]) }
             .sheet(isPresented: $addingCost) { GroupCostSheet(zone: zone) }
             .sheet(item: $invite) { ActivityView(items: [$0.text, $0.url]).presentationDetents([.medium, .large]) }
@@ -452,6 +713,29 @@ struct GroupView: View {
                 .padding(20)
                 .frame(maxHeight: .infinity, alignment: .top)
                 .paperBackground()
+        }
+    }
+
+    // MARK: what's new
+
+    @ViewBuilder
+    private func latest(_ g: GroupState) -> some View {
+        let news = (g.news ?? []).prefix(3)
+        if !news.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Kicker("Latest")
+                ForEach(news) { n in
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Circle().fill(n.seen ? Color.clear : Theme.accentFill).frame(width: 6, height: 6).accessibilityHidden(true)
+                        Text(n.text).font(.subheadline).foregroundStyle(Theme.ink).fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 8)
+                        Text(n.date, format: .relative(presentation: .named, unitsStyle: .narrow)).font(.caption).foregroundStyle(Theme.inkSoft)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 18)
         }
     }
 
@@ -480,6 +764,12 @@ struct GroupView: View {
             }
             if let problem { Text(problem).font(.caption).foregroundStyle(Theme.rose).fixedSize(horizontal: false, vertical: true) }
             GroupStatusNote()
+            if store.data.me?.isSet != true {
+                Button { editingProfile = true } label: {
+                    Label("Add your name so friends know it's you", systemImage: "person.crop.circle").font(.subheadline)
+                }
+                .buttonStyle(QuietButtonStyle())
+            }
             if waiting > 0, Groups.shared.status != .syncing {
                 Text("\(waiting) change\(waiting == 1 ? "" : "s") waiting to sync.").font(.caption).foregroundStyle(Theme.inkSoft)
             }
@@ -804,6 +1094,7 @@ struct GroupSheet: View {
                     ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } }
                 }
         }
+        .task { await Groups.shared.watch() }
         .environment(\.openPlace, OpenPlaceAction { opened = PlaceRef(place: $0) })
         .sheet(item: $opened) { ref in
             PlaceDetailView(place: ref.place)

@@ -79,7 +79,7 @@ enum Deals {
               let fresh = try? JSONDecoder().decode(DealsFile.self, from: result.0),
               !fresh.places.isEmpty else { return }
         UserDefaults.standard.set(Date(), forKey: key)
-        if let current = file, fresh.verified < current.verified { return }
+        if let current = await MainActor.run(body: { file }), fresh.verified < current.verified { return }
         try? FileManager.default.createDirectory(at: cacheURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? result.0.write(to: cacheURL, options: [.atomic])
         await MainActor.run {

@@ -25,8 +25,20 @@ final class AppStore {
     @ObservationIgnored var onChange: (() -> Void)?
     var moment: Moment?
     var pendingShare: SharePayload?
-    /// Set when onboarding finishes; the sample semester is laid out once the city's data has loaded.
+    /// Set when someone opens the example; the sample semester is laid out once the city's data has loaded.
     var loadSampleWhenReady = false
+    /// Done with the example: asking for their own budget and dates before showing the app again.
+    private(set) var settingUpOwn = UserDefaults.standard.bool(forKey: "example.settingUpOwn") {
+        didSet { UserDefaults.standard.set(settingUpOwn, forKey: "example.settingUpOwn") }
+    }
+    /// Setting up: the semester is saved and only the taste quiz is left. Kept, so closing the app halfway
+    /// comes back to the quiz and not to the start.
+    var quizLeftInSetup = UserDefaults.standard.bool(forKey: "setup.quizLeft") {
+        didSet { UserDefaults.standard.set(quizLeftInSetup, forKey: "setup.quizLeft") }
+    }
+    nonisolated static let startCardKey = "start.show"
+    /// The budget and dates came with the example, not from the person.
+    private static let exampleBudgetKey = "example.budget"
 
     @ObservationIgnored private var saveTask: Task<Void, Never>?
     @ObservationIgnored private let fileURL: URL
@@ -308,8 +320,34 @@ final class AppStore {
         moment = Moment(kicker: "Your semester", title: "A clean slate. Everything from here is yours.")
     }
 
+    /// Lays out the example semester (its settings are already in place).
+    func openExample() {
+        UserDefaults.standard.set(true, forKey: Self.exampleBudgetKey)
+        loadSampleWhenReady = true
+    }
+
+    /// "Start with my own". The example's budget was made up too, so that's asked for next.
+    func startOwn() {
+        clearSamples()
+        if UserDefaults.standard.bool(forKey: Self.exampleBudgetKey) {
+            moment = nil
+            settingUpOwn = true
+        }
+    }
+
+    /// Their own city, budget and dates are in, and the quiz is done.
+    func ownSetupDone() {
+        UserDefaults.standard.set(false, forKey: Self.exampleBudgetKey)
+        UserDefaults.standard.set(true, forKey: Self.startCardKey)
+        settingUpOwn = false
+        quizLeftInSetup = false
+    }
+
     func eraseEverything() {
         PhotoStore.deleteAll()
+        UserDefaults.standard.set(false, forKey: Self.exampleBudgetKey)
+        settingUpOwn = false
+        quizLeftInSetup = false
         data = AppData()
     }
 

@@ -100,6 +100,36 @@ struct Area: Decodable, Hashable {
     var name: String { n }
 }
 
+/// A place to sleep, for the trip planner. Kept apart from the places to go, so it never turns up in
+/// suggestions or day plans. From OpenStreetMap: names and where they are, never prices or availability.
+struct Stay: Identifiable, Hashable, Decodable {
+    let i: String
+    let n: String
+    /// "hostel", "guesthouse", "apartment", "motel" or "hotel".
+    let k: String
+    /// The trip style it suits: 0 shoestring, 1 comfortable, 2 treat.
+    let s: Int
+    let a: Int?
+    let y: Double
+    let x: Double
+    let r: Int?
+    /// Hotel stars, when mapped.
+    let st: Int?
+    /// Its own website (https only), when mapped.
+    let w: String?
+    var id: String { i }
+    var name: String { n }
+    var kind: String { k }
+
+    /// "Hostel · Lavapiés", "Hotel · ★★★ · Chueca".
+    func line(in city: CityData) -> String {
+        var parts: [String] = [k.prefix(1).uppercased() + String(k.dropFirst())]
+        if let st, st > 0 { parts.append(String(repeating: "★", count: st)) }
+        if let a, let area = city.areaName(a) { parts.append(area) }
+        return parts.joined(separator: " · ")
+    }
+}
+
 struct CityData: Decodable {
     let id: String
     let name: String
@@ -116,6 +146,8 @@ struct CityData: Decodable {
     let areas: [Area]
     let nightlife: [Int]
     let places: [Place]
+    /// Hostels, guesthouses and hotels. Missing from cities built before stays were added.
+    let stays: [Stay]?
 
     var timeZone: TimeZone { TimeZone(identifier: tz) ?? .current }
     var centerLat: Double { center.first ?? 0 }
@@ -361,6 +393,8 @@ struct Trip: Codable, Identifiable, Hashable {
     var stops: [TripStop]?
     /// Estimated total, in the same currency as the budget.
     var estimate: Double?
+    /// The neighbourhood suggested to stay in, closest to most of the plan.
+    var stayArea: String?
 }
 
 struct TripStop: Codable, Identifiable, Hashable {

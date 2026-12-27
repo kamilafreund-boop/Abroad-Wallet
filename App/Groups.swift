@@ -1,6 +1,7 @@
 import CloudKit
 import SwiftUI
 import UIKit
+import UserNotifications
 
 // Groups: friends who plan days, split costs and pick places together.
 //
@@ -22,6 +23,14 @@ struct MyProfile: Codable, Hashable {
 
     var isSet: Bool { !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     var line: String { profileLine(university, home) }
+    /// As saved: no stray spaces around what was typed.
+    var trimmed: MyProfile {
+        var p = self
+        p.name = p.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        p.university = p.university.trimmingCharacters(in: .whitespacesAndNewlines)
+        p.home = p.home.trimmingCharacters(in: .whitespacesAndNewlines)
+        return p
+    }
 
     /// A square crop, small enough to send to a group.
     static func squarePhoto(_ image: UIImage, side: CGFloat = 320) -> Data? {
@@ -154,8 +163,13 @@ struct GroupState: Codable, Identifiable, Hashable {
     var pendingDelete: Set<String> = []
     /// Seen on iCloud at least once: if it disappears after that, it was deleted or left.
     var onServer = false
+    /// iCloud's copy has been read at least once, so what differs next time is news.
+    var read: Bool?
+    /// What friends did lately, newest first.
+    var news: [GroupNews]?
 
     var id: String { zone }
+    var unseen: Int { (news ?? []).filter { !$0.seen }.count }
     var mine: Bool { owner == CKCurrentUserDefaultName }
     var zoneID: CKRecordZone.ID { CKRecordZone.ID(zoneName: zone, ownerName: owner) }
     var key: String { Groups.key(zoneID) }
@@ -259,6 +273,11 @@ final class Groups {
     @ObservationIgnored private var again = false
     @ObservationIgnored private var debounce: Task<Void, Never>?
     @ObservationIgnored private var observing = false
+    @ObservationIgnored private var watched: [CKDatabase.Scope: CKServerChangeToken] = [:]
+
+    /// Whether friends' changes may show as notifications on this phone.
+    enum Alerts { case unknown, ask, on, off, blocked }
+    private(set) var alerts: Alerts = .unknown
 
     init() { load() }
 
@@ -508,7 +527,8 @@ final class Groups {
             var firstError: Error?
             for key in groups.map(\.key) {
                 // keep your profile current in each group
-                if let g = groups.first(where: { $0.key == key }), g.onServer || g.mine { putMeQuietly(id, in: g.zone) }
+                // (woken by a push with no screen up, there's no profile to read: leave it as it is)
+                if store != nil, let g = groups.first(where: { $0.key == key }), g.onServer || g.mine { putMeQuietly(id, in: g.zone) }
                 do { try await syncGroup(key) } catch {
                     if let e = error as? CKError, [.zoneNotFound, .userDeletedZone].contains(e.code) {
                         groups.removeAll { $0.key == key }
@@ -519,6 +539,7 @@ final class Groups {
             }
             persist()
             lastSync = Date()
+            await subscribe(id)
             if let firstError { status = Self.status(for: firstError) } else { status = .idle }
         } catch {
             status = Self.status(for: error)
@@ -592,9 +613,122 @@ final class Groups {
         var items = fetched
         for name in now.pendingSave { items[name] = now.items[name] }
         for name in now.pendingDelete { items[name] = nil }
+        let before = now.items
         now.items = items
         now.onServer = true
+        let fresh = now.read == true ? GroupNews.changes(from: before, to: now, me: me) : []
+        now.read = true
+        if !fresh.isEmpty { now.news = Array((fresh + (now.news ?? [])).prefix(GroupNews.limit)) }
         groups[i] = now
+        if !fresh.isEmpty { await announce(fresh, in: now) }
+    }
+
+    // MARK: live: hearing about friends' changes as they happen
+
+    static let subscriptionIDs: [CKDatabase.Scope: String] = [.private: "groups-private", .shared: "groups-shared"]
+    private static let subscribedKey = "groups.subscribedFor"
+    private static let alertsKey = "groups.alerts"
+
+    /// Asks iCloud to nudge this phone (silently) when something in a group changes. Once per iCloud account.
+    private func subscribe(_ me: String) async {
+        guard !groups.isEmpty else { return }
+        UIApplication.shared.registerForRemoteNotifications()
+        guard UserDefaults.standard.string(forKey: Self.subscribedKey) != me else { return }
+        do {
+            for db in [container.privateCloudDatabase, container.sharedCloudDatabase] {
+                guard let id = Self.subscriptionIDs[db.databaseScope] else { continue }
+                let sub = CKDatabaseSubscription(subscriptionID: id)
+                sub.recordType = Self.recordType
+                let info = CKSubscription.NotificationInfo()
+                info.shouldSendContentAvailable = true
+                sub.notificationInfo = info
+                _ = try await db.save(sub)
+            }
+            UserDefaults.standard.set(me, forKey: Self.subscribedKey)
+        } catch {
+            // tried again at the next sync; until then groups refresh when the app is open
+        }
+    }
+
+    /// While groups are on screen: a light check every few seconds, for when a nudge is late or never comes.
+    func watch() async {
+        while !Task.isCancelled {
+            try? await Task.sleep(nanoseconds: 15_000_000_000)
+            guard !Task.isCancelled else { return }
+            if !groups.isEmpty, current == nil, status != .noICloud, await changedOnServer() { await sync() }
+        }
+    }
+
+    /// Whether any group changed since the last look, without downloading any of them.
+    private func changedOnServer() async -> Bool {
+        var changed = false
+        for db in [container.privateCloudDatabase, container.sharedCloudDatabase] {
+            var token = watched[db.databaseScope]
+            if token == nil { changed = true }
+            do {
+                var more = true
+                while more {
+                    let r = try await db.databaseChanges(since: token)
+                    let zones = r.modifications.map(\.zoneID) + r.deletions.map(\.zoneID)
+                    if zones.contains(where: { $0.zoneName.hasPrefix(Self.zonePrefix) }) { changed = true }
+                    token = r.changeToken
+                    more = r.moreComing
+                }
+                watched[db.databaseScope] = token
+            } catch let e as CKError where e.code == .changeTokenExpired {
+                watched[db.databaseScope] = nil
+            } catch {
+                return false   // offline or busy: the next look will do
+            }
+        }
+        return changed
+    }
+
+    /// A line in the app when it's open, a notification when it isn't.
+    private func announce(_ fresh: [GroupNews], in g: GroupState) async {
+        let loud = fresh.filter { !$0.quiet }
+        guard let first = loud.first else { return }
+        if UIApplication.shared.applicationState == .active {
+            store?.moment = Moment(kicker: g.name, title: loud.count == 1 ? first.text : "\(first.text), and \(loud.count - 1) more")
+            return
+        }
+        await refreshAlerts()
+        guard alerts == .on else { return }
+        let content = UNMutableNotificationContent()
+        content.title = g.name
+        content.body = loud.prefix(3).map(\.text).joined(separator: "\n") + (loud.count > 3 ? "\nand \(loud.count - 3) more" : "")
+        content.sound = .default
+        content.threadIdentifier = g.zone
+        content.userInfo = ["group": g.zone]
+        try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "group-" + first.id.uuidString, content: content, trigger: nil))
+    }
+
+    /// Someone tapped a group's notification.
+    func open(_ zone: String) {
+        if group(zone) != nil { presented = GroupRef(zone: zone) }
+    }
+
+    var unseen: Int { groups.reduce(0) { $0 + $1.unseen } }
+
+    func markSeen(_ zone: String) {
+        guard let i = groups.firstIndex(where: { $0.zone == zone }), groups[i].unseen > 0, var news = groups[i].news else { return }
+        for n in news.indices { news[n].seen = true }
+        groups[i].news = news
+        persist()
+    }
+
+    func refreshAlerts() async {
+        switch await UNUserNotificationCenter.current().notificationSettings().authorizationStatus {
+        case .notDetermined: alerts = .ask
+        case .denied: alerts = .blocked
+        default: alerts = (UserDefaults.standard.object(forKey: Self.alertsKey) as? Bool ?? true) ? .on : .off
+        }
+    }
+
+    func setAlerts(_ on: Bool) async {
+        UserDefaults.standard.set(on, forKey: Self.alertsKey)
+        if on { _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) }
+        await refreshAlerts()
     }
 
     private static func status(for error: Error) -> Status {
@@ -637,9 +771,35 @@ final class Groups {
     }
 }
 
-// MARK: - Opening an invite link
+// MARK: - Opening an invite link, and hearing from iCloud
 
-final class AppDelegate: NSObject, UIApplicationDelegate {
+final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        UNUserNotificationCenter.current().delegate = self
+        if !Groups.shared.groups.isEmpty { application.registerForRemoteNotifications() }
+        return true
+    }
+
+    /// iCloud's silent nudge that a group changed, also when the app is in the background.
+    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+                     fetchCompletionHandler done: @escaping (UIBackgroundFetchResult) -> Void) {
+        guard let id = CKNotification(fromRemoteNotificationDictionary: userInfo)?.subscriptionID,
+              Groups.subscriptionIDs.values.contains(id) else { return done(.noData) }
+        Task { @MainActor in
+            await Groups.shared.sync()
+            done(.newData)
+        }
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler done: @escaping () -> Void) {
+        let zone = response.notification.request.content.userInfo["group"] as? String
+        Task { @MainActor in
+            if let zone { Groups.shared.open(zone) }
+            done()
+        }
+    }
+
     func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession,
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         let config = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
