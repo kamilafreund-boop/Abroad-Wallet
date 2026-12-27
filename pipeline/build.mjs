@@ -45,8 +45,13 @@ const QUOTA = {
 // Places to sleep kept per city for each trip style (shoestring, comfortable, treat), best documented first.
 const STAY_QUOTA = { big: 30, mid: 20, small: 12 };
 
+// OpenStreetMap also uses "hostel" for shelters, care homes and student halls: nowhere to book for a weekend.
+const NOT_BOOKABLE = /\b(homeless|shelter|refuge|church army|salvation army|caritas|emma[uü]s|hostel for (wo)?men|women's hostel|para menores|foyer|student(en)?(s|wohn\S*)? (residence|house|hall)|studentenwohnheim|residencia (universitaria|de estudiantes)|students house|student (living|housing|republic)|canvas student)\b/i;
+
 // A place to sleep: its kind and the trip style it suits (0 shoestring, 1 comfortable, 2 treat), or null.
 export function stayKind(t) {
+  if (t.social_facility || /^(social_facility|student_accommodation)$/.test(t.amenity || '') || t.access === 'private') return null;
+  if (NOT_BOOKABLE.test(`${t.name || ''} ${t['name:en'] || ''} ${t.description || ''}`)) return null;
   const stars = parseFloat(String(t.stars || '').replace(',', '.'));
   switch (t.tourism) {
     case 'hostel': return { k: 'hostel', s: 0 };
