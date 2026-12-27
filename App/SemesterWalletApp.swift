@@ -28,7 +28,8 @@ struct SemesterWalletApp: App {
                     if let p = SharePayload.decode(url) { store.pendingShare = p }
                 }
                 .task { Signals.shared.connect(store: store) }
-                .task { await Deals.refreshIfNeeded() }
+                // detached: just starting up networking can block, and it must never hold up the first screen
+                .task { await Task.detached(priority: .utility) { await Deals.refreshIfNeeded() }.value }
                 .task { await Sync.shared.connect(store: store) }
                 .task { await Groups.shared.connect(store: store) }
         }
@@ -86,7 +87,11 @@ struct RootView: View {
     @AppStorage("root.tab") private var tabRaw = AppTab.plan.rawValue
     @State private var opened: PlaceRef?
     @State private var showSettings = false
-    @State private var showConverter = false
+    @AppStorage("discover.segment") private var exploreRaw = DiscoverSegment.forYou.rawValue
+    @AppStorage("lists.segment") private var listsRaw = ListsSegment.been.rawValue
+    @State private var showMenu = false
+    @State private var picked: MenuTarget?
+    @State private var menuPage: MenuPage?
     @State private var confirmClear = false
 
     private var tab: Binding<AppTab> {
@@ -95,7 +100,7 @@ struct RootView: View {
 
     var body: some View {
         Group {
-            if !store.data.settings.onboarded || store.data.settings.cityId == nil {
+            if !store.data.settings.onboarded || store.data.settings.cityId == nil || store.settingUpOwn || store.quizLeftInSetup {
                 OnboardingView()
             } else {
                 main
@@ -107,7 +112,7 @@ struct RootView: View {
     private var main: some View {
         let ctx = Ctx(store, cities)
         return VStack(spacing: 0) {
-            TopBar(ctx: ctx, onMoney: { tab.wrappedValue = .money }, onYou: { showSettings = true }, onConvert: { showConverter = true }, planMarks: tab.wrappedValue == .plan)
+            TopBar(ctx: ctx, onMoney: { tab.wrappedValue = .money }, onYou: { showSettings = true }, onMenu: { showMenu = true }, planMarks: tab.wrappedValue == .plan)
             if store.data.hasSample {
                 SampleBanner { confirmClear = true }
             }
@@ -151,14 +156,35 @@ struct RootView: View {
         }
         .sheet(isPresented: $showSettings) { YouView() }
         .sheet(item: Binding(get: { Groups.shared.presented }, set: { Groups.shared.presented = $0 })) { GroupSheet(zone: $0.zone) }
-        .sheet(isPresented: $showConverter) { ConverterSheet().presentationDetents([.medium, .large]) }
+        // the Menu closes first, then its choice opens: two sheets can't swap places in one step
+        .sheet(isPresented: $showMenu, onDismiss: { if let picked { go(picked) }; picked = nil }) {
+            MenuSheet { picked = $0; showMenu = false }
+        }
+        .sheet(item: $menuPage) { $0.page }
         .sheet(item: Binding(get: { store.pendingShare }, set: { store.pendingShare = $0 })) { p in
             ImportedShareView(payload: p)
         }
         .confirmationDialog("Clear the sample semester?", isPresented: $confirmClear, titleVisibility: .visible) {
-            Button("Start with my own") { store.clearSamples() }
+            Button("Start with my own") { store.startOwn() }
         } message: {
-            Text("Removes the sample places, memories, spending and jar deposits. Your budget, dates and quiz stay.")
+            Text("Removes the made-up places, memories, spending and jar deposits. Your own places, plans and spending stay.")
+        }
+    }
+
+    private func go(_ target: MenuTarget) {
+        switch target {
+        case .plan(let anchor):
+            tabRaw = AppTab.plan.rawValue
+            Navigator.shared.planAnchor = anchor
+        case .explore(let segment):
+            exploreRaw = segment.rawValue
+            tabRaw = AppTab.discover.rawValue
+        case .lists(let segment):
+            listsRaw = segment.rawValue
+            exploreRaw = DiscoverSegment.mine.rawValue
+            tabRaw = AppTab.discover.rawValue
+        case .tab(let t): tabRaw = t.rawValue
+        case .page(let p): menuPage = p
         }
     }
 
