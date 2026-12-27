@@ -29,6 +29,7 @@ targets:
       path: App/SemesterWallet.entitlements
       properties:
         com.apple.security.application-groups: [group.app.semesterwallet]
+        aps-environment: development
         com.apple.developer.applesignin: [Default]
         com.apple.developer.icloud-container-identifiers: [iCloud.app.semesterwallet]
         com.apple.developer.icloud-services: [CloudKit]
@@ -63,6 +64,7 @@ targets:
           - Jost-Medium.ttf
           - Marcellus-Regular.ttf
           - CormorantGaramond-Italic.ttf
+        UIBackgroundModes: [remote-notification]
         UILaunchScreen:
           UIColorName: LaunchPaper
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]

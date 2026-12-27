@@ -26,17 +26,20 @@ xcodegen generate
 
 ## What's in it
 
+**Menu** (top bar) lists every feature by name, with search, and opens it where it lives. A new feature
+gets a line in `MenuSection.all` (`App/Views/MenuView.swift`), so nothing is only findable by scrolling.
+
 | Tab | What it does |
 | --- | --- |
-| **Plan** | City, "Week N of M · K weekends left", money left this week. Today's timeline in the city's own time zone with sunset, a slow-day builder, wander blocks, Tonight suggestions within today's money, an evening check-in, Firsts and "Before you leave". |
-| **Discover** | For you (match score plus a "Because…" line for every pick), Everyday vs Treat yourself, Browse with category chips, price filters, an area picker and a map, The scene, Going out (best known first, with sub-filters and nightlife areas), Events, and accent-insensitive search that understands kinds of place and offers to switch city. |
-| **Lists** | Been (Loved, Fine or Meh; three good visits make it ★ Your spot), Want, Journal, Explored (neighbourhood map) and the My semester recap. |
+| **Plan** | Shortcuts to Plan my day, Plan a trip, Quests and Events. City, "Week N of M · K weekends left", money left this week. Today's timeline in the city's own time zone with sunset, a slow-day builder, wander blocks, Tonight suggestions within today's money, an evening check-in, Firsts and "Before you leave". |
+| **Explore** | Five tabs. For you (match score plus a "Because…" line for every pick, Everyday vs Treat yourself); Browse (Everything with category, price and area filters and a map, or Student favourites, Going out and The scene); Map (neighbourhoods and their vibes); Deals (free and student offers); My places. Search is accent-insensitive, understands kinds of place and offers to switch city. |
+| **My places** (in Explore) | Been (Loved, Fine or Meh; three good visits make it ★ Your spot), Want, Journal, Explored (neighbourhood map) and the My semester recap. |
 | **Groups** | Your groups (with what you owe or are owed in each), New group, and a group's page: Plans, Costs, Places and People, with Invite from Contacts or by link. |
-| **Money** | Setup, fast logging by category, pace and breakdown, a treat jar, honest rollover, CSV export, and JSON backup and restore. |
+| **Money** | Setup, fast logging by category, pace and breakdown, a treat jar, honest rollover, the currency converter, and Export and back up (CSV, JSON backup and restore), which is in Settings too. |
 
 Student favourites (spots that keep coming up with students abroad and on TikTok and Instagram, with why people love them) feed suggestions and Plan my day. There's also a 15-question taste quiz (many questions take up to three answers) with a short profile, an on-device recommender that
-explains each pick, sample data on first run with "Start with my own", onboarding under a
-minute, sharing without accounts, opt-in local reminders and a data-quality loop (flag a
+explains each pick, a four-step start (your profile, your city and part of town, budget and dates, then the taste quiz, now or later) with a Get started card on Plan, an optional
+example semester with "Start with my own", sharing without accounts, opt-in local reminders, notifications from groups and a data-quality loop (flag a
 wrong place, then export the notes with OpenStreetMap links).
 
 Walking times are measured from your home base (the centre, or a neighbourhood you pick in
@@ -49,8 +52,9 @@ pick a home base in the part you're living in.
 
 - No analytics or tracking, and no account unless you sign in. Apart from signing in, iCloud
   sync and groups, a once-a-day download of `PlaceData/deals.json` from this repo (a plain request that
-  sends nothing about the person) and the street map under Explore › Map (Apple Maps, for the
-  area on screen) the app makes no network calls. Place data is bundled with the app, so the
+  sends nothing about the person), the street map under Explore › Map (Apple Maps, for the
+  area on screen) and the university and home town in the profile (what's typed goes to
+  Apple's map search, which suggests matches; `ProfileSearch` in `GroupsView.swift`) the app makes no network calls. Place data is bundled with the app, so the
   rest works offline.
 - Location is asked for only when someone taps "Show where I am" on the map or turns on
   "Learn from where I go", and it stays on the phone.
@@ -84,8 +88,8 @@ partnership to the App Store listing's privacy answers if it changes them.
 
 ### Accounts and sync
 
-An account is Sign in with Apple or Sign in with Google (Settings › Account, or "Used it on
-another phone?" on the welcome screen). There's no server: signed in either way, the semester
+An account is Sign in with Apple or Sign in with Google (Settings › Account, or "Bring back a
+saved semester" on the welcome screen). There's no server: signed in either way, the semester
 and the journal photos sync through the person's own private iCloud database, in CloudKit
 encrypted fields, so only their own devices can read them and nothing reaches the developer.
 Because the data lives in iCloud, a Google account's semester shows up on phones signed in to
@@ -148,8 +152,16 @@ Members see it in their shared database. Everything is one record type, `GroupIt
 kind and a JSON body in encrypted fields, so a change touches one small record (`Groups.swift`):
 `info`, `member-<user>`, `plan-<id>`, `cost-<id>`, `place-<placeId>`, `vote-<placeId>-<user>`.
 Groups work offline first: changes are saved on the phone (`groups.json`) and pushed on the
-next sync, which runs when the app opens, after a change and on pull to refresh. There are no
-push updates yet, so friends' changes show up the next time you open the app or pull down.
+next sync, which runs when the app opens, after a change and on pull to refresh.
+
+**Live updates** (`Groups.swift`, `GroupNews.swift`). Each phone asks iCloud for a silent push when a
+`GroupItem` changes in its private or shared database, then syncs and compares its old copy with the new
+one to say what friends did ("Sam added Dinner, Thu 31 Dec at 20:30"). With the app open that's a banner;
+otherwise it's a notification, if the person turned them on under Groups (it's only offered once they have
+a group). A group's page lists the latest changes, and the Groups tab shows a dot for unseen ones. Votes
+and renames show in the group but don't notify. iOS decides when silent pushes arrive and drops them for an
+app that was force-quit, so while Groups is on screen the app also checks every 15 seconds. This needs
+the Push Notifications capability on the App ID, as well as iCloud.
 
 **Invite** on a group's page offers two ways in. *From Contacts* opens Apple's contact picker
 (pick several at once); the app then opens a Messages draft to them with the invite link (a
@@ -209,7 +221,8 @@ App/
   ICloudStore.swift         a signed-in semester in the person's iCloud (CloudKit)
   GoogleAuth.swift          Sign in with Google (OAuth + PKCE, no SDK)
   JSONMerge.swift           three-way merge of two phones' semesters
-  Groups.swift              profile, groups (CloudKit sharing), balances, invite links
+  Groups.swift              profile, groups (CloudKit sharing), balances, invite links, live updates
+  GroupNews.swift           what friends changed, in words
   Neighbourhoods.swift      neighbourhood shapes and vibes, worked out on the phone
   Budget.swift              weeks, pace, rollover, treat jar
   Recommender.swift         scoring, time-of-day fit, "Because…" reasons
@@ -217,7 +230,7 @@ App/
   Time.swift                city clock (time zone, sunset)
   Money.swift               currencies, formatting, price tiers
   Context.swift             per-render context shared by views
-  SampleData.swift          first-run sample semester
+  SampleData.swift          the optional example semester
   Share.swift               share links, reminders
   Theme.swift               colours, type, hairlines (light and dark)
   Views/                    one file per tab, plus place card, quiz, onboarding, settings, maps
@@ -239,8 +252,11 @@ line art, then cleaned up so the app can draw them in its own ink colour:
   `InkArt` (in `Components.swift`) tints them with `Theme.ink`, so they're dark on paper in
   light mode and pale on ink in dark mode. They're decorative, so VoiceOver skips them.
 - **Tab icons** (`Assets.xcassets/TabIcons`) are single-weight SVG strokes on a 24-point
-  grid, kept as vectors, so they stay sharp at any size and tint like text. The welcome
-  screen reuses three of them.
+  grid, kept as vectors, so they stay sharp at any size and tint like text.
+- **The welcome picture** (`WelcomeBanknote` in `Brand.swift`) is the brand's banknote: a rosette drawn in code
+  around an example weekly figure, over `cover-madrid`. It draws itself once, and is simply there with
+  Reduce Motion on. `RosetteFigure` is the same idea in the city and budget steps, with the picked city's name and
+  then the weekly amount inside.
 - **A city cover** appears at the top of Plan only when an image named `cover-<city id>`
   exists, so a city without one just starts at "Today". Only `cover-madrid` exists today.
 
