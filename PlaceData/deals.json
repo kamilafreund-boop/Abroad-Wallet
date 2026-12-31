@@ -1,5 +1,5 @@
 {
- "verified": "2026-12-14",
+ "verified": "2026-12-31",
  "note": "Free times and student/youth prices, checked against official museum or tourism sites on the verified date. Days: 0 = Monday … 6 = Sunday. nth: 1 = first, 3 = third, -1 = last of the month. Times are minutes after midnight; 0–1440 means all opening hours. Rules change: every deal links its source. A match starting with '=' must be the whole name.",
  "countries": [
   {
@@ -17,7 +17,7 @@
   {
    "country": "Greece",
    "title": "State sites free for EU under-25s",
-   "detail": "EU citizens up to 25 get into state archaeological sites and museums, including the Acropolis, free with ID. Non-EU visitors aged 6–25 pay the reduced ticket. Everyone gets in free on the first and third Sunday of each month from November to March.",
+   "detail": "EU citizens up to 25 get into state archaeological sites and museums, including the Acropolis, free with ID. From November to March everyone pays the reduced ticket, and entry is free on the first and third Sunday of each month.",
    "source": "https://culture.gov.gr/en/service/SitePages/view.aspx?iID=2695"
   },
   {
@@ -41,7 +41,7 @@
   {
    "country": "Germany",
    "title": "Berlin's free first Sunday has ended",
-   "detail": "Berlin's Museumssonntag ended in December 2024, so ignore guides that still mention it. Munich's state museums, including the Pinakotheken, cost €1 on Sundays, and under-18s are free at most state museums.",
+   "detail": "Berlin's Museumssonntag ended in December 2024, so ignore guides that still mention it. Most of Munich's state museums cost €1 on Sundays (the Alte Pinakothek €4 until April 2027), and under-18s are free at most state museums.",
    "source": "https://www.berlin.de/en/events/10709822-2842498-special-free-admission-to-museums.en.html"
   },
   {
@@ -115,7 +115,7 @@
     "prado museum"
    ],
    "title": "Free the last two hours",
-   "detail": "Free Monday–Saturday 18:00–20:00 and Sundays and holidays 17:00–19:00. Students 18–25 are free any time with a student card.",
+   "detail": "Free Monday–Saturday 18:00–20:00 and Sundays and holidays 17:00–19:00. Students 18–25 are free any time with a student card. Closed 1 January; on 6 January it closes at 14:00, so no free evening slot.",
    "student": true,
    "free": [
     {
@@ -199,7 +199,7 @@
     "museo picasso"
    ],
    "title": "Free first Sundays",
-   "detail": "Free all day on the first Sunday of the month, plus free Thursday evenings (Thursday–Saturday 19:00–21:00 in summer). Book the free slots ahead.",
+   "detail": "Free all day on the first Sunday of the month, plus Thursdays 16:00–19:00 from late September to late March, and Thursday–Saturday 19:00–21:00 from April to late September. Book the free slots ahead.",
    "free": [
     {
      "days": [
@@ -208,9 +208,41 @@
      "nth": 1,
      "start": 0,
      "end": 1440
+    },
+    {
+     "days": [
+      3
+     ],
+     "start": 960,
+     "end": 1140,
+     "months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "days": [
+      3,
+      4,
+      5
+     ],
+     "start": 1140,
+     "end": 1260,
+     "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
     }
    ],
-   "source": "https://barcelona.cat/capdesetmana/en/news/come-along-to-the-museums-on-the-first-sunday-of-the-month-1032954"
+   "source": "https://www.barcelona.cat/museusbarcelona/en/detall/detail/diumenges-de-museu-sense-passar-per-taquilla-1620590"
   },
   {
    "id": "mnac",
@@ -219,8 +251,8 @@
     "museu nacional d'art de catalunya",
     "mnac"
    ],
-   "title": "Free first Sundays",
-   "detail": "Free on the first Sunday of every month.",
+   "title": "Free first Sundays and Saturday afternoons",
+   "detail": "Free on the first Sunday of every month and on Saturdays from 15:00.",
    "free": [
     {
      "days": [
@@ -228,6 +260,13 @@
      ],
      "nth": 1,
      "start": 0,
+     "end": 1440
+    },
+    {
+     "days": [
+      5
+     ],
+     "start": 900,
      "end": 1440
     }
    ],
@@ -495,7 +534,7 @@
     "le louvre"
    ],
    "title": "Free under 26 (EU/EEA residents)",
-   "detail": "Free for under-26s who are EU/EEA nationals or residents, and free for everyone on the first Friday of the month 18:00–21:00 (not in July or August). Book a time slot even when free.",
+   "detail": "Free for under-26s who are EU/EEA nationals or residents, and free for everyone on the first Friday of the month from 18:00 (not in July or August). Closed 1 January, so there is no free Friday evening in January 2027. Book a time slot even when free.",
    "student": true,
    "free": [
     {
@@ -557,7 +596,7 @@
     "=roman agora"
    ],
    "title": "Free first & third Sundays in winter",
-   "detail": "Free for everyone on the first and third Sunday of each month from November to March. EU citizens up to 25 are free any day; non-EU 6–25 pay the reduced ticket.",
+   "detail": "Free for everyone on the first and third Sunday of each month from November to March. EU citizens up to 25 are free any day; others pay the reduced winter ticket.",
    "student": true,
    "free": [
     {
@@ -706,7 +745,7 @@
     "polish history museum"
    ],
    "title": "Free Fridays",
-   "detail": "Free on Fridays (collect a free ticket at the desk or online); last entry 17:00.",
+   "detail": "Free on Fridays (collect a free ticket at the desk or online); last entry 17:00. Closed 1 January 2027.",
    "free": [
     {
      "days": [
@@ -863,7 +902,6 @@
    "id": "pinakothek",
    "city": "munich",
    "match": [
-    "alte pinakothek",
     "pinakothek der moderne",
     "museum brandhorst",
     "sammlung schack",
@@ -871,9 +909,30 @@
     "glyptothek"
    ],
    "title": "€1 on Sundays",
-   "detail": "Bavarian state museums cost €1 on Sundays; under-18s are free and students get a reduced price on other days.",
+   "detail": "Bavarian state museums such as the Pinakothek der Moderne, Brandhorst and Schack cost €1 on Sundays; under-18s are free and students get a reduced price on other days.",
    "student": true,
    "price": 1,
+   "free": [
+    {
+     "days": [
+      6
+     ],
+     "start": 0,
+     "end": 1440
+    }
+   ],
+   "source": "https://www.pinakothek.de/en/visit"
+  },
+  {
+   "id": "altepinakothek",
+   "city": "munich",
+   "match": [
+    "alte pinakothek"
+   ],
+   "title": "€4 on Sundays",
+   "detail": "The Alte Pinakothek costs €4 on Sundays (€1 from 6 April 2027). Under-18s are free and students get a reduced price.",
+   "student": true,
+   "price": 4,
    "free": [
     {
      "days": [
@@ -1039,7 +1098,7 @@
      "end": 1440
     }
    ],
-   "source": "https://australianmuseum.net.au:443/visit/"
+   "source": "https://australian.museum/visit/admission/"
   }
  ]
 }
